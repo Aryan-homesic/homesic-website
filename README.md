@@ -83,7 +83,7 @@ A wardrobe estimator card and menu item are reserved, marked “coming soon”. 
 The home page now states the offer directly:
 
 - One team coordinates civil work, carpentry, plumbing, electricals, painting and installation.
-- Payments are highlighted in three stages: 10% booking, 50% production, 35% handover.
+- Payments are highlighted in four stages from the company pricing guide: 10% booking/site measurement, 50% production/material release, 35% before shutters and hardware, 5% after handover.
 - Scope, materials, dates and payments are in a signed agreement.
 - 10-year warranty with free replacement of damaged parts.
 

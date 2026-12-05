@@ -540,7 +540,7 @@ def project_page(p):
     total = sub + gst
     quote_rows = "".join(f'<tr><td><b>{e(item)}</b><br><span>{e(spec)}</span></td><td>{qty}</td><td>{inr(rate)}</td><td>{inr(qty * rate)}</td></tr>' for item, spec, qty, rate in p["quote"])
     pay_rows = ""
-    for label, share, when in [("Booking", .10, "On booking"), ("Production", .50, "Before production"), ("Handover", .35, "On handover")]:
+    for label, share, when in [("Booking", .10, "On booking"), ("Production", .50, "Before production"), ("Shutters & hardware", .35, "Carcass installed"), ("Handover", .05, "On handover")]:
         pay_rows += f'<tr><td><b>{label}</b><br><span>{when}</span></td><td class="pay-share">{int(share*100)}%</td><td>{inr(round(total*share))}</td></tr>'
     gallery = "".join(f'<figure><img src="{asset("../../", img)}" alt="{e(p["title"])}" loading="lazy"></figure>' for img in p["gallery"])
     materials = "".join(f'<div class="material-card"><h3>{e(m.split(",",1)[0])}</h3><p>{e(m.split(",",1)[1] if "," in m else "Selected for this project.")}</p></div>' for m in p["materials"])
@@ -558,7 +558,7 @@ def project_page(p):
   <div><p class="kicker">Indicative quotation</p><h2>What a similar scope costs.</h2><p class="body-copy">A sample quote for the same scope. Final pricing follows site measurement, material selection and GST. This is not a bill.</p>
   <table class="quote-table"><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>{quote_rows}</tbody></table>
   <div class="quote-summary"><div><span>Subtotal</span><b>{inr(sub)}</b></div><div><span>GST 18%</span><b>{inr(gst)}</b></div><div class="quote-total"><span>Indicative total</span><b>{inr(total)}</b></div></div></div>
-  <aside class="pay-card"><h3>Payment schedule.</h3><p class="pay-intro">Three stages.</p><table><thead><tr><th>Stage</th><th>Share</th><th>Amount</th></tr></thead><tbody>{pay_rows}</tbody></table><p class="token-small">The 10% booking payment confirms the schedule. The sample is indicative, not a demand.</p><button class="btn" data-open-booking>Book a call</button></aside>
+  <aside class="pay-card"><h3>Payment schedule.</h3><p class="pay-intro">Four stages.</p><table><thead><tr><th>Stage</th><th>Share</th><th>Amount</th></tr></thead><tbody>{pay_rows}</tbody></table><p class="token-small">The 10% booking payment confirms the schedule. The sample is indicative, not a demand.</p><button class="btn" data-open-booking>Book a call</button></aside>
 </div></section>
 {cta_band("../../", "Want a scope like this?")}
 '''
