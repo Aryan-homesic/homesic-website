@@ -293,6 +293,48 @@ OFFERINGS = [
          gallery=["living-warm","bedroom"]),
 ]
 
+SCOPE_ITEMS = ["Crockery units","Kids bedroom","False ceiling","TV unit","Movable furniture","Foyer design","Modular kitchen","Puja unit","Storage & wardrobe","Wallpaper","Lights","Wall paint"]
+
+GENERAL_FAQS = [
+    ("How does HOMESIC personalize interior designs?", "We understand your lifestyle, preferences and space requirements, then create customised designs that blend style, function and comfort."),
+    ("Does HOMESIC provide end-to-end interior solutions?", "Yes. We manage design, 3D visualisation, material selection, execution and final handover under one team."),
+    ("How does HOMESIC ensure quality and on-time delivery?", "We follow structured workflows, use premium materials and apply modern technology to deliver quality interiors within committed timelines."),
+]
+
+STATS = [("275+","Completed projects"),("30+","Skilled professionals"),("100%","Quality and sustainability focus"),("10+","Years of expertise")]
+
+TEAM = [
+    ("Tej Pratap Singh","Founder","Sets the studio's direction and stays close to every project, from the first drawing to handover."),
+    ("Nisha Singh","Co-Founder","Leads design, delivery and operations across the studio."),
+    ("Ritu Singh","Design Head","Sixteen years across residential interiors, modern offices and renovations."),
+]
+
+OFFICES = [
+    ("Gurugram","New Palam Vihar, Block N, Phase 1, Sector 110, Gurugram, Haryana 122017."),
+    ("Bokaro","Chas Main Road, near Gurudwara, Bhawani Puri Site, Bokaro, Jharkhand 827013."),
+    ("Kanpur","112/718, Industrial Estate, Shastri Nagar, Kanpur, Uttar Pradesh 208005."),
+    ("Dhanbad","Mahadev Nagar, Bhelatand Road, Chanchani Colony, Dhanbad, Jharkhand 826010."),
+    ("Mumbai","Plot no. 120, flat no. 202, Parvati Apartment, Shiv Ganga Nagar, near Balaji Mandir, Ambarnath East, Thane, Maharashtra 421503."),
+]
+
+CATALOGUE = [
+    ("Modular interiors", ["Kitchens","Home offices","Wardrobes","TV units","Crockery units","Bathrooms"]),
+    ("Furniture", ["Beds","Pooja units","Dining sets","Kids furniture","Display racks","Chairs","Sofas","Mattresses"]),
+    ("Appliances", ["Dishwashers","Ovens","Chimneys","Water purifiers","Taps","Fans","Sinks","Hobs"]),
+    ("Custom carpentry", ["Doors","Wall panelling","Custom ceilings","Bespoke storage"]),
+]
+
+DESIGN_GALLERIES = {
+    "modular-kitchen": [("Coastal chic","design-modular-kitchen-1"),("Modern modular","design-modular-kitchen-2"),("Sleek serenity","design-modular-kitchen-3"),("Dark elegance","design-modular-kitchen-4")],
+    "living-room": [("Modern minimalist","design-living-room-1"),("Contemporary luxury","design-living-room-2"),("Scandinavian","design-living-room-3"),("Classic elegant","design-living-room-4")],
+    "wardrobe": [("Contemporary oasis","design-wardrobe-1"),("Luminous loft","design-wardrobe-2"),("Stately greige walk-in","design-wardrobe-3"),("Floral escape guest","design-wardrobe-4")],
+    "bedroom": [("Candy clouds girls' room","design-bedroom-1"),("Fuzzy and fun unisex room","design-bedroom-2"),("Color-me-fun kids' room","design-bedroom-3"),("Boisterously beige master","design-bedroom-4")],
+    "bathroom": [("Walnut vibes","design-bathroom-1"),("Forest speckle terrazzo","design-bathroom-2"),("Deco dream","design-bathroom-3"),("Everyday zen","design-bathroom-4")],
+    "home-office": [("Star-dusty pink office","design-home-office-1"),("Duplex study table","design-home-office-2"),("Flux study table","design-home-office-3"),("Step-up compact study","design-home-office-4")],
+    "home-interior": [("Modern minimal modular kitchen","design-home-interior-1"),("Luxury island kitchen","design-home-interior-2"),("Compact smart kitchen","design-home-interior-3"),("Walk-in wardrobe with glass","design-home-interior-4")],
+    "space-saving-interior": [("Eclectic theme living room","design-space-saving-interior-1"),("Vanalen extendable dining","design-space-saving-interior-2"),("Sectional sofa cum bed","design-space-saving-interior-3"),("Sofa-cum-bed space saving","design-space-saving-interior-4")],
+}
+
 # ---------------------------------------------------------------- helpers
 def e(x):
     return escape(str(x), quote=False)
@@ -369,7 +411,7 @@ def footer(root):
     <div class="footer-col"><h3>Services</h3>{service_links}</div>
     <div class="footer-col"><h3>Guides</h3>{guide_links}</div>
     <div class="footer-col"><h3>Cities</h3>{city_links}</div>
-    <div class="footer-col footer-contact"><h3>Contact</h3><p><a href="tel:+918527025058">+91 85270 25058</a><br><a href="mailto:care@homsic.com">care@homsic.com</a></p><p>New Palam Vihar, Block N, Phase 1,<br>Sector 110, Gurugram, Haryana 122017</p><p class="footer-cin">CIN U31009JH2024PTC023706</p></div>
+    <div class="footer-col footer-contact"><h3>Contact</h3><p><a href="tel:+918527025058">+91 85270 25058</a><br><a href="tel:+918210454320">+91 82104 54320</a><br><a href="mailto:care@homsic.com">care@homsic.com</a></p><p>New Palam Vihar, Block N, Phase 1,<br>Sector 110, Gurugram, Haryana 122017</p><p class="footer-cin">CIN U31009JH2024PTC023706</p></div>
   </div>
   <div class="wrap footer-bottom"><span>© <span id="year">2026</span> HOMESIC Interiors &amp; Design Pvt. Ltd.</span><span>Gurugram · Delhi NCR · Jharkhand</span></div>
 </footer>'''
@@ -548,7 +590,8 @@ def service_body(s):
     scope = "".join(f"<li>{e(x)}</li>" for x in s["scope"])
     materials = "".join(f'<div class="material-card"><h3>{e(m.split(",",1)[0])}</h3><p>{e(m.split(",",1)[1] if "," in m else "Selected for daily use.")}</p></div>' for m in s["materials"])
     faqs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in s["faq"])
-    gallery = "".join(f'<figure><img src="{asset("../../", img)}" alt="{e(s["title"])} detail" loading="lazy"></figure>' for img in [s["image"], "living-warm", "bathroom-soft", "bedroom"])
+    design_items = DESIGN_GALLERIES[s["slug"]]
+    gallery = "".join(f'<figure class="design-card"><img src="{asset("../../", img)}" alt="{e(name)}" loading="lazy"><figcaption>{e(name)}</figcaption></figure>' for name, img in design_items)
     body = hero("Service", s["title"], s["lede"], s["image"], f"{s['title']} by HOMESIC", "../../", [("Home",""),("Services","services/"),(s["title"],"")])
     body += f'''
 <section class="page-section"><div class="wrap split">
@@ -556,7 +599,7 @@ def service_body(s):
   <div class="side-image"><img src="{asset("../../", s["image"])}" alt="{e(s["title"])}" loading="lazy"></div>
 </div></section>
 <section class="page-section alt"><div class="wrap"><div class="section-head"><div><p class="kicker">Materials</p><h2>Three decisions.</h2></div></div><div class="material-grid">{materials}</div></div></section>
-<section class="page-section"><div class="wrap"><div class="section-head"><div><p class="kicker">Details</p><h2>Recent work.</h2></div><a class="text-link" href="../../projects/">All projects</a></div><div class="gallery-grid">{gallery}</div></div></section>
+<section class="page-section"><div class="wrap"><div class="section-head"><div><h2>Popular designs.</h2></div><a class="text-link" href="../../projects/">All projects</a></div><div class="design-grid">{gallery}</div></div></section>
 <section class="process-band"><div class="wrap"><div class="section-head"><div><p class="kicker">Process</p><h2>From drawing<br>to handover.</h2></div></div><div class="process-row"><div><span>01</span><b>Design</b><p>Floor plan and 3D drawing.</p></div><div><span>02</span><b>Build</b><p>Factory production with a date.</p></div><div><span>03</span><b>Install</b><p>Site installation and handover.</p></div></div></div></section>
 <section class="page-section"><div class="wrap faq-split"><div><p class="kicker">Questions</p><h2>Good to know.</h2></div><div class="faq">{faqs}</div></div></section>
 <section class="page-section alt"><div class="wrap"><div class="section-head"><div><p class="kicker">Next</p><h2>Related services.</h2></div></div><div class="listing-grid">{related}</div></div></section>
@@ -610,11 +653,15 @@ def offering_body(o):
     points = "".join(f"<li>{e(p)}</li>" for p in o["points"])
     range_cards = "".join(f'<div class="range-card"><img src="{asset("../", img)}" alt="{e(t)}" loading="lazy"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t,x,img in o["range"])
     gallery = "".join(f'<figure><img src="{asset("../", img)}" alt="{e(o["title"])}" loading="lazy"></figure>' for img in o["gallery"])
+    catalogue_section = ""
+    if o["slug"] == "homesic":
+        catalogue_section = '<section class="page-section alt"><div class="wrap"><div class="section-head"><div><h2>The wider catalogue.</h2></div><p class="head-note">Modular interiors, furniture, appliances and custom carpentry.</p></div><div class="catalogue-grid">' + "".join(f'<div class="catalogue-group"><h3>{e(g)}</h3><ul>' + "".join(f"<li>{e(item)}</li>" for item in items) + '</ul></div>' for g,items in CATALOGUE) + '</div></div></section>'
     body = hero(o["kicker"], o["title"], o["lede"], o["image"] if "image" in o else o["range"][0][2], o["title"], "../", [("Home",""),(o["title"],"")])
     body += f'''
 <section class="page-section"><div class="wrap split"><div><p class="kicker">The offer</p><h2>What it is.</h2><p class="lead">{e(o["intro"])}</p><ul class="checklist">{points}</ul></div><div class="side-image"><img src="{asset("../", o["gallery"][0])}" alt="{e(o["title"])}" loading="lazy"></div></div></section>
 <section class="page-section alt"><div class="wrap"><div class="section-head"><div><p class="kicker">The range</p><h2>What we make.</h2></div></div><div class="range-grid">{range_cards}</div></div></section>
 <section class="page-section"><div class="wrap"><div class="section-head"><div><p class="kicker">Details</p><h2>Inside the work.</h2></div></div><div class="gallery-grid two">{gallery}</div></div></section>
+{catalogue_section}
 {cta_band("../")}
 '''
     return body
@@ -631,8 +678,10 @@ out = page_shell("HOMESIC Interiors & Design", "A portfolio of homes designed, b
 about_body = hero("The studio", "One team, from drawing to handover.", "HOMESIC is a design-build studio in Gurugram. We plan, make and install the work, so one team owns the drawing, the finish and the date.", "living-warm", "Warm living room by HOMESIC", "../", [("Home",""),("Studio","")])
 about_body += f'''
 <section class="page-section"><div class="wrap split"><div><p class="kicker">Our story</p><h2>A studio built around the site.</h2><p class="lead">HOMESIC Interiors &amp; Design Pvt. Ltd. works with homeowners across Delhi NCR and Jharkhand.</p><p class="body-copy">The studio started with a simple problem: the designer, the factory and the installation team rarely share the same drawing. We built one team around all three. That means fewer handoffs, a written stage plan and someone accountable for the last detail.</p><p class="body-copy">Our work is residential: kitchens, wardrobes, living rooms, bedrooms, bathrooms and full homes.</p></div><div class="side-image"><img src="../assets/images/living-eclectic.webp" alt="Eclectic living room by HOMESIC" loading="lazy"></div></div></section>
+<section class="stats-band"><div class="wrap stat-grid">{"".join(f"<div><b>{v}</b><span>{l}</span></div>" for v,l in STATS)}</div></section>
 <section class="page-section alt"><div class="wrap"><div class="section-head"><div><p class="kicker">How we work</p><h2>Four working rules.</h2></div></div><div class="value-grid"><div><span>01</span><h3>One owner</h3><p>One team owns the drawing, the factory date and the site.</p></div><div><span>02</span><h3>Price before work</h3><p>The scope and the cost are written before production.</p></div><div><span>03</span><h3>Build for the room</h3><p>Every unit is made to the measured space, not a standard size.</p></div><div><span>04</span><h3>Finish the detail</h3><p>The last 10% is what makes a home feel finished.</p></div></div></div></section>
-<section class="page-section"><div class="wrap"><div class="section-head"><div><p class="kicker">The team</p><h2>Roles, not a catalogue.</h2></div></div><div class="team-grid"><div><h3>Design</h3><p>Layout, 3D, materials and the drawing set.</p></div><div><h3>Factory</h3><p>Joinery produced to the approved drawing.</p></div><div><h3>Site</h3><p>Installation, checks and handover.</p></div><div><h3>Studio</h3><p>One point of contact from enquiry to handover.</p></div></div></div></section>
+<section class="page-section alt"><div class="wrap split"><div><h2>Sustainability is a material decision.</h2><p class="lead">At HOMESIC, sustainability is part of the design approach: eco-friendly materials, energy-efficient solutions and planning that promotes healthier, longer-lasting homes.</p><p class="body-copy">We choose materials for how they age, how they are maintained and how they affect the people living with them.</p></div><div class="side-image"><img src="../assets/images/bathroom-green.webp" alt="Bathroom with green stone and plants" loading="lazy"></div></div><div class="wrap practice-grid"><div><h3>Sustainable designs</h3><p>Materials and layouts chosen for a longer life.</p></div><div><h3>On-time delivery</h3><p>A stage plan with a named owner and a date.</p></div><div><h3>Smart technology</h3><p>Lighting, storage and services planned together.</p></div><div><h3>Trend-forward interiors</h3><p>Current ideas used where they solve a real need.</p></div></div></section>
+<section class="page-section"><div class="wrap"><div class="section-head"><div><h2>The people behind the work.</h2></div><p class="head-note">Design, factory and site under one studio.</p></div><div class="team-profile-grid">{"".join(f"<div class=team-profile><span>{''.join(x[0] for x in t.split()[:2])}</span><h3>{e(t)}</h3><small>{e(role)}</small><p>{e(bio)}</p></div>" for t,role,bio in TEAM)}</div></div></section>
 {cta_band("../")}
 '''
 out = page_shell("About", "HOMESIC is a design-build interiors studio in Gurugram. Meet the team and the working rules behind the homes.", "about/", "../", about_body, "about")
@@ -725,8 +774,9 @@ contact_body += f'''
     </form>
     <div class="dialog-success" id="contactSuccess" hidden><h4>Enquiry received.</h4><p>We will reply within one working day. If it is urgent, call +91 85270 25058.</p></div>
   </div>
-  <aside class="contact-aside"><p class="kicker">The studio</p><h3>Gurugram</h3><p>New Palam Vihar, Block N, Phase 1,<br>Sector 110, Gurugram, Haryana 122017</p><p><a href="tel:+918527025058">+91 85270 25058</a><br><a href="mailto:care@homsic.com">care@homsic.com</a></p><a class="text-link" href="https://wa.me/message/IZBV3SNGKBMQB1" target="_blank" rel="noopener">Message on WhatsApp</a></aside>
+  <aside class="contact-aside"><p class="kicker">The studio</p><h3>Gurugram</h3><p>New Palam Vihar, Block N, Phase 1,<br>Sector 110, Gurugram, Haryana 122017</p><p><a href="tel:+918527025058">+91 85270 25058</a><br><a href="tel:+918210454320">+91 82104 54320</a><br><a href="mailto:care@homsic.com">care@homsic.com</a></p><a class="text-link" href="https://wa.me/message/IZBV3SNGKBMQB1" target="_blank" rel="noopener">Message on WhatsApp</a></aside>
 </div></section>
+<section class="page-section alt"><div class="wrap"><div class="section-head"><div><h2>Offices.</h2></div><p class="head-note">Gurugram and Jharkhand, with teams working across Delhi NCR and Mumbai.</p></div><div class="office-grid">{"".join(f"<div class=office><h3>{e(city)}</h3><p>{e(addr)}</p></div>" for city,addr in OFFICES)}<div class="office"><h3>Project enquiries</h3><p><a href="tel:+918527025058">+91 85270 25058</a><br><a href="tel:+918210454320">+91 82104 54320</a><br><a href="mailto:care@homsic.com">care@homsic.com</a></p></div></div><p class="office-note">Also serving Mumbai, Pune and Kolkata.</p></div></section>
 '''
 out = page_shell("Contact", "Contact HOMESIC Interiors & Design in Gurugram. Call, WhatsApp or send an enquiry.", "contact-us/", "../", contact_body, "contact")
 (ROOT / "contact-us").mkdir(exist_ok=True)

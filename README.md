@@ -17,6 +17,21 @@ The public HOMESIC website: 41 content pages plus a 404, built from `HOMESIC_Web
 - Contact
 - 404
 
+## Original-content additions
+
+- Twelve-item scope list on the home page.
+- General three-question FAQ on the home page.
+- Five-step design-to-handover process in the studio section.
+- Sustainability and four best-practice blocks on the About page.
+- About stats: 275+ completed projects, 30+ professionals, 100% quality/sustainability focus, 10+ years.
+- Named team: Tej Pratap Singh (Founder), Nisha Singh (Co-Founder), Ritu Singh (Design Head).
+- Branch offices: Gurugram, Bokaro, Kanpur, Dhanbad and Mumbai, plus a project-enquiries card.
+- Second phone number: +91 82104 54320.
+- Four named design directions and images per service page (32 new images).
+- Wider HOMESIC catalogue: modular interiors, furniture, appliances and custom carpentry.
+
+Source: current homsic.com pages and the archived older HOMESIC site. The 275+ About stat and 300+ home figure come from different source pages and should be reconciled by the owner.
+
 ## Layout QA
 
 - Header items now share one 44px baseline; Work, Services, Estimators, About and Contact all sit at the same vertical position.
@@ -118,7 +133,7 @@ Writes every `index.html`, `404.html`, `sitemap.xml` and `robots.txt`.
 
 ## Images
 
-12 project images are compressed from the current HOMESIC site. Some are renders. Replace them with final licensed project photography before launch.
+44 images are compressed from the current HOMESIC site: 12 project images and 32 service design images. Some are renders. Replace them with final licensed project photography before launch.
 
 Press logos are stored in `assets/press/` and link to the four source articles.
 
