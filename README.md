@@ -22,7 +22,7 @@ The public HOMESIC website: 47 content pages plus a 404, built from `HOMESIC_Web
 
 - Twelve-item scope list on the home page.
 - General three-question FAQ on the home page.
-- Five-step design-to-handover process in the studio section.
+- Six-step design-to-servicing process in the studio section, including 10-year preventive servicing and replacement.
 - Sustainability and four best-practice blocks on the About page.
 - About stats: 275+ completed projects, 30+ professionals, 100% quality/sustainability focus, 10+ years.
 - Named team: Tej Pratap Singh (Founder), Nisha Singh (Co-Founder), Ritu Singh (Design Head).
@@ -37,13 +37,13 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 
 ## Mobile redesign
 
-- New mobile hero: a reduced square photograph with the Book a call button beside it, three glass proof tiles beneath it, then the heading and short copy. The estimator band follows the hero.
+- Hero: headline, subtext and Book a call on the left; a smaller fading image on the right; the 300+ / 10+ / location proof row directly below the image. The estimator band follows the hero.
 - Header: logo and wordmark on the left, menu button on the far right, and a green WhatsApp icon immediately beside the menu. Both icons are 44px.
-- Home: compact 2×2 square card grids for work, services, projects and payment; no horizontal card rows. The hero photograph is first, followed by three glass proof tiles, then the heading and a small left-aligned Book a call button. The estimator band is below the hero.
+- Home: compact 2×2 square card grids for work, services, projects and payment; no horizontal card rows.
 - The four payment stages sit in a 2×2 square grid on mobile; each box opens a dialog with the stage detail from the company pricing guide.
 - The Kitchen Estimator is a white card with a black outline and the small line “Get a Free Price”; it is the active calculator. The Wardrobe Estimator is disabled and marked “Coming later”.
 - Image captions on work, project and render cards use equal-height white glass panels, matching the header material.
-- The studio five-step process places a small line illustration immediately beside each number (01, 02, and so on), with slightly larger step copy.
+- The six-step studio process places a small line illustration immediately beside each number (01–06), with slightly larger step copy. Step 06 covers servicing and replacement.
 - Projects: square cards in a 2×2 grid on mobile and a visible View all renders button.
 - Typography: 16px mobile base, 36–43px headings, 12–15px supporting copy.
 - WhatsApp CTA in the header on every page and in the home booking card. Official number: +91 85270 25058.
