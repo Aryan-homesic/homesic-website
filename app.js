@@ -291,6 +291,29 @@ if (wheel) {
       card.classList.add(offset === 0 ? 'front' : offset === 1 ? 'right' : 'left');
     });
   };
+  let touchStartX = 0, touchStartY = 0, swiped = false;
+  wheel.addEventListener('touchstart', e => {
+    const t = e.touches[0];
+    if (!t) return;
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+    swiped = false;
+  }, { passive: true });
+  wheel.addEventListener('touchend', e => {
+    const t = e.changedTouches[0];
+    if (!t) return;
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+      active = dx < 0 ? (active + 1) % cards.length : (active - 1 + cards.length) % cards.length;
+      paintWheel();
+      swiped = true;
+      setTimeout(() => { swiped = false; }, 400);
+    }
+  }, { passive: true });
+  wheel.addEventListener('click', e => {
+    if (swiped) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   document.getElementById('wheelPrev').addEventListener('click', () => { active = (active - 1 + cards.length) % cards.length; paintWheel(); });
   document.getElementById('wheelNext').addEventListener('click', () => { active = (active + 1) % cards.length; paintWheel(); });
   paintWheel();

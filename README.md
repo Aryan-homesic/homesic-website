@@ -39,9 +39,9 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 
 - New mobile hero: short copy, two estimator cards side by side (Estimator and Auto Estimator), a full-width Book a call button and one photograph.
 - Header: WhatsApp button next to the menu; 44px touch targets; compact two-column menu.
-- Home: horizontal square work/service/project cards, compact 2×2 promise and studio blocks, horizontal four-stage payment strip, testimonial wheel, hidden duplicate details/contact sections.
-- Payment stage boxes open a dialog with the stage detail from the company pricing guide.
-- Projects: square cards in a horizontal snap row and a visible View all renders button.
+- Home: compact 2×2 square card grids for work, services, projects and payment; no horizontal card rows. The estimator sits below the hero. The testimonial wheel supports swipe as well as arrows. The footer lists all 14 cities. Duplicate details/contact sections are hidden on mobile.
+- The four payment stages sit in a 2×2 square grid on mobile; each box opens a dialog with the stage detail from the company pricing guide.
+- Projects: square cards in a 2×2 grid on mobile and a visible View all renders button.
 - Typography: 16px mobile base, 36–43px headings, 12–15px supporting copy.
 - WhatsApp CTA in the header on every page and in the home booking card. Official number: +91 85270 25058.
 - Checked at 390px: all 47 pages have zero horizontal overflow.
@@ -57,7 +57,7 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 
 - Header items now share one 44px baseline; Work, Services, Estimators, About and Contact all sit at the same vertical position.
 - Section rhythm normalised to 96px desktop and 64px mobile; page sections, work, services, studio, promise, stories, booking and contact now use the same measure.
-- The press strip is full-bleed, edge to edge, with four equal columns; it is not tucked into the right corner.
+- The press strip is full-bleed, edge to edge, and auto-rotates all eight media logos.
 - Work and project captions were fixed to their image containers; the glass now overlays the photograph instead of falling below it.
 - Project cards have category filters; project detail pages use a sticky enquiry/summary card.
 - Checked all 47 pages at 390px: zero horizontal overflow.
@@ -122,14 +122,20 @@ The home carousel is a three-card wheel; the full page is `/testimonials/`. Clic
 
 ## Press
 
-The banner after the hero uses four publications found with real HOMESIC articles:
+The banner after the hero rotates all eight media outlets confirmed on the current HOMESIC site:
 
-- Fox Story India, 27 October 2025
-- Business Up 2 Date, 7 October 2025
-- The City Carnival, 11 October 2025
-- The Indian Publisher, 25 October 2025
+- Featuring Daily
+- Business Up 2 Date
+- India News 24×7
+- Fox Story India
+- The Indian Publisher
+- Bharat Bulletin Live
+- The Influencers of India
+- Carnival
 
-Every logo links to one press page (`/press/`). That page links to the original article on each publication. No other channels are shown because no article was found for them.
+Four of the eight outlets have published articles linked from the press page: Fox Story India, Business Up 2 Date, The City Carnival and The Indian Publisher. The other four are shown as confirmed outlet logos, without invented article links.
+
+Every auto-rotating logo links to `/press/`, which lists all eight outlets and links the four published articles. No coverage is invented for the other four.
 
 ## Palette
 
@@ -172,9 +178,9 @@ Writes every `index.html`, `404.html`, `sitemap.xml` and `robots.txt`.
 
 ## Images
 
-44 images are compressed from the current HOMESIC site: 12 project images and 32 service design images. Some are renders. Replace them with final licensed project photography before launch.
+44 project/design images are compressed from the current HOMESIC site. Nine press-logo files are stored in `assets/press/`. Some project images are renders; replace them with final licensed project photography before launch.
 
-Press logos are stored in `assets/press/` and link to the four source articles.
+Press logos are stored in `assets/press/`. Every logo links to `/press/`, which lists all eight outlets and the four published articles.
 
 ## Owner confirmations
 

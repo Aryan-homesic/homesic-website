@@ -24,6 +24,17 @@ PRESS = [
          excerpt="The company stands as a trusted partner for homeowners who dream of creating personalised, luxurious and functional living spaces."),
 ]
 
+MEDIA = [
+    ("Featuring Daily", "featured-daily.webp"),
+    ("Business Up 2 Date", "business.png"),
+    ("India News 24×7", "india-news.png"),
+    ("Fox Story India", "fox.png"),
+    ("The Indian Publisher", "publisher.png"),
+    ("Bharat Bulletin Live", "bharat-bulletin.png"),
+    ("The Influencers of India", "influencers.png"),
+    ("Carnival", "carnival.png"),
+]
+
 # ---------------------------------------------------------------- data
 SERVICES = [
     dict(slug="modular-kitchen", title="Modular kitchens", short="Kitchens", image="kitchen-sage",
@@ -421,7 +432,7 @@ def header(active, root):
     <a href="{root}projects/">Work</a>
     <details><summary>Services</summary>{services}</details>
     <details><summary>Estimators</summary><a href="{ESTIMATOR_URL}" target="_blank" rel="noopener">Kitchen cost estimator</a><span class="mobile-soon">Wardrobe estimator · coming soon</span></details>
-    <details><summary>Cities</summary><a href="{root}cities/">All cities</a>{cities}</details>
+    <details><summary>Cities</summary>{cities}</details>
     <a href="{root}about/">About</a>
     <a href="{root}press/">Press</a>
     <a href="{root}contact-us/">Contact</a>
@@ -433,11 +444,11 @@ def header(active, root):
 def footer(root):
     service_links = "".join(f'<a href="{root}services/{s["slug"]}/">{e(s["title"])}</a>' for s in SERVICES[:5])
     guide_links = "".join(f'<a href="{root}guides/{g["slug"]}/">{e(g["short"])}</a>' for g in GUIDES[:4])
-    city_links = "".join(f'<a href="{root}{c["slug"]}/">{e(c["title"])}</a>' for c in CITIES[:5]) + f'<a href="{root}cities/">All cities</a>'
+    city_links = "".join(f'<a href="{root}{c["slug"]}/">{e(c["title"])}</a>' for c in CITIES)
     return f'''
 <footer class="footer">
   <div class="wrap footer-grid">
-    <div class="footer-brand"><a class="brand brand-footer" href="{root}"><img src="{root}assets/homesic-mark-velvet.png" alt=""><span><b>HOMESIC</b><small>Interiors &amp; Design</small></span></a><p>Design-build interiors for homes across Delhi NCR and Jharkhand.</p><p class="footer-offerings"><a href="{root}homesic/">HOMESIC</a> · <a href="{root}decko-by-homesic/">Decko by HOMESIC</a></p><p class="footer-offerings"><a href="{root}testimonials/">Testimonials</a> · <a href="{root}cities/">All cities</a> · <a href="{root}press/">Press</a> · <a href="{ESTIMATOR_URL}" target="_blank" rel="noopener">Kitchen estimator</a></p></div>
+    <div class="footer-brand"><a class="brand brand-footer" href="{root}"><img src="{root}assets/homesic-mark-velvet.png" alt=""><span><b>HOMESIC</b><small>Interiors &amp; Design</small></span></a><p>Design-build interiors for homes across Delhi NCR and Jharkhand.</p><p class="footer-offerings"><a href="{root}homesic/">HOMESIC</a> · <a href="{root}decko-by-homesic/">Decko by HOMESIC</a></p><p class="footer-offerings"><a href="{root}testimonials/">Testimonials</a> · <a href="{root}press/">Press</a> · <a href="{ESTIMATOR_URL}" target="_blank" rel="noopener">Kitchen estimator</a></p></div>
     <div class="footer-col"><h3>Services</h3>{service_links}</div>
     <div class="footer-col"><h3>Guides</h3>{guide_links}</div>
     <div class="footer-col"><h3>Cities</h3>{city_links}</div>
@@ -608,9 +619,11 @@ def press_body():
   <div class="press-logo"><img src="../assets/press/{item['logo']}" alt="{e(item['name'])}"></div>
   <div><span>{e(item['name'])} · {e(item['date'])}</span><h3>{e(item['title'])}</h3><p>{e(item['excerpt'])}</p><b>Read the article</b></div>
 </a>'''
-    body = hero("Press", "HOMESIC in the press.", "Four publications covered the studio in October 2025. The links below go to the original articles.", "living-white", "Light living room by HOMESIC", "../", [("Home",""),("Press","")], False)
+    media = "".join(f'<div class="press-media-item"><img src="../assets/press/{logo}" alt="{e(name)}" loading="lazy"><span>{e(name)}</span></div>' for name, logo in MEDIA)
+    body = hero("Press", "HOMESIC in the press.", "The studio has been featured across eight media outlets. Four articles are linked below.", "living-white", "Light living room by HOMESIC", "../", [("Home",""),("Press","")], False)
     body += f'''
-<section class="page-section"><div class="wrap"><div class="press-intro"><h2>Coverage.</h2><p>These are the articles as published. The words are theirs, not ours.</p></div><div class="press-list">{cards}</div></div></section>
+<section class="page-section"><div class="wrap"><div class="press-intro"><h2>Featured in eight outlets.</h2><p>These are the media outlets that have featured HOMESIC.</p></div><div class="press-media-grid">{media}</div></div></section>
+<section class="page-section alt"><div class="wrap"><div class="press-intro"><h2>Coverage.</h2><p>Four articles as published. The words are theirs, not ours.</p></div><div class="press-list">{cards}</div></div></section>
 {cta_band("../", "Talk to the studio.")}
 '''
     return body
@@ -825,7 +838,7 @@ testimonials_page = page_shell("Testimonials", "Client testimonials from the pre
 (ROOT / "testimonials/index.html").write_text(testimonials_page, encoding="utf-8")
 
 # Press
-press_page = page_shell("Press", "HOMESIC press coverage: Fox Story India, Business Up 2 Date, The City Carnival and The Indian Publisher.", "press/", "../", press_body(), "press")
+press_page = page_shell("Press", "HOMESIC press coverage across eight media outlets.", "press/", "../", press_body(), "press")
 (ROOT / "press").mkdir(exist_ok=True)
 (ROOT / "press/index.html").write_text(press_page, encoding="utf-8")
 
