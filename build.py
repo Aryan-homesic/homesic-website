@@ -310,6 +310,7 @@ def page_title(title):
 
 def header(active, root):
     services = "".join(f'<a href="{root}services/{s["slug"]}/">{e(s["title"])}</a>' for s in SERVICES)
+    cities = "".join(f'<a href="{root}{c["slug"]}/">{e(c["title"])}</a>' for c in CITIES)
     def navcls(key):
         return "active" if active == key else ""
     return f'''
@@ -332,6 +333,10 @@ def header(active, root):
           <span class="dropdown-note">Wardrobe estimator · coming soon</span>
         </div>
       </div>
+      <div class="nav-item">
+        <span class="nav-parent {navcls("cities")}" tabindex="0">Cities</span>
+        <div class="dropdown cities-drop">{cities}</div>
+      </div>
       <a class="{navcls("about")}" href="{root}about/">About</a>
       <a class="{navcls("contact")}" href="{root}contact-us/">Contact</a>
     </nav>
@@ -344,6 +349,7 @@ def header(active, root):
     <a href="{root}projects/">Work</a>
     <details><summary>Services</summary>{services}</details>
     <details><summary>Estimators</summary><a href="{ESTIMATOR_URL}" target="_blank" rel="noopener">Kitchen cost estimator</a><span class="mobile-soon">Wardrobe estimator · coming soon</span></details>
+    <details><summary>Cities</summary>{cities}</details>
     <a href="{root}about/">About</a>
     <a href="{root}press/">Press</a>
     <a href="{root}contact-us/">Contact</a>

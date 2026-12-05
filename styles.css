@@ -942,3 +942,13 @@ body{background:var(--paper);color:var(--ink)}
 .work .work-copy{background:linear-gradient(135deg,rgba(17,17,17,.82),rgba(17,17,17,.62))!important}
 .details .detail-item figcaption{background:rgba(17,17,17,.7)!important}
 .project-card figcaption{background:linear-gradient(135deg,rgba(17,17,17,.82),rgba(17,17,17,.62))!important}
+
+.mobile-menu{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.cities-drop{display:grid;grid-template-columns:1fr 1fr;min-width:330px;gap:0 12px}
+.cities-drop a{white-space:nowrap}
+.mobile-cta{z-index:40!important}
+@media(max-width:1050px){.cities-drop{display:none}}
+
+.cities-drop{left:auto!important;right:0!important;min-width:330px}
+.nav-item:hover .cities-drop,.nav-item:focus-within .cities-drop{display:grid!important;grid-template-columns:1fr 1fr}
+@media(max-width:1050px){.nav-item:hover .cities-drop,.nav-item:focus-within .cities-drop{display:none!important}}
