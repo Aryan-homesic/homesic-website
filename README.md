@@ -40,7 +40,7 @@ python -m http.server 8081
 # http://localhost:8081
 ```
 
-Open `index.html` for the home page.
+Open `index.html` directly for the home page. Every internal page link points to an explicit `index.html`, so the site works from the folder without a server and still works on a server.
 
 ## Build
 
