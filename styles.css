@@ -1083,3 +1083,145 @@ body{background:var(--paper);color:var(--ink)}
 @media(max-width:1000px){.payment-head{grid-template-columns:1fr;gap:8px}.payment-head p{margin-left:0}.payment-grid{grid-template-columns:1fr 1fr}.payment-stage{min-height:240px}.payment-stage:nth-child(2){border-right:0}.payment-stage:nth-child(n+3){border-top:1px solid rgba(17,17,17,.14)}.payment-stage:nth-child(3){padding-left:0}.promise-grid{grid-template-columns:1fr 1fr!important}}
 @media(max-width:800px){.payment-plan{padding:64px 0}.payment-grid{grid-template-columns:1fr 1fr}.payment-stage b{font-size:68px}.payment-stage h3{font-size:24px}}
 @media(max-width:540px){.payment-grid{grid-template-columns:1fr}.payment-stage{border-right:0;border-top:1px solid rgba(17,17,17,.14);padding:18px 0;min-height:0}.payment-stage:first-child{border-top:0;padding-top:0}.payment-stage+.payment-stage{padding-left:0}.payment-stage b{font-size:62px;margin-top:10px}.payment-stage p{max-width:none}.promise-grid{grid-template-columns:1fr!important}}
+
+/* readability pass: subtle but legible microcopy */
+:root{--muted:rgba(17,17,17,.7);--muted-soft:rgba(17,17,17,.62);--muted-strong:rgba(17,17,17,.8)}
+.brand small{font-size:9.5px;color:var(--muted)}
+.nav a,.nav-parent{font-size:12px}
+.btn,.header-cta{font-size:11px!important}
+.hero-lede{color:var(--muted)}
+.hero-meta,.hero-proof span{font-size:11px;color:var(--muted)}
+.hero-proof b{font-size:23px}
+.hero-glass span{font-size:9.5px;color:rgba(255,255,255,.82)}
+.hero-glass small{font-size:10.5px;color:rgba(255,255,255,.82)}
+.head-note{font-size:12.5px!important;line-height:1.5;color:var(--muted)!important;max-width:340px}
+.breadcrumbs{font-size:10.5px;color:var(--muted)}
+.page-lede{color:var(--muted)}
+.work-copy span{font-size:10.5px!important;color:rgba(255,255,255,.82)!important}
+.work-copy b,.work-copy h3{font-size:28px}
+.work-more .text-link,.text-link{font-size:11.5px}
+.service-card p{font-size:12px;color:var(--muted)}
+.service-note{font-size:11.5px;color:var(--muted)}
+.scope-grid span{font-size:11.5px;color:var(--muted-strong)}
+.studio-lede{color:var(--muted)}
+.studio-steps span{font-size:18px}
+.studio-steps b{font-size:11px}
+.studio-steps p{font-size:10.5px;color:var(--muted)}
+.detail-note span,.detail-note p{color:var(--ink)}
+.detail-note .text-link{font-size:11px}
+.details .detail-item figcaption{font-size:10px}
+.stat-grid span{font-size:10.5px;color:var(--muted)}
+.practice-grid p{font-size:11px;color:var(--muted)}
+.team-profile small{font-size:10.5px;color:var(--muted-soft)}
+.team-profile p{font-size:12px;color:var(--muted)}
+.payment-head p{font-size:12.5px;color:var(--muted)}
+.payment-stage>span{font-size:10px;color:var(--muted-soft)}
+.payment-stage p{font-size:11.5px;color:var(--muted)}
+.payment-foot{font-size:10.5px;color:var(--muted-soft)}
+.promise-head p{font-size:12px;color:var(--muted)}
+.promise-grid p{font-size:11.5px;color:var(--muted)}
+.stories-head p{font-size:12px;color:var(--muted)}
+.story figcaption{font-size:10.5px;color:var(--muted)}
+.story figcaption span{font-size:10px;color:var(--muted-soft)}
+.payment-plan .head-note{font-size:12px}
+.press-banner .press-row>span{font-size:9.5px;color:rgba(17,17,17,.6)}
+.press-intro p{font-size:12px;color:var(--muted)}
+.press-item span{font-size:10px;color:var(--muted-soft)}
+.press-item p{font-size:12px;color:var(--muted)}
+.press-item b{font-size:11px}
+.estimator-head p{font-size:12px;color:var(--muted)}
+.estimator-card span{font-size:9.5px;color:var(--muted-soft)}
+.estimator-card p{font-size:12px;color:var(--muted)}
+.estimator-card b{font-size:11px}
+.booking-lede{color:rgba(255,255,255,.78)!important}
+.booking .checklist li{font-size:11.5px;color:rgba(255,255,255,.82)!important}
+.booking-card .booking-label{font-size:10px;color:rgba(255,255,255,.78)}
+.booking-card p{font-size:12px;color:rgba(255,255,255,.84)!important}
+.booking-note,.booking-phone{font-size:10px!important;color:rgba(255,255,255,.78)!important}
+.contact-details p{font-size:12px;color:var(--muted)}
+.contact-form label{font-size:11px}
+.contact-form input,.contact-form select,.contact-form textarea{font-size:13px}
+.form-note{font-size:10.5px;color:var(--muted-soft)}
+.cta-grid p{font-size:13px;color:var(--muted)}
+.cta-proof{font-size:10.5px!important;color:var(--muted-soft)!important}
+.cta-phone{font-size:10.5px;color:var(--muted)}
+.footer-brand p,.footer-col a,.footer-contact p,.footer-contact a{font-size:10.5px;color:var(--muted)!important}
+.footer-col h3{font-size:10px;color:rgba(17,17,17,.55)!important}
+.footer-bottom{font-size:10px;color:var(--muted-soft)!important}
+.footer-cin{font-size:9.5px;color:var(--muted-soft)!important}
+.page-section .body-copy,.article-body p{font-size:13.5px;color:var(--muted)}
+.checklist li{font-size:12px;color:var(--muted)}
+.listing-card span{font-size:9.5px;color:var(--muted-soft)}
+.listing-card p{font-size:11.5px;color:var(--muted)}
+.listing-card h3{font-size:28px}
+.project-card figcaption span{font-size:10.5px;color:rgba(255,255,255,.82)!important}
+.project-card figcaption b{font-size:20px}
+.project-meta span{font-size:10px;color:var(--muted-soft)}
+.project-meta b{font-size:13px}
+.project-filters button{font-size:10.5px}
+.quote-table th{font-size:9.5px;color:var(--muted-soft)}
+.quote-table td{font-size:11px;color:var(--ink)}
+.quote-table td span{font-size:9.5px;color:var(--muted-soft)}
+.quote-summary div{font-size:11px;color:var(--muted)}
+.quote-total{font-size:12px!important}
+.pay-card th{font-size:9.5px;color:var(--muted-soft)}
+.pay-card td{font-size:11px;color:var(--ink)}
+.pay-card td span{font-size:9.5px;color:var(--muted-soft)}
+.pay-card .pay-intro{font-size:10.5px;color:var(--muted-soft)}
+.pay-card .token-small{font-size:9.5px;color:var(--muted-soft)}
+.design-card figcaption{font-size:10px;color:#fff;background:rgba(17,17,17,.78)}
+.render-card figcaption span{font-size:9px;color:rgba(255,255,255,.8)}
+.render-card figcaption b{font-size:18px}
+.office p{font-size:11px;color:var(--muted)}
+.office-note{font-size:10px;color:var(--muted-soft)}
+.catalogue-group li{font-size:11px;color:var(--muted)}
+.catalogue-group h3{font-size:24px}
+.article-body h2{font-size:36px}
+.toc a{font-size:11px}
+.article-body .lead{font-size:23px}
+.dialog-small{font-size:10px;color:var(--muted-soft)}
+.booking-dialog label{font-size:11px}
+.booking-dialog input,.booking-dialog select,.booking-dialog textarea{font-size:12.5px}
+.lightbox-bar p{font-size:11px;color:var(--muted)}
+.lightbox-link{font-size:10.5px}
+@media(max-width:800px){
+ .head-note{font-size:12px!important}
+ .hero-meta,.hero-proof span{font-size:10.5px}
+ .footer-brand p,.footer-col a,.footer-contact p,.footer-contact a{font-size:11px}
+ .quote-table td,.pay-card td{font-size:10.5px}
+}
+
+/* final legibility floor for labels and small copy */
+.dropdown-note{font-size:10px!important;color:rgba(17,17,17,.68)!important;line-height:1.45}
+.hero .text-link,.text-link{font-size:11px!important}
+.hero-glass span{font-size:10px}
+.hero-glass small{font-size:10.5px}
+.detail-item figcaption,.design-card figcaption{font-size:10.5px!important}
+.listing-card span{font-size:10px!important;color:rgba(17,17,17,.7)!important}
+.quote-table th,.pay-card th{font-size:10px!important;color:rgba(17,17,17,.7)!important}
+.quote-table td span,.pay-card td span{font-size:10px!important;color:rgba(17,17,17,.7)!important}
+.pay-card .token-small{font-size:10px!important;color:rgba(17,17,17,.7)!important}
+.payment-foot{font-size:10.5px!important;color:rgba(17,17,17,.7)!important}
+.cta-proof{font-size:10.5px!important;color:rgba(17,17,17,.72)!important}
+.office-note{font-size:10.5px!important;color:rgba(17,17,17,.7)!important}
+.footer-col h3{font-size:10.5px!important;color:rgba(17,17,17,.65)!important}
+.footer-bottom{font-size:10.5px!important;color:rgba(17,17,17,.7)!important}
+.footer-cin{font-size:10px!important;color:rgba(17,17,17,.65)!important}
+.dialog-copy{color:rgba(17,17,17,.72)!important}
+.dialog-small{font-size:10.5px!important;color:rgba(17,17,17,.72)!important}
+.booking-note,.booking-phone{font-size:10.5px!important}
+.press-banner .press-row>span{font-size:10px!important;color:rgba(17,17,17,.68)!important}
+
+.brand small{font-size:10px!important}
+.render-card figcaption span{font-size:10px!important}
+.press-banner .press-row>span{font-size:10px!important}
+.project-card figcaption span{font-size:10.5px!important}
+
+.brand small,.footer .brand small{font-size:10.5px!important;color:rgba(17,17,17,.7)!important}
+.dropdown-note{font-size:10.5px!important}
+.estimator-card span{font-size:10.5px!important}
+.hero-glass span{font-size:10.5px!important}
+.press-banner .press-row>span{font-size:10.5px!important}
+.payment-stage>span{font-size:10.5px!important}
+.story figcaption b{font-size:10.5px!important}
+.booking-card .booking-label{font-size:10.5px!important}

@@ -32,6 +32,13 @@ The public HOMESIC website: 41 content pages plus a 404, built from `HOMESIC_Web
 
 Source: current homsic.com pages and the archived older HOMESIC site. The 275+ About stat and 300+ home figure come from different source pages and should be reconciled by the owner.
 
+## Readability
+
+- Raised the microcopy floor: labels are 10.5–11px, body supporting text 12–13.5px, with stronger muted contrast.
+- Removed low-value lines: the work-section note, details note, team note, FAQ note and form reassurance.
+- Kept only subtext that explains a decision, a stage, a constraint or a project.
+- Checked all templates at desktop and mobile; no meaningful copy below 10px except legal/status labels.
+
 ## Layout QA
 
 - Header items now share one 44px baseline; Work, Services, Estimators, About and Contact all sit at the same vertical position.
