@@ -4,6 +4,25 @@ import re
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://homsic.com"
+ESTIMATOR_URL = "https://aryan-homesic.github.io/homesic-kitchen-estimator/"
+PRESS = [
+    dict(name="Fox Story India", logo="fox.png", date="27 October 2025",
+         title="Homesic Interiors & Design Pvt. Ltd.: Turning Every Dream House into Reality",
+         url="https://foxstoryindia.com/2025/10/27/homesic-interiors-design-pvt-ltd-turning-every-dream-house-into-reality/",
+         excerpt="In the ever-evolving world of home interiors, where design meets emotion, Homesic Interiors & Design Pvt. Ltd. has emerged as one of India's most promising names in the interior design industry."),
+    dict(name="Business Up 2 Date", logo="business.webp", date="7 October 2025",
+         title="Homesic Interiors Design Pvt. Ltd. | Dream Homes",
+         url="https://businessup2date.com/homesic-interiors-design/",
+         excerpt="Built on passion, precision and purpose, the company stands as a trusted partner for homeowners who want personalised, luxurious and functional living spaces."),
+    dict(name="The City Carnival", logo="carnival.png", date="11 October 2025",
+         title="Homesic Interiors Design Pvt. Ltd.: Redefining Luxury Homes",
+         url="https://thecitycarnival.com/homesic-interiors/",
+         excerpt="Homesic Interiors Design Pvt. Ltd. has emerged as one of India's most promising names in the interior design industry."),
+    dict(name="The Indian Publisher", logo="publisher.png", date="25 October 2025",
+         title="Homesic Interiors: Redefining Modern Home Design in India",
+         url="https://theindianpublisher.com/2025/10/25/homesic-interiors-design-pvt-ltd/",
+         excerpt="The company stands as a trusted partner for homeowners who dream of creating personalised, luxurious and functional living spaces."),
+]
 
 # ---------------------------------------------------------------- data
 SERVICES = [
@@ -291,8 +310,6 @@ def page_title(title):
 
 def header(active, root):
     services = "".join(f'<a href="{root}services/{s["slug"]}/">{e(s["title"])}</a>' for s in SERVICES)
-    guides = "".join(f'<a href="{root}guides/{g["slug"]}/">{e(g["title"])}</a>' for g in GUIDES)
-    cities = "".join(f'<a href="{root}{c["slug"]}/">{e(c["title"])}</a>' for c in CITIES)
     def navcls(key):
         return "active" if active == key else ""
     return f'''
@@ -303,36 +320,35 @@ def header(active, root):
       <span><b>HOMESIC</b><small>Interiors &amp; Design</small></span>
     </a>
     <nav class="nav" aria-label="Main navigation">
-      <a class="{navcls("home")}" href="{root}">Home</a>
       <a class="{navcls("work")}" href="{root}projects/">Work</a>
       <div class="nav-item">
         <a class="{navcls("services")}" href="{root}services/">Services</a>
         <div class="dropdown">{services}</div>
       </div>
       <div class="nav-item">
-        <span class="nav-parent {navcls("guides")}" tabindex="0">Guides</span>
-        <div class="dropdown">{guides}</div>
+        <span class="nav-parent {navcls("estimators")}" tabindex="0">Estimators</span>
+        <div class="dropdown estimator-drop">
+          <a href="{ESTIMATOR_URL}" target="_blank" rel="noopener">Kitchen cost estimator</a>
+          <span class="dropdown-note">Wardrobe estimator · coming soon</span>
+        </div>
       </div>
-      <div class="nav-item">
-        <span class="nav-parent {navcls("cities")}" tabindex="0">Cities</span>
-        <div class="dropdown">{cities}</div>
-      </div>
-      <a class="{navcls("about")}" href="{root}about/">Studio</a>
+      <a class="{navcls("about")}" href="{root}about/">About</a>
       <a class="{navcls("contact")}" href="{root}contact-us/">Contact</a>
     </nav>
-    <button class="btn header-cta" data-open-token>Book a consultation</button>
+    <button class="btn header-cta" data-open-booking>Book a call</button>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
   </div>
 </header>
 <div class="mobile-menu" id="mobileMenu" hidden>
   <nav aria-label="Mobile navigation">
-    <a href="{root}">Home</a><a href="{root}projects/">Work</a>
+    <a href="{root}projects/">Work</a>
     <details><summary>Services</summary>{services}</details>
-    <details><summary>Guides</summary>{guides}</details>
-    <details><summary>Cities</summary>{cities}</details>
-    <a href="{root}about/">Studio</a><a href="{root}contact-us/">Contact</a>
+    <details><summary>Estimators</summary><a href="{ESTIMATOR_URL}" target="_blank" rel="noopener">Kitchen cost estimator</a><span class="mobile-soon">Wardrobe estimator · coming soon</span></details>
+    <a href="{root}about/">About</a>
+    <a href="{root}press/">Press</a>
+    <a href="{root}contact-us/">Contact</a>
   </nav>
-  <button class="btn" data-open-token>Book a consultation</button>
+  <button class="btn" data-open-booking>Book a call</button>
   <p>Gurugram · Delhi NCR<br><a href="tel:+918527025058">+91 85270 25058</a></p>
 </div>'''
 
@@ -343,7 +359,7 @@ def footer(root):
     return f'''
 <footer class="footer">
   <div class="wrap footer-grid">
-    <div class="footer-brand"><a class="brand brand-footer" href="{root}"><img src="{root}assets/homesic-mark-velvet.png" alt=""><span><b>HOMESIC</b><small>Interiors &amp; Design</small></span></a><p>Design-build interiors for homes across Delhi NCR and Jharkhand.</p><p class="footer-offerings"><a href="{root}homesic/">HOMESIC</a> · <a href="{root}decko-by-homesic/">Decko by HOMESIC</a></p></div>
+    <div class="footer-brand"><a class="brand brand-footer" href="{root}"><img src="{root}assets/homesic-mark-velvet.png" alt=""><span><b>HOMESIC</b><small>Interiors &amp; Design</small></span></a><p>Design-build interiors for homes across Delhi NCR and Jharkhand.</p><p class="footer-offerings"><a href="{root}homesic/">HOMESIC</a> · <a href="{root}decko-by-homesic/">Decko by HOMESIC</a></p><p class="footer-offerings"><a href="{root}press/">Press</a> · <a href="{ESTIMATOR_URL}" target="_blank" rel="noopener">Kitchen estimator</a></p></div>
     <div class="footer-col"><h3>Services</h3>{service_links}</div>
     <div class="footer-col"><h3>Guides</h3>{guide_links}</div>
     <div class="footer-col"><h3>Cities</h3>{city_links}</div>
@@ -352,22 +368,24 @@ def footer(root):
   <div class="wrap footer-bottom"><span>© <span id="year">2026</span> HOMESIC Interiors &amp; Design Pvt. Ltd.</span><span>Gurugram · Delhi NCR · Jharkhand</span></div>
 </footer>'''
 
-def token_dialog(root):
+def booking_dialog(root):
+    times = ["10:00 AM", "11:00 AM", "12:00 PM", "3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM"]
+    opts = "".join(f"<option>{t}</option>" for t in times)
     return f'''
-<dialog class="token-dialog" id="tokenDialog">
-  <button class="dialog-close" id="dialogClose" aria-label="Close">×</button>
-  <p class="kicker">Book a consultation</p>
-  <h3><span data-token-amount>₹10,000</span> token</h3>
-  <p class="dialog-copy">Tell us where to send the secure payment link. The token is adjusted against your project.</p>
-  <form id="tokenForm" novalidate>
-    <label for="tokenName">Your name<input id="tokenName" name="name" autocomplete="name" placeholder="Arya Kumar" required></label>
-    <label for="tokenPhone">Phone<input id="tokenPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+91 98..." required></label>
-    <label for="tokenCity">City<select id="tokenCity" name="city" required><option value="">Select a city</option>{"".join(f"<option>{e(c['title'])}</option>" for c in CITIES)}<option>Other</option></select></label>
-    <p class="form-error" id="tokenError" role="alert"></p>
-    <button class="btn" type="submit">Request payment link</button>
-    <p class="dialog-small">No payment is taken on this page. A secure link follows on WhatsApp. Prefer to talk first? <a href="{root}contact-us/">Send an enquiry</a> or call <a href="tel:+918527025058">+91 85270 25058</a>.</p>
+<dialog class="booking-dialog" id="bookingDialog">
+  <button class="dialog-close" id="bookingClose" aria-label="Close">×</button>
+  <h3>Book a call.</h3>
+  <p class="dialog-copy">Choose a date and a time for a 30-minute call with the studio. No payment, no commitment.</p>
+  <form id="bookingForm" novalidate>
+    <div class="booking-row"><label for="bookingName">Your name<input id="bookingName" name="name" autocomplete="name" placeholder="Arya Kumar" required></label><label for="bookingPhone">Phone<input id="bookingPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+91 98..." required></label></div>
+    <label for="bookingCity">City<select id="bookingCity" name="city" required><option value="">Select a city</option>{"".join(f"<option>{e(c['title'])}</option>" for c in CITIES)}<option>Other</option></select></label>
+    <div class="booking-row"><label for="bookingDate">Preferred date<input id="bookingDate" name="date" type="date" required></label><label for="bookingTime">Preferred time<select id="bookingTime" name="time" required><option value="">Select a time</option>{opts}</select></label></div>
+    <label for="bookingNote">What would you like to discuss?<textarea id="bookingNote" name="note" rows="3" placeholder="Kitchen, wardrobes, full home"></textarea></label>
+    <p class="form-error" id="bookingError" role="alert"></p>
+    <button class="btn" type="submit">Request this call</button>
+    <p class="dialog-small">We confirm the slot on WhatsApp. Prefer to write? <a href="{root}contact-us/">Send an enquiry</a> or call <a href="tel:+918527025058">+91 85270 25058</a>.</p>
   </form>
-  <div class="dialog-success" id="tokenSuccess" hidden><h4>Request received.</h4><p>We will send the secure payment link on WhatsApp within one working day.</p></div>
+  <div class="dialog-success" id="bookingSuccess" hidden><h4>Call requested.</h4><p>We will confirm your preferred date and time on WhatsApp within one working day.</p></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>'''
 
@@ -395,15 +413,15 @@ def page_shell(title, desc, path, root, body, active=""):
 {header(active, root)}
 <main id="main">{body}</main>
 {footer(root)}
-<button class="mobile-cta" data-open-token>Book a consultation</button>
-{token_dialog(root)}
+<button class="mobile-cta" data-open-booking>Book a call</button>
+{booking_dialog(root)}
 <script src="{root}app.js"></script>
 </body>
 </html>'''
 
 def hero(kicker, title, lede, image, alt, root, crumbs, ctas=True):
     crumb = " / ".join(f'<a href="{root}{p}">{e(t)}</a>' if p else f'<span>{e(t)}</span>' for t, p in crumbs)
-    actions = f'<button class="btn" data-open-token>Book a consultation</button><a class="text-link" href="{root}projects/">See the work</a>' if ctas else ""
+    actions = f'<button class="btn" data-open-booking>Book a call</button><a class="text-link" href="{root}projects/">See the work</a>' if ctas else ""
     return f'''
 <section class="page-hero">
   <div class="wrap">
@@ -418,7 +436,7 @@ def hero(kicker, title, lede, image, alt, root, crumbs, ctas=True):
 def cta_band(root, title="Start with a conversation.", text="Tell us the rooms, the city and a rough budget. We will tell you what is realistic."):
     return f'''
 <section class="cta-band">
-  <div class="wrap cta-grid"><div><h2>{e(title)}</h2><p>{e(text)}</p><p class="cta-proof">300+ homes delivered. 10+ years. One studio.</p></div><div><button class="btn" data-open-token>Book a consultation</button><p class="cta-phone">Or call <a href="tel:+918527025058">+91 85270 25058</a></p></div></div>
+  <div class="wrap cta-grid"><div><h2>{e(title)}</h2><p>{e(text)}</p><p class="cta-proof">One team. Every trade. 10-year warranty.</p></div><div><button class="btn" data-open-booking>Book a call</button><p class="cta-phone">Or call <a href="tel:+918527025058">+91 85270 25058</a></p></div></div>
 </section>'''
 
 def service_cards(root, slugs):
@@ -458,7 +476,7 @@ def project_page(p):
     total = sub + gst
     quote_rows = "".join(f'<tr><td><b>{e(item)}</b><br><span>{e(spec)}</span></td><td>{qty}</td><td>{inr(rate)}</td><td>{inr(qty * rate)}</td></tr>' for item, spec, qty, rate in p["quote"])
     pay_rows = ""
-    for label, share, when in [("Token", .10, "On booking"), ("Production", .50, "Before production"), ("Near completion", .35, "Before dispatch"), ("Handover", .05, "On handover")]:
+    for label, share, when in [("Booking", .10, "On booking"), ("Production", .50, "Before production"), ("Near completion", .35, "Before dispatch"), ("Handover", .05, "On handover")]:
         pay_rows += f'<tr><td><b>{label}</b><br><span>{when}</span></td><td>{int(share*100)}%</td><td>{inr(round(total*share))}</td></tr>'
     gallery = "".join(f'<figure><img src="{asset("../../", img)}" alt="{e(p["title"])}" loading="lazy"></figure>' for img in p["gallery"])
     materials = "".join(f'<div class="material-card"><h3>{e(m.split(",",1)[0])}</h3><p>{e(m.split(",",1)[1] if "," in m else "Selected for this project.")}</p></div>' for m in p["materials"])
@@ -476,9 +494,24 @@ def project_page(p):
   <div><p class="kicker">Indicative quotation</p><h2>What a similar scope costs.</h2><p class="body-copy">A sample quote for the same scope. Final pricing follows site measurement, material selection and GST. This is not a bill.</p>
   <table class="quote-table"><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>{quote_rows}</tbody></table>
   <div class="quote-summary"><div><span>Subtotal</span><b>{inr(sub)}</b></div><div><span>GST 18%</span><b>{inr(gst)}</b></div><div class="quote-total"><span>Indicative total</span><b>{inr(total)}</b></div></div></div>
-  <aside class="pay-card"><h3>Payment schedule.</h3><p class="pay-intro">Four stages.</p><table><thead><tr><th>Stage</th><th>Share</th><th>Amount</th></tr></thead><tbody>{pay_rows}</tbody></table><p class="token-small">Token is adjustable against the project. The sample schedule is indicative, not a demand.</p><button class="btn" data-open-token>Book a consultation</button></aside>
+  <aside class="pay-card"><h3>Payment schedule.</h3><p class="pay-intro">Four stages.</p><table><thead><tr><th>Stage</th><th>Share</th><th>Amount</th></tr></thead><tbody>{pay_rows}</tbody></table><p class="token-small">The 10% booking payment confirms the schedule. The sample is indicative, not a demand.</p><button class="btn" data-open-booking>Book a call</button></aside>
 </div></section>
 {cta_band("../../", "Want a scope like this?")}
+'''
+    return body
+
+def press_body():
+    cards = ""
+    for item in PRESS:
+        cards += f'''
+<a class="press-item" href="{item['url']}" target="_blank" rel="noopener">
+  <div class="press-logo"><img src="../assets/press/{item['logo']}" alt="{e(item['name'])}"></div>
+  <div><span>{e(item['name'])} · {e(item['date'])}</span><h3>{e(item['title'])}</h3><p>{e(item['excerpt'])}</p><b>Read the article</b></div>
+</a>'''
+    body = hero("Press", "HOMESIC in the press.", "Four publications covered the studio in October 2025. The links below go to the original articles.", "living-white", "Light living room by HOMESIC", "../", [("Home",""),("Press","")], False)
+    body += f'''
+<section class="page-section"><div class="wrap"><div class="press-intro"><h2>Coverage.</h2><p>These are the articles as published. The words are theirs, not ours.</p></div><div class="press-list">{cards}</div></div></section>
+{cta_band("../", "Talk to the studio.")}
 '''
     return body
 
@@ -490,7 +523,6 @@ def home_body():
     body = src[start:end]
     # home links
     body = body.replace('href="#work"', 'href="projects/"')
-    body = body.replace('href="#token"', 'href="#token"')
     # service cards -> links
     for s in SERVICES:
         body = re.sub(
@@ -666,6 +698,11 @@ for o in OFFERINGS:
     out = page_shell(o["title"], o["lede"], f"{o['slug']}/", "../", body, "")
     (d / "index.html").write_text(out, encoding="utf-8")
 
+# Press
+press_page = page_shell("Press", "HOMESIC press coverage: Fox Story India, Business Up 2 Date, The City Carnival and The Indian Publisher.", "press/", "../", press_body(), "press")
+(ROOT / "press").mkdir(exist_ok=True)
+(ROOT / "press/index.html").write_text(press_page, encoding="utf-8")
+
 # Contact
 contact_body = hero("Contact", "Let's make your home.", "Tell us the rooms, the city and a rough budget. We will reply within one working day.", "living-white", "Living room by HOMESIC", "../", [("Home",""),("Contact","")], False)
 contact_body += f'''
@@ -703,7 +740,7 @@ paths += [f"services/{x['slug']}/" for x in SERVICES]
 paths += [f"guides/{x['slug']}/" for x in GUIDES]
 paths += [f"{x['slug']}/" for x in CITIES]
 paths += [f"projects/{x['slug']}/" for x in PROJECTS]
-paths += ["homesic/", "decko-by-homesic/"]
+paths += ["press/", "homesic/", "decko-by-homesic/"]
 urls = "".join(f"<url><loc>{SITE}/{path}</loc></url>" for path in paths)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding="utf-8")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")

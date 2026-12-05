@@ -1,57 +1,89 @@
 # HOMESIC website
 
-The complete website built from `HOMESIC_Website_Master_Specification.pdf`, plus 8 project-detail pages and a 404.
+The public HOMESIC website: 41 content pages plus a 404, built from `HOMESIC_Website_Master_Specification.pdf`.
 
-**No software.** No client portal, project viewing, dashboards or operational pages. This is the public website only.
+**No software, client portal, project tracking or dashboards.** This is the public website only.
 
 ## Pages
 
 - Home
 - About
 - Services index + 8 service pages
-- Projects index + 8 project-detail pages with project data, gallery, indicative quotation and payment schedule
+- Projects index + 8 project-detail pages
 - 7 guide pages
 - 10 city pages
 - 2 offering pages
+- Press coverage
 - Contact
 - 404
 
-40 content pages: the 32-page plan plus 8 project-detail pages, and 404. The original `/sample-page/` is retired.
+## Direction
 
-## Premium and conversion pass
+- White background throughout. Photography and type carry the page; pink is an accent.
+- Header is simplified to Work, Services, Estimators, About, Contact and one booking button.
+- Header turns translucent with a blur when the page scrolls.
+- Buttons are rounded, with a soft lift and a clear hover state.
+- No token, no payment step for an enquiry, and no payment link.
+- The primary conversion is a 30-minute call, booked with a date and time.
 
-- Reduced the all-pastel surface to Cloud, Ink and one accent. Work and footer are dark; pink is now an accent, not the default.
-- Removed every eyebrow label, the circular 300+ badge, the vertical portfolio label and the rounded-pill buttons.
-- Squared the photography and cards; kept the serif display face but reduced its scale.
-- Added proof above the fold: 300+ homes, 10+ years, Gurugram and Delhi NCR.
-- Added client stories, press names, a clearer “Book a consultation” CTA and a mobile CTA bar.
-- Reframed the token section from “Start with a token” to “Start with a conversation”.
-- Added indicative project values and a proof line to the closing CTA.
+## Booking
 
-## Placeholder data to approve
+Every “Book a call” button opens a dialog with:
 
-The following are placeholders for owner review, not verified claims:
+- Name, phone and city
+- Preferred date (calendar)
+- Preferred time
+- A short note
 
-- Client stories and names
-- Press names
-- 300+ homes and 10+ years
-- ₹2.5 lakh kitchen and ₹8 lakh full-home starting values
-- Project quotes, totals and payment schedules
-- Token amount and refund wording
+No payment is requested. The form validates in the browser and shows a success state. There is no backend; connect the request to WhatsApp, email or a calendar service before launch.
+
+## Kitchen estimator
+
+Live link: **https://aryan-homesic.github.io/homesic-kitchen-estimator/**
+
+It is linked from:
+
+- The hero
+- The Estimators section on the home page
+- The Estimators menu
+- The footer
+
+A wardrobe estimator card and menu item are reserved, marked “coming soon”. No fake link is attached.
+
+## Payments and warranty
+
+The home page now states the offer directly:
+
+- One team coordinates civil work, carpentry, plumbing, electricals, painting and installation.
+- Payments are staged: 10% booking, 50% production, 35% before dispatch, 5% on handover.
+- Scope, materials, dates and payments are in a signed agreement.
+- 10-year warranty with free replacement of damaged parts.
+
+These claims came from the current HOMESIC site and need owner confirmation before launch.
+
+## Press
+
+The banner after the hero uses four publications found with real HOMESIC articles:
+
+- Fox Story India, 27 October 2025
+- Business Up 2 Date, 7 October 2025
+- The City Carnival, 11 October 2025
+- The Indian Publisher, 25 October 2025
+
+Every logo links to one press page (`/press/`). That page links to the original article on each publication. No other channels are shown because no article was found for them.
 
 ## Palette
 
-Strictly the five supplied codes:
-
 | Name | Hex |
 |---|---|
+| White | `#FFFFFF` |
 | Cloud Whisper | `#CDDDDD` |
 | Petal Sugar | `#FECBCB` |
 | Rose Fog | `#EDD8DC` |
 | Blush Mirage | `#F1B3B8` |
 | Velvet Bloom | `#F49399` |
 
-`#111111` is used only for text and hairlines. No other UI colours are introduced. The logo is a single-colour Velvet Bloom mark. Photography keeps its natural colours.
+`#111111` is text, buttons and hairlines. Pink is used sparingly.
 
 ## Run
 
@@ -61,43 +93,27 @@ python -m http.server 8081
 # http://localhost:8081
 ```
 
-Open `index.html` directly for the home page. Every internal page link points to an explicit `index.html`, so the site works from the folder without a server and still works on a server.
+Open `index.html` directly for the home page. Every internal page link points to an explicit `index.html`, so the site works from the folder and on a server.
 
 ## Build
-
-The pages are generated from data in `build.py`:
 
 ```bash
 python build.py
 ```
 
-It writes every `index.html`, `404.html`, `sitemap.xml` and `robots.txt`.
-
-## Token flow
-
-The home page and every page header show a **₹10,000 design-session token** placeholder. The dialog asks for a secure payment link; no payment is taken on this site.
-
-Change the amount in one place:
-
-```js
-const TOKEN_AMOUNT = '₹10,000';
-```
-
-in `app.js`.
-
-## Forms
-
-- Token form: name, phone, city; request a payment link
-- Contact form: name, phone, email, city, service, message
-- Both validate in the browser and show a success state. No backend is connected.
+Writes every `index.html`, `404.html`, `sitemap.xml` and `robots.txt`.
 
 ## Images
 
 12 project images are compressed from the current HOMESIC site. Some are renders. Replace them with final licensed project photography before launch.
 
-## Notes
+Press logos are stored in `assets/press/` and link to the four source articles.
 
-- Press and claims from the old site are not repeated unless verified.
-- No client portal or operations software is linked.
-- The 404 uses a plain, useful return path.
-- Sitemap and robots are included.
+## Placeholders to approve
+
+- Client stories and names
+- 300+ homes and 10+ years
+- Project quotes and payment schedules
+- 10-year warranty wording
+- Press usage permission
+- Booking destination (WhatsApp, email or calendar)

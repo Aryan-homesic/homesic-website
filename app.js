@@ -1,15 +1,13 @@
 const header = document.getElementById('siteHeader');
 const menuBtn = document.getElementById('menuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
-const dialog = document.getElementById('tokenDialog');
-const dialogClose = document.getElementById('dialogClose');
-const tokenForm = document.getElementById('tokenForm');
-const tokenError = document.getElementById('tokenError');
-const tokenSuccess = document.getElementById('tokenSuccess');
+const dialog = document.getElementById('bookingDialog');
+const dialogClose = document.getElementById('bookingClose');
+const bookingForm = document.getElementById('bookingForm');
+const bookingError = document.getElementById('bookingError');
+const bookingSuccess = document.getElementById('bookingSuccess');
 const toast = document.getElementById('toast');
 let toastTimer;
-const TOKEN_AMOUNT = '₹10,000';
-document.querySelectorAll('[data-token-amount]').forEach(el => el.textContent = TOKEN_AMOUNT);
 
 function showToast(message) {
   toast.textContent = message;
@@ -18,9 +16,11 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove('on'), 2600);
 }
 
-window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 10);
-}, { passive: true });
+function setHeaderState() {
+  header.classList.toggle('scrolled', window.scrollY > 12);
+}
+window.addEventListener('scroll', setHeaderState, { passive: true });
+setHeaderState();
 
 function closeMenu() {
   mobileMenu.hidden = true;
@@ -42,52 +42,57 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !mobileMenu.hidden) closeMenu();
 });
 
-function openToken() {
-  tokenForm.hidden = false;
-  tokenSuccess.hidden = true;
-  tokenError.textContent = '';
+function localISODate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function openBooking() {
+  bookingForm.hidden = false;
+  bookingSuccess.hidden = true;
+  bookingError.textContent = '';
+  const date = document.getElementById('bookingDate');
+  if (date && !date.min) date.min = localISODate(new Date());
   if (typeof dialog.showModal === 'function') dialog.showModal();
   else dialog.setAttribute('open', '');
   document.body.style.overflow = 'hidden';
-  setTimeout(() => document.getElementById('tokenName').focus(), 80);
+  setTimeout(() => document.getElementById('bookingName').focus(), 80);
 }
-function closeToken() {
+function closeBooking() {
   if (typeof dialog.close === 'function') dialog.close();
   else dialog.removeAttribute('open');
   document.body.style.overflow = '';
 }
-document.querySelectorAll('[data-open-token]').forEach(btn => btn.addEventListener('click', openToken));
-dialogClose.addEventListener('click', closeToken);
+document.querySelectorAll('[data-open-booking]').forEach(btn => btn.addEventListener('click', openBooking));
+dialogClose.addEventListener('click', closeBooking);
 dialog.addEventListener('click', e => {
-  if (e.target === dialog) closeToken();
+  if (e.target === dialog) closeBooking();
 });
 
-tokenForm.addEventListener('submit', e => {
+bookingForm.addEventListener('submit', e => {
   e.preventDefault();
-  tokenError.textContent = '';
-  const name = document.getElementById('tokenName');
-  const phone = document.getElementById('tokenPhone');
-  const city = document.getElementById('tokenCity');
-  if (!name.value.trim()) {
-    tokenError.textContent = 'Please add your name.';
-    name.focus();
-    return;
-  }
-  if (phone.value.replace(/\D/g, '').length < 10) {
-    tokenError.textContent = 'Please add a phone number with at least 10 digits.';
-    phone.focus();
-    return;
-  }
-  if (!city.value) {
-    tokenError.textContent = 'Please choose a city.';
-    city.focus();
-    return;
-  }
-  tokenForm.hidden = true;
-  tokenSuccess.hidden = false;
-  showToast('Token request saved for this preview.');
+  bookingError.textContent = '';
+  const name = document.getElementById('bookingName');
+  const phone = document.getElementById('bookingPhone');
+  const city = document.getElementById('bookingCity');
+  const date = document.getElementById('bookingDate');
+  const time = document.getElementById('bookingTime');
+  if (!name.value.trim()) { bookingError.textContent = 'Please add your name.'; name.focus(); return; }
+  if (phone.value.replace(/\D/g, '').length < 10) { bookingError.textContent = 'Please add a phone number with at least 10 digits.'; phone.focus(); return; }
+  if (!city.value) { bookingError.textContent = 'Please choose a city.'; city.focus(); return; }
+  if (!date.value) { bookingError.textContent = 'Please choose a date.'; date.focus(); return; }
+  if (date.value < localISODate(new Date())) { bookingError.textContent = 'Please choose today or a later date.'; date.focus(); return; }
+  if (!time.value) { bookingError.textContent = 'Please choose a time.'; time.focus(); return; }
+  bookingForm.hidden = true;
+  bookingSuccess.hidden = false;
+  showToast('Call request saved for this preview.');
 });
 
+document.querySelectorAll('#bookingForm input, #bookingForm select, #bookingForm textarea').forEach(input => {
+  input.addEventListener('input', () => { bookingError.textContent = ''; });
+});
 
 const contactForm = document.getElementById('contactForm');
 const contactError = document.getElementById('contactError');
@@ -118,10 +123,11 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     const target = document.querySelector(id);
     if (!target) return;
     e.preventDefault();
-    const top = target.getBoundingClientRect().top + window.scrollY - 80;
+    const top = target.getBoundingClientRect().top + window.scrollY - 84;
     window.scrollTo({ top, behavior: 'smooth' });
     history.replaceState(null, '', id);
   });
 });
 
-document.getElementById('year').textContent = new Date().getFullYear();
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
