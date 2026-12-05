@@ -37,10 +37,10 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 
 ## Mobile redesign
 
-- Hero: headline, subtext and Book a call on the left; a smaller image on the right with a soft fade only on the text-facing edge; a full-width horizontal proof row below the hero: 300+ homes, 100+ experts, 10+ years. The estimator band follows the hero.
+- Hero: headline, subtext and Book a call on the left; a smaller image on the right with a soft fade only on the text-facing edge; a full-width horizontal proof row below the hero: 300+ homes, 100+ experts, 10+ years. The estimator band follows the hero. Copy now states homes across India, not just Delhi NCR/Jharkhand.
 - Header: logo and wordmark on the left, menu button on the far right, and a green WhatsApp glyph inside a white circle with a black border immediately beside the menu. Both controls are 44px.
 - Home: compact 2×2 square card grids for work, services, projects and payment; no horizontal card rows.
-- The four payment stages sit in a 2×2 square grid on mobile; each box opens a dialog with the stage detail from the company pricing guide.
+- The four payment stages sit in a 2×2 square grid on mobile and four columns on desktop; each box opens a dialog with the stage detail from the company pricing guide.
 - The Kitchen Estimator is a white card with a black outline and the small line “Get a Free Price”; it is the active calculator. The Wardrobe Estimator is disabled and marked “Coming later”.
 - Image captions on work, project and render cards use equal-height white glass panels, matching the header material.
 - The six-step studio process is a compact full-width row per step: number and illustration on the left, a larger step title and a wide description on the right. Step 06 covers preventive servicing and replacement.
@@ -52,6 +52,7 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 - After a booking, a success panel suggests the Kitchen Estimator with an explanation and an Open Kitchen Estimator button.
 - Mobile menu accordions allow only one section open at a time; the Estimators entry uses clean Kitchen/Wardrobe cards instead of odd mixed links.
 - Checked at 390px: all 47 pages have zero horizontal overflow.
+- Desktop QA: all 47 pages checked at 1440px, 1280px and 1024px with zero horizontal overflow and no JavaScript errors. Mobile-to-desktop header breakpoint is intentional.
 
 ## Readability
 

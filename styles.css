@@ -1896,3 +1896,10 @@ body{background:var(--paper);color:var(--ink)}
 .hero-copy{grid-column:1!important;grid-row:1!important}
 .hero-visual{grid-column:2!important;grid-row:1!important}
 .hero-proof{grid-column:1/-1!important;grid-row:2!important}
+
+.payment-stage>span.pay-title{font-family:var(--serif)!important;font-size:28px!important;font-weight:400!important;line-height:1!important;letter-spacing:-.01em;margin-top:18px!important;color:var(--ink)!important}
+.payment-stage>span.pay-desc{font-size:11.5px!important;line-height:1.6!important;color:var(--muted)!important;margin-top:8px!important}
+@media(max-width:800px){
+  .payment-stage>span.pay-title{font-size:19px!important;line-height:1!important;margin-top:9px!important}
+  .payment-stage>span.pay-desc{display:none!important}
+}
