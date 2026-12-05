@@ -232,17 +232,6 @@ TESTIMONIALS = [
     ("Mr. Sahil Jain", "Homsic does an outstanding job. Their staff members are professional and their attitude is unparalleled. Deepansha, my designer, was absolutely superb. If you want to renovate your house then Homsic is the best option available in India."),
 ]
 
-PLACEHOLDER_TESTIMONIALS = [
-    ("Client story 04", "Placeholder testimonial. Replace this quote with a real client story before launch."),
-    ("Client story 05", "Placeholder testimonial. Replace this quote with a real client story before launch."),
-    ("Client story 06", "Placeholder testimonial. Replace this quote with a real client story before launch."),
-    ("Client story 07", "Placeholder testimonial. Replace this quote with a real client story before launch."),
-    ("Client story 08", "Placeholder testimonial. Replace this quote with a real client story before launch."),
-    ("Client story 09", "Placeholder testimonial. Replace this quote with a real client story before launch."),
-    ("Client story 10", "Placeholder testimonial. Replace this quote with a real client story before launch."),
-]
-ALL_TESTIMONIALS = [(name, quote, False) for name, quote in TESTIMONIALS] + [(name, quote, True) for name, quote in PLACEHOLDER_TESTIMONIALS]
-
 PROJECTS = [
     dict(slug="sage-oak-kitchen", title="Sage & oak", type="Kitchen", location="Gurugram", year="2026", area="180 sq ft", duration="6 weeks",
          image="kitchen-sage",
@@ -442,7 +431,7 @@ def header(active, root):
   <nav aria-label="Mobile navigation">
     <a href="{root}projects/">Work</a>
     <details><summary>Services</summary>{services}</details>
-    <details><summary>Estimators</summary><a href="{ESTIMATOR_URL}" target="_blank" rel="noopener">Kitchen cost estimator</a><span class="mobile-soon">Wardrobe estimator · coming soon</span></details>
+    <details><summary>Estimators</summary><div class="menu-estimators"><a class="menu-estimator" href="https://aryan-homesic.github.io/homesic-kitchen-estimator/" target="_blank" rel="noopener"><span class="menu-est-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15h0"/></svg></span><span><b>Kitchen Estimator</b><small>Get a free price</small></span><em>Open</em></a><div class="menu-estimator is-disabled"><span class="menu-est-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM8 7V5h8v2M8 12h8M8 15h5"/></svg></span><span><b>Wardrobe Estimator</b><small>Coming later</small></span><em>Unavailable</em></div></div></details>
     <details><summary>Cities</summary>{cities}</details>
     <a href="{root}about/">About</a>
     <a href="{root}press/">Press</a>
@@ -485,7 +474,7 @@ def booking_dialog(root):
     <button class="btn" type="submit">Request this call</button>
     <p class="dialog-small">We confirm the slot on WhatsApp. Prefer to write? <a href="{root}contact-us/">Send an enquiry</a> or call <a href="tel:+918527025058">+91 85270 25058</a>.</p>
   </form>
-  <div class="dialog-success" id="bookingSuccess" hidden><h4>Call requested.</h4><p>We will confirm your preferred date and time on WhatsApp within one working day.</p></div>
+  <div class="dialog-success" id="bookingSuccess" hidden><h4>Call requested.</h4><p>We will confirm your preferred date and time on WhatsApp within one working day.</p><div class="booking-estimator-prompt"><p class="dialog-kicker">While you wait</p><h4>Get a free kitchen price.</h4><p>The Kitchen Estimator uses your room measurements, layout and finishes to give you an indicative price in a few minutes. No payment and no commitment.</p><a class="btn" href="https://aryan-homesic.github.io/homesic-kitchen-estimator/" target="_blank" rel="noopener">Open Kitchen Estimator</a></div></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>'''
 
@@ -614,8 +603,8 @@ def project_page(p):
     return body
 
 def testimonials_body():
-    cards = "".join(f'<figure class="testimonial-page-card{" placeholder" if ph else ""}"><blockquote>{e(q)}</blockquote><figcaption><b>{e(n)}</b><span>{"Placeholder · to be replaced" if ph else "HOMESIC client"}</span></figcaption></figure>' for n,q,ph in ALL_TESTIMONIALS)
-    body = hero("Testimonials", "What clients said.", "The first three are exact testimonials from the previous HOMESIC website. The other seven are placeholders to replace later.", "living-white", "Light living room by HOMESIC", "../", [("Home",""),("Testimonials","")], False)
+    cards = "".join(f'<figure class="testimonial-page-card"><blockquote>{e(q)}</blockquote><figcaption><b>{e(n)}</b><span>HOMESIC client</span></figcaption></figure>' for n, q in TESTIMONIALS)
+    body = hero("Testimonials", "What clients said.", "The exact testimonials published on the previous HOMESIC website. No new quotes have been added.", "living-white", "Light living room by HOMESIC", "../", [("Home",""),("Testimonials","")], False)
     body += f'''
 <section class="page-section"><div class="wrap"><div class="testimonial-page-grid">{cards}</div></div></section>
 {cta_band("../")}

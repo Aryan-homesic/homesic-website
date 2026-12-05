@@ -14,7 +14,7 @@ The public HOMESIC website: 47 content pages plus a 404, built from `HOMESIC_Web
 - 14 city pages + a Cities index (Mumbai, Pune, Kolkata and Jharkhand restored)
 - 2 offering pages
 - Press coverage
-- Testimonials page with the three exact published testimonials and seven clearly marked placeholders
+- Testimonials page with the three exact published testimonials
 - Contact
 - 404
 
@@ -31,25 +31,26 @@ The public HOMESIC website: 47 content pages plus a 404, built from `HOMESIC_Web
 - Four named design directions and images per service page (32 new images).
 - Wider HOMESIC catalogue: modular interiors, furniture, appliances and custom carpentry.
 - Restored cities: Mumbai, Pune, Kolkata and Jharkhand, alongside the original ten.
-- Three exact testimonials from the previous site: Myra Raj, Ritu Sharma and Mr. Sahil Jain.
-- Seven clearly labelled placeholder testimonials, bringing the layout to ten cards for now. Replace the placeholders with real client quotes before launch.
+- Three exact testimonials from the previous site: Myra Raj, Ritu Sharma and Mr. Sahil Jain. No invented testimonials were added.
 
 Source: current homsic.com pages and the archived older HOMESIC site. The 275+ About stat and 300+ home figure come from different source pages and should be reconciled by the owner.
 
 ## Mobile redesign
 
-- New mobile hero: photograph first, three glass proof tiles beneath it, compact heading and a small left-aligned Book a call button. The estimator band follows the hero.
-- Header: WhatsApp glyph at the far left, menu button immediately beside it, both 44px; compact two-column menu. The logo sits at the right.
+- New mobile hero: a reduced square photograph with the Book a call button beside it, three glass proof tiles beneath it, then the heading and short copy. The estimator band follows the hero.
+- Header: logo and wordmark on the left, menu button on the far right, and a green WhatsApp icon immediately beside the menu. Both icons are 44px.
 - Home: compact 2×2 square card grids for work, services, projects and payment; no horizontal card rows. The hero photograph is first, followed by three glass proof tiles, then the heading and a small left-aligned Book a call button. The estimator band is below the hero.
 - The four payment stages sit in a 2×2 square grid on mobile; each box opens a dialog with the stage detail from the company pricing guide.
-- The Kitchen Estimator is the active dark card; the Wardrobe Estimator is disabled and marked coming later.
+- The Kitchen Estimator is a white card with a black outline and the small line “Get a Free Price”; it is the active calculator. The Wardrobe Estimator is disabled and marked “Coming later”.
 - Image captions on work, project and render cards use equal-height white glass panels, matching the header material.
-- The studio five-step process has a small line illustration for each step.
+- The studio five-step process places a small line illustration immediately beside each number (01, 02, and so on), with slightly larger step copy.
 - Projects: square cards in a 2×2 grid on mobile and a visible View all renders button.
 - Typography: 16px mobile base, 36–43px headings, 12–15px supporting copy.
 - WhatsApp CTA in the header on every page and in the home booking card. Official number: +91 85270 25058.
 - The footer groups Services, Guides, Contact and Cities into separate stacked sections on mobile, with all 14 city names last.
 - The bottom Book a call action is a translucent, rounded glass pill.
+- After a booking, a success panel suggests the Kitchen Estimator with an explanation and an Open Kitchen Estimator button.
+- Mobile menu accordions allow only one section open at a time; the Estimators entry uses clean Kitchen/Wardrobe cards instead of odd mixed links.
 - Checked at 390px: all 47 pages have zero horizontal overflow.
 
 ## Readability
@@ -103,7 +104,7 @@ It is linked from:
 - The Estimators menu
 - The footer
 
-The mobile estimator band shows the Kitchen Estimator as the active dark card. The Wardrobe Estimator is disabled and marked “coming later”; no fake link is attached. A wardrobe estimator card and menu item are also reserved on desktop.
+The mobile estimator band shows the Kitchen Estimator as a white card with a black outline and “Get a Free Price”; it is the active calculator. The Wardrobe Estimator is disabled and marked “coming later”; no fake link is attached. A wardrobe estimator card and menu item are also reserved on desktop.
 
 ## Payments and warranty
 
@@ -124,7 +125,7 @@ All three quotes are reproduced exactly from the previous website, including the
 - Ritu Sharma
 - Mr. Sahil Jain
 
-The home carousel is a ten-card wheel with swipe and arrows; only three cards are visible at once. The full page is `/testimonials/`. The first three are the exact published testimonials; the other seven are labelled placeholders, not invented client claims.
+The home carousel is a three-card wheel with swipe and arrows. The full page is `/testimonials/`. Only the three exact published testimonials are shown; no invented quotes were added.
 
 ## Press
 

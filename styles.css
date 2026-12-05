@@ -1778,3 +1778,54 @@ body{background:var(--paper);color:var(--ink)}
   .footer-cities{order:4!important}
   .footer-cities a{width:33.333%!important}
 }
+
+/* latest corrections: header, hero, estimator, process, menu, booking prompt */
+.header-wa{background:#25D366!important;border-color:#25D366!important;color:#fff!important}
+.header-wa .wa-icon{fill:#fff!important}
+.header-wa:hover{background:#128C4A!important;border-color:#128C4A!important}
+/* logo left, WhatsApp + menu right */
+@media(max-width:800px){
+  .brand{order:1!important;margin-left:0!important;margin-right:auto!important}
+  .header-wa{order:2!important;margin-left:0!important;margin-right:0!important}
+  .menu-btn{order:3!important;margin-left:0!important}
+  /* hero: smaller image, CTA beside image, glass stats below */
+  .hero-grid{gap:12px!important}
+  .hero-visual{display:grid!important;grid-template-columns:minmax(0,250px) 96px;justify-content:space-between;align-items:center;column-gap:8px;row-gap:8px}
+  .hero-frame{width:100%!important;max-width:250px!important;aspect-ratio:1/1;height:auto!important}
+  .hero-side-cta{display:flex!important;width:96px!important;height:48px!important;min-height:48px!important;padding:0 8px!important;margin:0!important;align-self:center!important;font-size:11px!important;line-height:1.15}
+  .hero-proof-mobile{grid-column:1/-1;margin-top:2px!important}
+  /* active kitchen estimator is white/black, not filled black */
+  .mobile-estimator.is-active{background:var(--paper)!important;border:1.5px solid var(--ink)!important;color:var(--ink)!important}
+  .mobile-estimator.is-active .estimator-icon svg{stroke:var(--ink)!important}
+  .mobile-estimator.is-active small{color:var(--muted)!important}
+  .mobile-estimator.is-active em{color:var(--ink)!important;border-bottom-color:var(--ink)!important}
+  /* process: number + icon on one line */
+  .studio-steps>div{display:grid!important;grid-template-columns:auto auto;grid-template-areas:"num icon" "title title" "body body";justify-content:start;align-items:center;column-gap:7px;row-gap:0}
+  .studio-steps>div>span:first-child{grid-area:num}
+  .studio-steps .step-icon{grid-area:icon;margin:0!important;width:26px;height:26px}
+  .studio-steps b{grid-area:title;margin-top:8px!important;font-size:14px!important}
+  .studio-steps p{grid-area:body;font-size:12px!important;line-height:1.45!important}
+}
+/* menu estimator cards */
+.menu-estimators{display:grid;gap:6px;margin-top:6px}
+.menu-estimator{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid rgba(17,17,17,.16);border-radius:8px;background:var(--paper);text-decoration:none}
+.menu-estimator .menu-est-icon{display:flex;width:26px;height:26px;flex:0 0 auto}
+.menu-estimator .menu-est-icon svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.menu-estimator span:nth-child(2){display:flex;flex-direction:column;gap:1px}
+.menu-estimator b{font-family:var(--sans);font-size:12px;line-height:1.2}
+.menu-estimator small{font-family:var(--sans);font-size:10px;color:var(--muted);line-height:1.2}
+.menu-estimator em{margin-left:auto;font-style:normal;font-size:9px;color:var(--muted-soft);text-transform:uppercase;letter-spacing:.04em}
+.menu-estimator.is-disabled{opacity:.5;background:rgba(17,17,17,.035)}
+/* booking estimator suggestion */
+.booking-estimator-prompt{border-top:1px solid rgba(17,17,17,.15);margin-top:18px;padding-top:16px}
+.booking-estimator-prompt h4{font-size:25px;line-height:1;margin-top:4px}
+.booking-estimator-prompt p{font-size:12px;line-height:1.55;color:var(--muted);margin-top:8px}
+.booking-estimator-prompt .btn{width:100%;height:46px;margin-top:12px;font-size:11px}
+
+.hero .hero-side-cta{align-self:center!important;margin:0!important}
+
+@media(max-width:800px){
+  .studio-steps>div{grid-template-columns:28px 26px!important;column-gap:6px!important}
+  .studio-steps>div>span:first-child{width:28px!important;justify-self:start}
+  .studio-steps .step-icon{justify-self:start}
+}

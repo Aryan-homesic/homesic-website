@@ -319,5 +319,15 @@ if (wheel) {
   paintWheel();
 }
 
+// only one mobile-menu accordion open at a time
+document.querySelectorAll('.mobile-menu details').forEach(item => {
+  item.addEventListener('toggle', () => {
+    if (!item.open) return;
+    document.querySelectorAll('.mobile-menu details').forEach(other => {
+      if (other !== item) other.open = false;
+    });
+  });
+});
+
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
