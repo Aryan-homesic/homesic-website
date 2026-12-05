@@ -19,6 +19,10 @@ The public HOMESIC website: 41 content pages plus a 404, built from `HOMESIC_Web
 
 ## Direction
 
+- Smoked-glass material on the header, hero caption, project captions, detail labels, booking panel and booking dialog.
+- Glass uses a translucent surface, 20–32px backdrop blur, a 1px light border, a soft inner highlight and a dark gradient over photography.
+- The dark green plant-shop palette and 3D plants from the reference were not copied. The effect was translated to HOMESIC photography and its white page.
+
 - White background throughout. Photography and type carry the page; pink is an accent.
 - Header is simplified to Work, Services, Estimators, About, Contact and one booking button.
 - Header turns translucent with a blur when the page scrolls.
