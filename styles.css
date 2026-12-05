@@ -1996,3 +1996,24 @@ body{background:var(--paper);color:var(--ink)}
 
 .booking-card .btn,.booking .btn{background:var(--rose)!important;color:var(--ink)!important;border:1px solid #DFC5CB!important}
 .booking-card .btn:hover,.booking .btn:hover{background:#E7CBD1!important;color:var(--ink)!important;border-color:#D3B4BC!important}
+
+@media(max-width:800px){
+  /* mobile news ticker restored */
+  .press-marquee{overflow:hidden!important}
+  .press-track{display:flex!important;width:max-content!important;animation:press-scroll 30s linear infinite!important;transform:none!important}
+  .press-group{display:flex!important;grid-template-columns:none!important;width:auto!important;gap:28px!important;padding-right:28px!important;align-items:center!important}
+  .press-group[aria-hidden="true"]{display:flex!important}
+  .press-group a{width:94px!important;height:34px!important}
+  .press-group img{max-width:90px!important;max-height:27px!important}
+  /* footer-attached CTA translucent again */
+  .mobile-cta{background:rgba(237,216,220,.52)!important;color:var(--ink)!important;border:1px solid rgba(17,17,17,.22)!important;backdrop-filter:blur(20px) saturate(1.2)!important;-webkit-backdrop-filter:blur(20px) saturate(1.2)!important;box-shadow:0 14px 34px -18px rgba(17,17,17,.42)!important}
+  /* view all projects sits beside the title */
+  .work .section-head,.details .section-head{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:10px!important}
+  .work .section-head>div,.details .section-head>div{flex:1 1 auto;min-width:0}
+  .work .section-head h2,.details .section-head h2{font-size:32px!important;line-height:1!important}
+  .work .section-head .section-cta,.details .section-head .section-cta{flex:0 0 auto;height:40px!important;padding:0 10px!important;font-size:10px!important;border-radius:6px!important}
+  /* three service boxes: compact equal natural height, no square double height */
+  .service-card{aspect-ratio:auto!important;height:auto!important;min-height:110px!important;padding:14px!important}
+  .service-card h3{font-size:21px!important}
+  .service-card p{font-size:11px!important;line-height:1.35!important}
+}

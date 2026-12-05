@@ -39,7 +39,7 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 
 - Hero: one image only, on the right, with a soft fade on the text-facing edge. Headline and subtext are on the left. The light-rose buttons sit directly below the subtext, the fine line sits between them and the horizontal 300+ / 100+ / 10+ stats, and the image height matches the left content. No pink inset image or floating “Selected work” tag. Copy states homes across India.
 - Header: logo and wordmark on the left, menu button on the far right, and a green WhatsApp glyph inside a white circle with a black border immediately beside the menu. Both controls are 44px.
-- Home: compact 2×2 square card grids for work, services, projects and payment; no horizontal card rows.
+- Home: compact 2×2 square card grids for work, services, projects and payment; no horizontal card rows. The three service cards use a compact equal 110px height instead of square cards.
 - The four payment stages sit in a 2×2 square grid on mobile and four columns on desktop; each box opens a dialog with the stage detail from the company pricing guide. Desktop stage titles are 28px.
 - The Kitchen Estimator is a white card with a black outline and the small line “Get a Free Price”; it is the active calculator. The Wardrobe Estimator is disabled and marked “Coming later”.
 - Image captions on work, project and render cards use equal-height white glass panels, matching the header material.
@@ -49,7 +49,7 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 - Typography: 16px mobile base, 36–43px headings, 12–15px supporting copy.
 - WhatsApp CTA in the header on every page and in the home booking card. Official number: +91 85270 25058.
 - The footer groups Services, Guides, Contact and Cities into separate stacked sections on mobile, with all 14 city names last.
-- The bottom Book a call action is a translucent, rounded glass pill.
+- The bottom Book a call action is a translucent, rounded glass pill on mobile.
 - After a booking, a success panel suggests the Kitchen Estimator with an explanation and an Open Kitchen Estimator button.
 - Mobile menu accordions allow only one section open at a time; the Estimators entry uses clean Kitchen/Wardrobe cards instead of odd mixed links.
 - Checked at 390px: all 47 pages have zero horizontal overflow.
@@ -66,7 +66,7 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 
 - Header items now share one 44px baseline; Work, Services, Estimators, About and Contact all sit at the same vertical position.
 - Desktop section rhythm reduced to 56px; mobile remains 64px. The footer/city block keeps its vertical emphasis.
-- The press strip is full-bleed, edge to edge, and shows all eight media logos in one static row. It no longer scrolls or rotates.
+- The press strip is full-bleed, edge to edge. Desktop shows all eight logos in one static row; mobile keeps the continuous automatic horizontal ticker.
 - Work and project captions were fixed to their image containers; the glass now overlays the photograph instead of falling below it.
 - Project cards have category filters; project detail pages use a sticky enquiry/summary card.
 - Checked all 47 pages at 390px: zero horizontal overflow.
@@ -131,7 +131,7 @@ The home carousel is a three-card wheel with swipe and arrows. The full page is 
 
 ## Press
 
-The banner after the hero shows all eight media outlets confirmed on the current HOMESIC site in one static row:
+Desktop shows all eight media outlets in one static row; mobile keeps the automatic horizontal scrolling ticker:
 
 - Featuring Daily
 - Business Up 2 Date
@@ -181,7 +181,7 @@ Writes every `index.html`, `404.html`, `sitemap.xml` and `robots.txt`.
 
 - Project, render, design and detail images open in a full-screen lightbox with previous/next controls.
 - Project cards retain their page links; clicking the image opens the lightbox, clicking the title/caption opens the project.
-- “View all projects” is a real button beside the Selected rooms and The parts you touch headings. The detail text box has curved corners and an actual Book a call button.
+- “View all projects” is a real button beside the Selected rooms and The parts you touch headings, horizontally aligned on mobile too. The detail text box has curved corners and an actual Book a call button.
 - “View all renders” on the Projects page opens the render/work-in-progress set.
 - Projects include a render wall with in-progress and render labels.
 
