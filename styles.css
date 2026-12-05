@@ -1903,3 +1903,64 @@ body{background:var(--paper);color:var(--ink)}
   .payment-stage>span.pay-title{font-size:19px!important;line-height:1!important;margin-top:9px!important}
   .payment-stage>span.pay-desc{display:none!important}
 }
+
+/* desktop corrections */
+@media(min-width:801px){
+  .hero-grid{grid-template-columns:1.05fr .95fr!important;grid-template-rows:1fr auto auto!important;column-gap:50px!important;row-gap:0!important;align-items:start!important}
+  .hero-copy{grid-column:1!important;grid-row:1!important;align-self:start!important}
+  .hero-visual{grid-column:2!important;grid-row:1/4!important;align-self:start!important}
+  .hero-frame{height:500px!important;max-height:500px!important}
+  .hero-proof{grid-column:1!important;grid-row:2!important;width:100%!important;margin-top:12px!important;padding-top:12px!important;font-size:11px!important;justify-content:flex-start!important;gap:34px!important}
+  .hero-actions{grid-column:1!important;grid-row:3!important;display:flex!important;align-items:center!important;gap:10px!important;margin:0!important;padding:14px 0 0!important;border-top:1px solid var(--line);align-self:end!important}
+  .hero-actions .hero-outline,.hero-outline{background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--ink)!important;height:44px!important;padding:0 16px!important;font-size:11px!important;border-radius:6px!important}
+  .hero-actions .hero-outline:hover,.hero-outline:hover{background:var(--ink)!important;color:#fff!important}
+  /* tighten desktop vertical rhythm, except footer/city block */
+  .work,.details,.services,.studio,.payment-plan,.promise,.stories,.booking,.contact,.estimators,.page-section,.process-band,.cta-band{padding-top:72px!important;padding-bottom:72px!important}
+  .section-head{margin-bottom:32px!important}
+  .estimator-head{margin-bottom:26px!important}
+  .payment-head{padding-bottom:16px!important}
+  .stories-head{margin-bottom:28px!important}
+  .booking-grid,.contact-grid{gap:40px!important}
+}
+/* news: all eight logos, static row */
+.press-track{animation:none!important;transform:none!important;width:100%!important;display:block!important}
+.press-group{display:grid!important;grid-template-columns:repeat(8,1fr)!important;width:100%!important;gap:16px!important;padding:0!important;align-items:center!important}
+.press-group[aria-hidden="true"]{display:none!important}
+.press-group a{width:100%!important;height:48px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.press-group img{max-width:100%!important;max-height:34px!important;object-fit:contain}
+.press-marquee{overflow:visible!important}
+.press-banner{padding:18px 0!important}
+/* estimator boxes and real CTAs */
+.estimator-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:18px!important;align-items:stretch!important}
+.estimator-card{display:flex!important;flex-direction:column!important;padding:24px!important;border:1px solid rgba(17,17,17,.16)!important;border-radius:10px!important;min-height:250px!important;background:var(--paper)!important}
+.estimator-card+.estimator-card{border-left:1px solid rgba(17,17,17,.16)!important;padding-left:24px!important}
+.estimator-card:hover{background:var(--paper)!important}
+.estimator-card.coming{color:var(--ink)!important;opacity:.72}
+.estimator-cta{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:max-content!important;height:44px!important;margin-top:auto!important;padding:0 18px!important;border:1px solid var(--ink)!important;border-radius:6px!important;background:var(--paper)!important;color:var(--ink)!important;font-size:11px!important;font-weight:600!important;text-decoration:none!important;cursor:pointer}
+.estimator-cta:hover{background:var(--ink)!important;color:#fff!important}
+.estimator-cta:disabled{cursor:not-allowed;opacity:.6;border-color:rgba(17,17,17,.35)!important}
+/* section CTA buttons */
+.section-cta{height:44px!important;padding:0 18px!important;font-size:11px!important;background:var(--ink)!important;color:#fff!important;border:1px solid var(--ink)!important;border-radius:6px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap}
+.section-cta:hover{background:var(--paper)!important;color:var(--ink)!important}
+/* the detail text box */
+.detail-note{border-radius:12px!important;overflow:hidden}
+.detail-book{height:40px!important;padding:0 14px!important;font-size:10px!important;margin-top:12px!important;align-self:flex-start!important;background:var(--ink)!important;color:#fff!important;border:1px solid var(--ink)!important;border-radius:5px!important}
+/* mobile keeps the horizontal proofs and hides desktop actions */
+@media(max-width:800px){
+  .hero-actions{display:none!important}
+  .press-group{grid-template-columns:repeat(4,1fr)!important;gap:8px 12px!important}
+  .press-group a{height:32px!important}
+  .press-group img{max-height:26px!important}
+  .estimator-grid{grid-template-columns:1fr!important}
+  .estimator-card{min-height:220px!important}
+  .section-cta{height:42px!important;font-size:11px!important;margin-top:12px}
+  .detail-note{border-radius:10px!important}
+}
+
+@media(min-width:801px){
+  .work,.details,.services,.studio,.payment-plan,.promise,.stories,.booking,.contact,.estimators,.page-section,.process-band,.cta-band{padding-top:56px!important;padding-bottom:56px!important}
+  .section-head{margin-bottom:28px!important}
+  .estimator-head{margin-bottom:22px!important}
+  .stories-head{margin-bottom:24px!important}
+  .booking-grid,.contact-grid{gap:34px!important}
+}
