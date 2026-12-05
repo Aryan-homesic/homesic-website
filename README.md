@@ -17,6 +17,15 @@ The public HOMESIC website: 41 content pages plus a 404, built from `HOMESIC_Web
 - Contact
 - 404
 
+## Layout QA
+
+- Header items now share one 44px baseline; Work, Services, Estimators, About and Contact all sit at the same vertical position.
+- Section rhythm normalised to 96px desktop and 64px mobile; page sections, work, services, studio, promise, stories, booking and contact now use the same measure.
+- The press strip is full-bleed, edge to edge, with four equal columns; it is not tucked into the right corner.
+- Work and project captions were fixed to their image containers; the glass now overlays the photograph instead of falling below it.
+- Project cards have category filters; project detail pages use a sticky enquiry/summary card.
+- Checked all 11 templates at 1440px and 390px: no horizontal overflow.
+
 ## Direction
 
 - Smoked-glass material on the header, hero caption, project captions, detail labels, booking panel and booking dialog.

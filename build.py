@@ -467,7 +467,7 @@ def inr(n):
 def project_index_cards(root):
     out = ""
     for p in PROJECTS:
-        out += f'<a class="project-card" href="{p["slug"]}/"><img src="{asset(root,p["image"])}" alt="{e(p["title"])}" loading="lazy"><figcaption><span>{e(p["type"])} · {e(p["location"])}</span><b>{e(p["title"])}</b></figcaption></a>'
+        out += f'<a class="project-card" data-category="{e(p["type"])}" href="{p["slug"]}/"><img src="{asset(root,p["image"])}" alt="{e(p["title"])}" loading="lazy"><figcaption><span>{e(p["type"])} · {e(p["location"])}</span><b>{e(p["title"])}</b></figcaption></a>'
     return out
 
 def project_page(p):
@@ -657,7 +657,7 @@ for s in SERVICES:
 project_cards_html = project_index_cards("../")
 projects_body = hero("Selected work", "Homes, recently finished.", "A selection of kitchens, wardrobes and living rooms. Every project starts with a floor plan and a real budget.", "living-white", "Living room by HOMESIC", "../", [("Home",""),("Work","")])
 projects_body += f'''
-<section class="page-section"><div class="wrap"><div class="section-head"><div><p class="kicker">Portfolio</p><h2>Eight rooms.</h2></div><p class="head-note">Images are from current HOMESIC projects and renders. Ask for local references before you start.</p></div><div class="project-grid">{project_cards_html}</div></div></section>
+<section class="page-section"><div class="wrap"><div class="section-head"><div><h2>Eight rooms.</h2></div><p class="head-note">Images are from current HOMESIC projects and renders. Ask for local references before you start.</p></div><div class="project-filters" role="group" aria-label="Filter projects"><button class="active" data-filter="all">All</button><button data-filter="Kitchen">Kitchens</button><button data-filter="Living room">Living rooms</button><button data-filter="Bathroom">Bathrooms</button><button data-filter="Bedroom">Bedrooms</button><button data-filter="Wardrobe">Wardrobes</button></div><div class="project-grid">{project_cards_html}</div></div></section>
 {cta_band("../")}
 '''
 out = page_shell("Projects", "HOMESIC interiors portfolio: kitchens, wardrobes, living rooms and full homes.", "projects/", "../", projects_body, "work")

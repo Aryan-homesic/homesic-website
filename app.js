@@ -129,5 +129,20 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   });
 });
 
+
+const filterBar = document.querySelector('.project-filters');
+if (filterBar) {
+  const cards = [...document.querySelectorAll('.project-grid .project-card')];
+  filterBar.addEventListener('click', e => {
+    const button = e.target.closest('button[data-filter]');
+    if (!button) return;
+    filterBar.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === button));
+    const filter = button.dataset.filter;
+    cards.forEach(card => {
+      card.hidden = filter !== 'all' && card.dataset.category !== filter;
+    });
+  });
+}
+
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();

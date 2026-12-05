@@ -877,3 +877,68 @@ body{background:var(--paper);color:var(--ink)}
 
 .work .work-item{position:relative}
 .detail-item{position:relative}
+
+/* alignment and rhythm audit */
+.nav{align-items:center!important;gap:30px!important}
+.nav>a,.nav>.nav-item{height:44px;display:flex;align-items:center}
+.nav a,.nav-parent{line-height:1}
+.nav a:after,.nav-parent:after{bottom:8px}
+.header-inner{height:88px}
+.header-cta{height:42px!important}
+/* full-width press band */
+.press-banner{padding:18px 0!important;border-top:1px solid rgba(17,17,17,.1);border-bottom:1px solid rgba(17,17,17,.12)}
+.press-banner .wrap{width:100%!important;max-width:none!important;padding:0 clamp(24px,4vw,64px)!important}
+.press-banner .press-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:36px!important;width:100%}
+.press-banner .press-row>span{flex:0 0 auto}
+.press-logos{flex:1;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:center;gap:24px;width:100%}
+.press-logos a{height:40px;display:flex;align-items:center;justify-content:center;opacity:.82}
+.press-logos img{max-height:32px;max-width:160px;object-fit:contain;filter:none;mix-blend-mode:multiply}
+/* consistent vertical rhythm */
+.work,.details,.services,.studio,.promise,.stories,.booking,.contact,.estimators{padding-top:96px!important;padding-bottom:96px!important}
+.page-section{padding-top:96px!important;padding-bottom:96px!important}
+.process-band{padding-top:80px!important;padding-bottom:80px!important}
+.cta-band{padding-top:72px!important;padding-bottom:72px!important}
+.page-section .section-head,.work .section-head,.stories-head{margin-bottom:36px}
+.work .section-head,.details .section-head,.services .section-head{margin-bottom:36px}
+/* two-column vertical alignment */
+.hero-grid,.studio-grid,.booking-grid,.contact-grid,.page-hero-grid,.project-story{align-items:center}
+.quote-layout{align-items:start}
+.quote-layout .pay-card{position:sticky;top:112px;align-self:start}
+/* footer columns level */
+.footer-grid{align-items:start}
+.footer-col h3,.footer-contact h3{min-height:18px}
+/* mobile */
+@media(max-width:800px){
+ .press-banner .press-row{display:block!important}
+ .press-logos{grid-template-columns:1fr 1fr;justify-items:start;gap:16px 24px;margin-top:14px}
+ .press-logos a{justify-content:flex-start;height:32px}
+ .press-logos img{max-height:26px;max-width:130px}
+ .work,.details,.services,.studio,.promise,.stories,.booking,.contact,.estimators{padding-top:64px!important;padding-bottom:64px!important}
+ .page-section{padding-top:64px!important;padding-bottom:64px!important}
+ .process-band{padding-top:56px!important;padding-bottom:56px!important}
+ .cta-band{padding-top:56px!important;padding-bottom:56px!important}
+ .quote-layout .pay-card{position:static}
+}
+@media(max-width:540px){
+ .press-banner .wrap{padding:0 20px!important}
+ .press-logos{gap:14px 18px}
+ .press-logos a{height:28px}
+ .press-logos img{max-height:22px;max-width:112px}
+}
+/* project filters */
+.project-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.project-filters button{border:1px solid rgba(17,17,17,.2);background:var(--paper);border-radius:999px;padding:8px 14px;font-family:var(--sans);font-size:10px;font-weight:600;cursor:pointer;transition:.2s;color:var(--ink)}
+.project-filters button:hover{border-color:var(--ink)}
+.project-filters button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.project-card[hidden]{display:none}
+
+/* final nav baseline and glass contrast */
+.nav{align-items:center!important}
+.nav>a{height:auto!important;min-height:0!important;display:block!important;line-height:1!important}
+.nav>.nav-item{height:auto!important;min-height:0!important;display:flex;align-items:center}
+.nav-parent{line-height:1!important}
+.nav a:after,.nav-parent:after{bottom:-5px!important}
+.hero-glass{background:linear-gradient(135deg,rgba(17,17,17,.78),rgba(17,17,17,.58))!important}
+.work .work-copy{background:linear-gradient(135deg,rgba(17,17,17,.82),rgba(17,17,17,.62))!important}
+.details .detail-item figcaption{background:rgba(17,17,17,.7)!important}
+.project-card figcaption{background:linear-gradient(135deg,rgba(17,17,17,.82),rgba(17,17,17,.62))!important}
