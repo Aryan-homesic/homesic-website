@@ -952,3 +952,9 @@ body{background:var(--paper);color:var(--ink)}
 .cities-drop{left:auto!important;right:0!important;min-width:330px}
 .nav-item:hover .cities-drop,.nav-item:focus-within .cities-drop{display:grid!important;grid-template-columns:1fr 1fr}
 @media(max-width:1050px){.nav-item:hover .cities-drop,.nav-item:focus-within .cities-drop{display:none!important}}
+
+/* Cities dropdown starts hidden; hover/focus opens it, outside click closes it */
+.cities-drop{display:none!important}
+.nav-item:hover .cities-drop,.nav-item:focus-within .cities-drop{display:grid!important}
+.nav-item:hover .cities-drop{grid-template-columns:1fr 1fr}
+@media(max-width:1050px){.cities-drop{display:none!important}}

@@ -144,5 +144,26 @@ if (filterBar) {
   });
 }
 
+
+// close a focused desktop dropdown when the click lands outside its nav item
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-item')) {
+    document.querySelectorAll('.nav-parent').forEach(el => el.blur());
+  }
+});
+
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('mouseleave', () => {
+    const parent = item.querySelector('.nav-parent');
+    if (parent && parent === document.activeElement) parent.blur();
+  });
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.nav-parent').forEach(el => el.blur());
+  }
+});
+
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
