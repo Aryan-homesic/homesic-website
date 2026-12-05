@@ -11,6 +11,7 @@ A front portfolio website only. No software, no client login, no project viewing
 - Hero
 - Selected work
 - Services
+- Details photo gallery
 - Studio
 - Token reservation
 - Contact
@@ -51,7 +52,7 @@ python -m http.server 8081
 
 ## Notes
 
-- Images are compressed from the current HOMESIC site; replace with the final licensed photography before launch.
+- Eight project photos are compressed from the current HOMESIC site: four in Selected work and four in the Details gallery. Replace them with the final licensed photography before launch.
 - The token amount and refund policy need confirmation.
 - The payment link should be replaced with Razorpay/UPI/WhatsApp Business when the flow is connected.
 - No operational software is linked or shown.
