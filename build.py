@@ -365,7 +365,7 @@ def token_dialog(root):
     <label for="tokenCity">City<select id="tokenCity" name="city" required><option value="">Select a city</option>{"".join(f"<option>{e(c['title'])}</option>" for c in CITIES)}<option>Other</option></select></label>
     <p class="form-error" id="tokenError" role="alert"></p>
     <button class="btn" type="submit">Request payment link</button>
-    <p class="dialog-small">No payment is taken on this page. A secure link follows on WhatsApp.</p>
+    <p class="dialog-small">No payment is taken on this page. A secure link follows on WhatsApp. Prefer to talk first? <a href="{root}contact-us/">Send an enquiry</a> or call <a href="tel:+918527025058">+91 85270 25058</a>.</p>
   </form>
   <div class="dialog-success" id="tokenSuccess" hidden><h4>Request received.</h4><p>We will send the secure payment link on WhatsApp within one working day.</p></div>
 </dialog>
