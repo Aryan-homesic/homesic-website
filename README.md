@@ -37,13 +37,13 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 
 ## Mobile redesign
 
-- Hero: headline, subtext and Book a call on the left; a smaller fading image on the right; the 300+ / 10+ / location proof row directly below the image. The estimator band follows the hero.
-- Header: logo and wordmark on the left, menu button on the far right, and a green WhatsApp icon immediately beside the menu. Both icons are 44px.
+- Hero: headline, subtext and Book a call on the left; a smaller image on the right with a soft fade only on the text-facing edge; a full-width horizontal proof row below the hero: 300+ homes, 100+ experts, 10+ years. The estimator band follows the hero.
+- Header: logo and wordmark on the left, menu button on the far right, and a green WhatsApp glyph inside a white circle with a black border immediately beside the menu. Both controls are 44px.
 - Home: compact 2×2 square card grids for work, services, projects and payment; no horizontal card rows.
 - The four payment stages sit in a 2×2 square grid on mobile; each box opens a dialog with the stage detail from the company pricing guide.
 - The Kitchen Estimator is a white card with a black outline and the small line “Get a Free Price”; it is the active calculator. The Wardrobe Estimator is disabled and marked “Coming later”.
 - Image captions on work, project and render cards use equal-height white glass panels, matching the header material.
-- The six-step studio process places a small line illustration immediately beside each number (01–06), with slightly larger step copy. Step 06 covers servicing and replacement.
+- The six-step studio process is a compact full-width row per step: number and illustration on the left, a larger step title and a wide description on the right. Step 06 covers preventive servicing and replacement.
 - Projects: square cards in a 2×2 grid on mobile and a visible View all renders button.
 - Typography: 16px mobile base, 36–43px headings, 12–15px supporting copy.
 - WhatsApp CTA in the header on every page and in the home booking card. Official number: +91 85270 25058.

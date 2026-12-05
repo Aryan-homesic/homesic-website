@@ -1859,3 +1859,40 @@ body{background:var(--paper);color:var(--ink)}
 
 .hero-visual{align-items:stretch!important}
 .hero-proof{width:100%!important;justify-content:flex-start!important}
+
+/* turn 53: horizontal proof, text-side image fade, roomier process */
+.hero-frame{
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.2) 8%,rgba(0,0,0,.72) 20%,#000 34%,#000 100%)!important;
+  mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.2) 8%,rgba(0,0,0,.72) 20%,#000 34%,#000 100%)!important;
+}
+.hero-proof{grid-column:1/-1!important;display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:baseline!important;gap:16px!important;width:100%!important;margin-top:4px!important;padding-top:11px!important;border-top:1px solid var(--line);font-size:11px!important;color:var(--muted)!important}
+.hero-proof span{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:4px!important;width:auto!important}
+.hero-proof b{font-size:22px!important}
+/* white outer WhatsApp button with green glyph */
+.header-wa{background:#fff!important;border:1px solid var(--ink)!important;color:#25D366!important}
+.header-wa .wa-icon{fill:#25D366!important}
+.header-wa:hover{background:#fff!important;border-color:var(--ink)!important;color:#128C4A!important}
+.header-wa:hover .wa-icon{fill:#128C4A!important}
+/* six process rows: marker left, text room on right, no cramped cells */
+.studio-steps{grid-template-columns:1fr!important}
+.studio-steps>div{display:grid!important;grid-template-columns:78px minmax(0,1fr)!important;grid-template-areas:"marker title" "marker body"!important;column-gap:12px!important;row-gap:0!important;align-items:start!important;padding:12px 0!important;border-top:1px solid rgba(17,17,17,.13)!important}
+.studio-steps>div>span:first-child{grid-area:auto!important;width:auto!important}
+.studio-steps .step-marker{grid-area:marker!important;display:flex!important;align-items:center!important;gap:6px!important;font-family:var(--serif)!important;font-size:18px!important;line-height:1!important;padding-top:1px}
+.studio-steps .step-marker>span:first-child{font-size:18px}
+.studio-steps .step-icon{grid-area:auto!important;width:26px!important;height:26px!important;margin:0!important;flex:0 0 auto}
+.studio-steps .step-icon svg{width:16px!important;height:16px!important}
+.studio-steps b{grid-area:title!important;font-family:var(--sans)!important;font-size:18px!important;line-height:1.2!important;margin:0!important;font-weight:600!important}
+.studio-steps p{grid-area:body!important;font-size:13.5px!important;line-height:1.45!important;margin-top:4px!important;color:var(--muted)!important}
+@media(min-width:801px){.studio-steps{grid-template-columns:1fr 1fr!important;column-gap:28px!important}}
+@media(max-width:800px){
+  .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important}
+  .hero-proof{gap:10px!important;font-size:10.5px!important;margin-top:8px!important;padding-top:9px!important}
+  .hero-proof b{font-size:19px!important}
+  .studio-steps>div{padding:12px 0!important}
+  .studio-steps b{font-size:18px!important}
+  .studio-steps p{font-size:13.5px!important}
+}
+
+.hero-copy{grid-column:1!important;grid-row:1!important}
+.hero-visual{grid-column:2!important;grid-row:1!important}
+.hero-proof{grid-column:1/-1!important;grid-row:2!important}
