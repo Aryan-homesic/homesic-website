@@ -40,9 +40,9 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 - Hero: one image only, on the right, with a soft fade on the text-facing edge. Headline and subtext are on the left. The light-rose buttons sit directly below the subtext, the fine line sits between them and the horizontal 300+ / 100+ / 10+ stats, and the image height matches the left content. No pink inset image or floating “Selected work” tag. Copy states homes across India.
 - Header: logo and wordmark on the left, menu button on the far right, and a green WhatsApp glyph inside a white circle with a black border immediately beside the menu. Both controls are 44px.
 - Home: compact 2×2 square card grids for work, services, projects and payment; no horizontal card rows. The three service cards use a compact equal 110px height instead of square cards.
-- The four payment stages sit in a 2×2 square grid on mobile and four columns on desktop; each box opens a dialog with the stage detail from the company pricing guide. Desktop stage titles are 28px.
+- The four payment stages sit in a compact 2×2 grid on mobile and four columns on desktop; each box opens a dialog with the stage detail from the company pricing guide. Mobile boxes are 119px tall with no empty square space; desktop stage titles are 28px.
 - The Kitchen Estimator is a white card with a black outline and the small line “Get a Free Price”; it is the active calculator. The Wardrobe Estimator is disabled and marked “Coming later”.
-- Image captions on work, project and render cards use equal-height white glass panels, matching the header material.
+- Image captions on work, project and render cards use compact 48px white glass panels on mobile; the category and title fill the label without empty height.
 - Primary buttons across the site use the same light-rose fill and dark text as the hero buttons; no black filled CTA remains.
 - The six-step studio process is a compact full-width row per step: number and illustration on the left, a larger step title and a wide description on the right. Step 06 covers preventive servicing and replacement.
 - Projects: square cards in a 2×2 grid on mobile and a visible View all renders button.
@@ -66,7 +66,7 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 
 - Header items now share one 44px baseline; Work, Services, Estimators, About and Contact all sit at the same vertical position.
 - Desktop section rhythm reduced to 56px; mobile remains 64px. The footer/city block keeps its vertical emphasis.
-- The press strip is full-bleed, edge to edge. Desktop shows all eight logos in one static row; mobile keeps the continuous automatic horizontal ticker.
+- The press strip is full-bleed, edge to edge. Desktop shows all eight logos in one static row; mobile keeps the continuous automatic horizontal ticker (transform conflict fixed).
 - Work and project captions were fixed to their image containers; the glass now overlays the photograph instead of falling below it.
 - Project cards have category filters; project detail pages use a sticky enquiry/summary card.
 - Checked all 47 pages at 390px: zero horizontal overflow.
@@ -106,7 +106,7 @@ It is linked from:
 - The Estimators menu
 - The footer
 
-The mobile estimator band shows the Kitchen Estimator as a white card with a black outline and “Get a Free Price”; it is the active calculator. The Wardrobe Estimator is disabled and marked “coming later”; no fake link is attached. On desktop the Estimator section uses two bordered boxes with real Open Estimator / Coming Soon buttons.
+The mobile estimator band shows the Kitchen Estimator as a white card with a black outline and “Get a Free Price”; it is the active calculator. The Wardrobe Estimator is disabled and marked “coming later”; no fake link is attached. On desktop the Estimator section uses the chosen Option 4 soft-fade layout: the supplied kitchen and wardrobe illustrations fill each card, with the text in a white gradient label at the bottom and real Open Estimator / Coming Soon buttons.
 
 ## Payments and warranty
 

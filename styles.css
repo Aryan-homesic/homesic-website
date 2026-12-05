@@ -1702,7 +1702,7 @@ body{background:var(--paper);color:var(--ink)}
 .testimonial-page-card.placeholder{background:rgba(237,216,220,.45);border-style:dashed}
 .testimonial-page-card.placeholder figcaption span{color:rgba(17,17,17,.72)}
 /* white glass labels to match header */
-.work-copy,.project-card figcaption,.render-card figcaption{background:rgba(255,255,255,.7)!important;border:1px solid rgba(255,255,255,.72)!important;box-shadow:0 14px 34px -24px rgba(17,17,17,.65),inset 0 1px 0 rgba(255,255,255,.8);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);color:var(--ink)!important;display:flex;flex-direction:column;justify-content:center;min-height:58px;border-radius:8px!important}
+.work-copy,.project-card figcaption,.render-card figcaption{background:rgba(255,255,255,.7)!important;border:1px solid rgba(255,255,255,.72)!important;box-shadow:0 14px 34px -24px rgba(17,17,17,.65),inset 0 1px 0 rgba(255,255,255,.8);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);color:var(--ink)!important;display:flex;flex-direction:column;justify-content:center;min-height:0;border-radius:8px!important}
 .work-copy span,.project-card figcaption span,.render-card figcaption span{color:rgba(17,17,17,.66)!important;font-size:10px!important;line-height:1.2}
 .work-copy h3,.work-copy b,.project-card figcaption b,.render-card figcaption b{color:var(--ink)!important;font-size:18px!important;line-height:1.05}
 .work-copy{left:8px!important;right:8px!important;bottom:8px!important;padding:9px 10px!important}
@@ -1757,7 +1757,7 @@ body{background:var(--paper);color:var(--ink)}
 .work .work-copy{background:rgba(255,255,255,.7)!important;background-image:none!important;color:var(--ink)!important}
 .work .work-copy span{color:rgba(17,17,17,.66)!important}
 .work .work-copy h3,.work .work-copy b{color:var(--ink)!important;font-size:18px!important}
-.work-copy,.project-card figcaption,.render-card figcaption{min-height:58px;height:58px}
+.work-copy,.project-card figcaption,.render-card figcaption{min-height:0;height:auto}
 .work-copy span,.project-card figcaption span,.render-card figcaption span{font-size:10px!important}
 /* stronger translucent sticky footer button */
 .mobile-cta{background:rgba(17,17,17,.74)!important;border-color:rgba(255,255,255,.4)!important;color:#fff!important;backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3)}
@@ -1765,7 +1765,7 @@ body{background:var(--paper);color:var(--ink)}
 .hero-proof-mobile span{background:rgba(255,255,255,.66)!important}
 @media(max-width:800px){
   .work .work-copy{left:8px!important;right:8px!important;bottom:8px!important;padding:8px 9px!important}
-  .project-card figcaption,.render-card figcaption{height:58px}
+  .project-card figcaption,.render-card figcaption{height:auto}
   .mobile-estimator.is-active b,.mobile-estimator.is-disabled b{font-size:17px!important}
   .mobile-estimator.is-disabled b{max-width:120px}
 }
@@ -2016,4 +2016,40 @@ body{background:var(--paper);color:var(--ink)}
   .service-card{aspect-ratio:auto!important;height:auto!important;min-height:110px!important;padding:14px!important}
   .service-card h3{font-size:21px!important}
   .service-card p{font-size:11px!important;line-height:1.35!important}
+}
+
+/* Option 4: soft-fade image label in the estimator boxes */
+.estimator-card.soft{position:relative!important;display:block!important;height:420px!important;min-height:0!important;padding:0!important;border:1px solid rgba(17,17,17,.16)!important;border-radius:10px!important;overflow:hidden!important;background:#f7eef0!important}
+.estimator-card.soft+.estimator-card.soft{border-left:1px solid rgba(17,17,17,.16)!important;padding-left:0!important}
+.estimator-card.soft:hover{background:#f7eef0!important}
+.estimator-media{position:absolute;inset:0;overflow:hidden}
+.estimator-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.estimator-label{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:54px 20px 18px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.9) 30%,#fff 58%);min-height:150px}
+.estimator-label .copy{min-width:0;max-width:72%}
+.estimator-label .copy span{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.estimator-label h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.1vw,30px);line-height:1;letter-spacing:-.02em;margin:0}
+.estimator-label p{font-size:11px;line-height:1.45;color:var(--muted);margin:6px 0 0;max-width:270px}
+.estimator-card.soft.coming .estimator-label h3{color:rgba(17,17,17,.48)}
+.estimator-card.soft.coming .estimator-label p,.estimator-card.soft.coming .estimator-label .copy span{color:rgba(17,17,17,.38)}
+.estimator-card.soft .estimator-cta{margin:0!important;flex:0 0 auto}
+@media(max-width:800px){
+  /* compact payment boxes: remove empty square height */
+  .payment-stage{aspect-ratio:auto!important;min-height:0!important;height:auto!important;padding:13px!important;justify-content:flex-start!important}
+  .payment-stage b{font-size:42px!important;line-height:.9;margin-top:10px!important}
+  .payment-stage .pay-title{font-size:18px!important;line-height:1;margin-top:6px!important}
+  .payment-stage>span{font-size:10px!important}
+  /* compact glass labels: remove dead height inside labels */
+  .work .work-copy,.project-card figcaption,.render-card figcaption{min-height:0!important;height:auto!important;padding:6px 8px!important;justify-content:flex-start!important}
+  .work .work-copy span,.project-card figcaption span,.render-card figcaption span{line-height:1.1!important;margin:0!important}
+  .work .work-copy h3,.work .work-copy b,.project-card figcaption b,.render-card figcaption b{line-height:1!important;margin:1px 0 0!important}
+}
+
+@media(max-width:800px){
+  .work .work-copy,.project-card figcaption,.render-card figcaption{height:44px!important;min-height:44px!important;max-height:44px!important;padding:5px 8px!important;overflow:hidden!important}
+  .work .work-copy span,.project-card figcaption span,.render-card figcaption span{line-height:1.1!important;margin:0!important}
+  .work .work-copy h3,.work .work-copy b,.project-card figcaption b,.render-card figcaption b{line-height:1!important;margin:1px 0 0!important}
+}
+
+@media(max-width:800px){
+  .work .work-copy,.project-card figcaption,.render-card figcaption{height:48px!important;min-height:48px!important;max-height:none!important;padding:5px 8px!important;overflow:visible!important}
 }
