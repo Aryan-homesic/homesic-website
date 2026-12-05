@@ -106,7 +106,7 @@ It is linked from:
 - The Estimators menu
 - The footer
 
-The mobile estimator band shows the Kitchen Estimator as a white card with a black outline and “Get a Free Price”; it is the active calculator. The Wardrobe Estimator is disabled and marked “coming later”; no fake link is attached. On desktop the Estimator section uses the chosen Option 4 soft-fade layout: the supplied kitchen and wardrobe illustrations fill each card, with the text in a white gradient label at the bottom and real Open Estimator / Coming Soon buttons.
+The estimator cards use the supplied kitchen and wardrobe illustrations on both desktop and mobile. Desktop uses the chosen Option 4 soft-fade image with a bottom white gradient label. Mobile uses two compact image cards with white bottom labels: Kitchen Estimator is active with “Get a Free Price”, Wardrobe Estimator is disabled with “Coming later”. No fake link is attached to wardrobe.
 
 ## Payments and warranty
 
@@ -187,7 +187,7 @@ Writes every `index.html`, `404.html`, `sitemap.xml` and `robots.txt`.
 
 ## Images
 
-44 project/design images are compressed from the current HOMESIC site. Press-logo files are stored in `assets/press/`. Some project images are renders; replace them with final licensed project photography before launch.
+Project/design images are compressed from the current HOMESIC site. The two supplied estimator illustrations are optimised to WebP in `assets/images/estimator-kitchen.webp` and `estimator-wardrobe.webp`. Press-logo files are stored in `assets/press/`. Some project images are renders; replace them with final licensed project photography before launch.
 
 Press logos are stored in `assets/press/`. Every logo links to `/press/`, which lists all eight outlets and the four published articles.
 
