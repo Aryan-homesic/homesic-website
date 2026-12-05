@@ -37,12 +37,13 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 
 ## Mobile redesign
 
-- Hero: one image only, on the right, with a soft fade on the text-facing edge. Headline and subtext are on the left. The two light-rose buttons (Estimate your kitchen, Book a call) sit above the horizontal 300+ / 100+ / 10+ stats. No pink inset image or floating “Selected work” tag. Copy states homes across India.
+- Hero: one image only, on the right, with a soft fade on the text-facing edge. Headline and subtext are on the left. The light-rose buttons sit directly below the subtext, the fine line sits between them and the horizontal 300+ / 100+ / 10+ stats, and the image height matches the left content. No pink inset image or floating “Selected work” tag. Copy states homes across India.
 - Header: logo and wordmark on the left, menu button on the far right, and a green WhatsApp glyph inside a white circle with a black border immediately beside the menu. Both controls are 44px.
 - Home: compact 2×2 square card grids for work, services, projects and payment; no horizontal card rows.
 - The four payment stages sit in a 2×2 square grid on mobile and four columns on desktop; each box opens a dialog with the stage detail from the company pricing guide. Desktop stage titles are 28px.
 - The Kitchen Estimator is a white card with a black outline and the small line “Get a Free Price”; it is the active calculator. The Wardrobe Estimator is disabled and marked “Coming later”.
 - Image captions on work, project and render cards use equal-height white glass panels, matching the header material.
+- Primary buttons across the site use the same light-rose fill and dark text as the hero buttons; no black filled CTA remains.
 - The six-step studio process is a compact full-width row per step: number and illustration on the left, a larger step title and a wide description on the right. Step 06 covers preventive servicing and replacement.
 - Projects: square cards in a 2×2 grid on mobile and a visible View all renders button.
 - Typography: 16px mobile base, 36–43px headings, 12–15px supporting copy.

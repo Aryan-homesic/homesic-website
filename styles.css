@@ -1971,3 +1971,28 @@ body{background:var(--paper);color:var(--ink)}
   .hero-actions .hero-outline{background:var(--rose)!important;border:1px solid #DFC5CB!important;color:var(--ink)!important;height:44px!important;padding:0 18px!important;font-size:11px!important;font-weight:600!important;border-radius:7px!important}
   .hero-actions .hero-outline:hover{background:#E7CBD1!important;color:var(--ink)!important;border-color:#D3B4BC!important}
 }
+
+/* hero group: buttons directly under subtext, line before stats, image matches height */
+@media(min-width:801px){
+  .hero-grid{grid-template-columns:1.05fr .95fr!important;grid-template-rows:auto auto!important;align-items:start!important;column-gap:50px!important}
+  .hero-copy{grid-column:1!important;grid-row:1!important}
+  .hero-visual{grid-column:2!important;grid-row:1/3!important;align-self:stretch!important;height:100%!important;min-height:430px!important}
+  .hero-frame{height:100%!important;min-height:430px!important;max-height:none!important}
+  .hero-actions{display:flex!important;gap:10px!important;margin:22px 0 0!important;padding:0!important;border:0!important;align-items:center!important}
+  .hero-proof{grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:row!important;justify-content:flex-start!important;gap:34px!important;width:100%!important;margin:18px 0 0!important;padding:12px 0 0!important;border-top:1px solid var(--line)!important;border-right:0!important;border-bottom:0!important;border-left:0!important;align-self:start!important}
+  .hero-proof b{font-size:22px!important}
+}
+/* light rose button system */
+.btn,.header-cta,.section-cta,.mobile-cta,.detail-book,.estimator-cta,.render-head .text-link,.project-filters button.active,.cta-band .btn,.booking-dialog .btn,.contact-form .btn{
+  background:var(--rose)!important;color:var(--ink)!important;border:1px solid #DFC5CB!important;
+}
+.btn:hover,.header-cta:hover,.section-cta:hover,.detail-book:hover,.estimator-cta:hover,.render-head .text-link:hover,.cta-band .btn:hover,.booking-dialog .btn:hover,.contact-form .btn:hover{
+  background:#E7CBD1!important;color:var(--ink)!important;border-color:#D3B4BC!important;
+}
+.header-cta{box-shadow:0 8px 20px -16px rgba(17,17,17,.4)}
+.mobile-cta{background:rgba(237,216,220,.92)!important;color:var(--ink)!important;border:1px solid #DFC5CB!important;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 14px 34px -18px rgba(17,17,17,.4)!important}
+.estimator-cta:disabled{background:rgba(237,216,220,.45)!important;color:rgba(17,17,17,.55)!important;border-color:#DFC5CB!important;opacity:1!important}
+.project-filters button.active{background:var(--rose)!important;color:var(--ink)!important;border-color:#D3B4BC!important}
+
+.booking-card .btn,.booking .btn{background:var(--rose)!important;color:var(--ink)!important;border:1px solid #DFC5CB!important}
+.booking-card .btn:hover,.booking .btn:hover{background:#E7CBD1!important;color:var(--ink)!important;border-color:#D3B4BC!important}
