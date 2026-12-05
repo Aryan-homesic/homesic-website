@@ -1,6 +1,6 @@
 # HOMESIC website
 
-The complete 32-page website plus 404, built from `HOMESIC_Website_Master_Specification.pdf`.
+The complete website built from `HOMESIC_Website_Master_Specification.pdf`, plus 8 project-detail pages and a 404.
 
 **No software.** No client portal, project viewing, dashboards or operational pages. This is the public website only.
 
@@ -9,14 +9,14 @@ The complete 32-page website plus 404, built from `HOMESIC_Website_Master_Specif
 - Home
 - About
 - Services index + 8 service pages
-- Projects
+- Projects index + 8 project-detail pages with project data, gallery, indicative quotation and payment schedule
 - 7 guide pages
 - 10 city pages
 - 2 offering pages
 - Contact
 - 404
 
-32 content pages, 33 URLs including the system 404. The original `/sample-page/` is retired.
+40 content pages: the 32-page plan plus 8 project-detail pages, and 404. The original `/sample-page/` is retired.
 
 ## Palette
 

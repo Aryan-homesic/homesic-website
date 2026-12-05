@@ -184,6 +184,81 @@ CITIES = [
          areas="Hirapur, Saraidhela, Bank More and Jharia"),
 ]
 
+PROJECTS = [
+    dict(slug="sage-oak-kitchen", title="Sage & oak", type="Kitchen", location="Gurugram", year="2026", area="180 sq ft", duration="6 weeks",
+         image="kitchen-sage",
+         intro="A narrow kitchen with a long island, planned around a family that cooks every day.",
+         brief="The family wanted more counter space, a place for two people to work and storage for appliances that usually end up on the counter.",
+         approach="We moved the tall units to the far wall, kept the sink under the window and made the island the main prep surface. The sage shutters keep the room soft; the oak base warms it.",
+         result="A single run for cooking, a tall wall for storage and an island that doubles as a breakfast counter.",
+         gallery=["kitchen-sage","kitchen-marble","living-warm"],
+         materials=["Sage laminate shutters","Oak-finish base units","Quartz counter with a waterfall edge","Soft-close hinges and tandem drawers"],
+         quote=[("Base units","Sage laminate, 600 mm deep",8,14000),("Tall units","Oak finish, full height",4,18000),("Countertop","Quartz, 20 mm",24,4500),("Hardware","Soft-close hinges and channels",1,32000),("Installation","Site fitting and finish",1,28000)]),
+    dict(slug="quiet-room", title="The quiet room", type="Living room", location="Delhi", year="2026", area="320 sq ft", duration="8 weeks",
+         image="living-white",
+         intro="A bright living room kept deliberately quiet, with storage hidden behind a flush wall.",
+         brief="The room had good light and no storage. The client wanted a place for books, media and the everyday clutter without losing the calm.",
+         approach="We built a shallow storage wall in the same tone as the plaster, kept the television low and used a pale rug to pull the seating together.",
+         result="A room that reads as one surface, with everything put away.",
+         gallery=["living-white","living-warm","living-eclectic"],
+         materials=["PU-finished storage wall","Oak veneer shelves","Quartz ledge","Dimmable warm lighting"],
+         quote=[("TV and storage wall","PU finish, 450 mm deep",10,16000),("Low console","Oak veneer",6,12000),("Ceiling and lighting","False ceiling with profile light",120,350),("Loose seating","Sofa and chairs, client scope",1,0),("Installation","Site fitting and finish",1,24000)]),
+    dict(slug="warm-company", title="Warm company", type="Living room", location="Noida", year="2026", area="280 sq ft", duration="7 weeks",
+         image="living-warm",
+         intro="A warm living room for a family that hosts often, with a television wall that does not take over the room.",
+         brief="The room needed seating for six, a television, a bar and storage for the children's things.",
+         approach="We kept the television on a low unit, used a slim display shelf for the bar and built a bench under the window. The yellow sofa was the client's own.",
+         result="A room that seats six without feeling like a showroom.",
+         gallery=["living-warm","living-white","living-eclectic"],
+         materials=["Walnut veneer","Warm white laminate","Quartz ledge","Brass handles"],
+         quote=[("TV unit","Walnut veneer, 450 mm deep",8,15000),("Window bench","Storage bench with cushions",6,11000),("Bar shelf","Walnut and glass",1,28000),("Ceiling and lighting","False ceiling with spots",110,350),("Installation","Site fitting and finish",1,22000)]),
+    dict(slug="marble-walnut", title="Marble & walnut", type="Kitchen", location="Gurugram", year="2026", area="210 sq ft", duration="7 weeks",
+         image="kitchen-marble",
+         intro="A darker kitchen with a marble island, walnut tall units and a clear line between cooking and hosting.",
+         brief="The client wanted a kitchen that could take a dinner party but still work for a quick breakfast.",
+         approach="We put the tall units on the back wall, kept the island clear and used a marble-look quartz for the worktop and splashback.",
+         result="A kitchen with a strong material pair and a clear working triangle.",
+         gallery=["kitchen-marble","kitchen-sage","living-warm"],
+         materials=["Walnut veneer tall units","White laminate base units","Marble-look quartz","Brass hardware"],
+         quote=[("Base units","White laminate, 600 mm deep",9,14500),("Tall units","Walnut veneer",5,19000),("Countertop and splash","Quartz, 20 mm",28,4800),("Hardware","Soft-close hinges and channels",1,34000),("Installation","Site fitting and finish",1,30000)]),
+    dict(slug="green-room", title="The green room", type="Living room", location="Delhi", year="2026", area="300 sq ft", duration="8 weeks",
+         image="living-eclectic",
+         intro="A living room built around one deep green wall, with furniture chosen to sit quietly against it.",
+         brief="The client had a collection of art and wanted a room that could hold it without becoming a gallery.",
+         approach="We painted one wall, kept the joinery low and used a mix of warm wood, rust and cream. The lighting is layered and dimmable.",
+         result="A room that changes with the evening light.",
+         gallery=["living-eclectic","living-warm","living-white"],
+         materials=["Deep green emulsion","Walnut and cane","Linen upholstery","Warm dimmable lighting"],
+         quote=[("Low media unit","Walnut veneer",8,16000),("Display shelf","Walnut and cane",6,12000),("Ceiling and lighting","False ceiling with dimmers",110,380),("Paint","Green feature wall",1,18000),("Installation","Site fitting and finish",1,26000)]),
+    dict(slug="warm-stone-bath", title="Warm stone bath", type="Bathroom", location="Gurugram", year="2026", area="60 sq ft", duration="4 weeks",
+         image="bathroom-luxury",
+         intro="A compact bathroom with a double vanity, warm stone and a glass shower that keeps the room dry.",
+         brief="The bathroom had a single sink and no storage. The client wanted two basins and a place for towels.",
+         approach="We moved the vanity to the long wall, built a mirror cabinet and used a fixed glass panel for the shower.",
+         result="Two basins, a dry floor and storage that closes.",
+         gallery=["bathroom-luxury","bathroom-soft","bathroom-green"],
+         materials=["Warm stone-look tile","Water-resistant ply vanity","Quartz top","Brass fittings"],
+         quote=[("Vanity","Water-resistant ply with quartz top",6,18000),("Mirror cabinet","Mirror and storage",1,32000),("Shower partition","Toughened glass",1,28000),("Tile and waterproofing","Wall and floor",1,48000),("Installation","Site fitting and finish",1,22000)]),
+    dict(slug="low-bed", title="The low bed", type="Bedroom", location="Noida", year="2026", area="180 sq ft", duration="6 weeks",
+         image="bedroom",
+         intro="A bedroom with a low bed, a full-height wardrobe and a reading corner by the window.",
+         brief="The room had to hold a king-size bed, a wardrobe and a small desk without feeling full.",
+         approach="We kept the bed low, built the wardrobe into the side wall and used a slim desk under the window.",
+         result="A calm room with storage for two people.",
+         gallery=["bedroom","storage","living-warm"],
+         materials=["Oak laminate wardrobe","Fabric headboard","Oak veneer desk","Warm bedside lighting"],
+         quote=[("Bed and headboard","King-size, fabric headboard",1,42000),("Wardrobe","Full height, oak laminate",1,78000),("Study desk","Wall-mounted oak",1,18000),("Lighting","Bedside and ceiling",1,16000),("Installation","Site fitting and finish",1,18000)]),
+    dict(slug="storage-wall", title="The storage wall", type="Wardrobe", location="Gurugram", year="2026", area="90 sq ft", duration="5 weeks",
+         image="storage",
+         intro="A full wall of storage that reads as architecture, not furniture.",
+         brief="The client needed more storage in a small room and did not want a wardrobe that blocked the light.",
+         approach="We built a shallow full-height unit, used a mirror on one shutter and kept the handles flush.",
+         result="A wall of storage that makes the room feel larger.",
+         gallery=["storage","bedroom","kitchen-marble"],
+         materials=["BWR ply carcass","Laminate shutters","Mirror panel","Soft-close hinges"],
+         quote=[("Wardrobe carcass","BWR ply, full height",1,62000),("Shutters","Laminate and mirror",1,38000),("Internals","Drawers and shelves",1,26000),("Installation","Site fitting and finish",1,16000)]),
+]
+
 OFFERINGS = [
     dict(slug="homesic", title="HOMESIC", kicker="The studio",
          lede="Full-home design and build, from the first drawing to the final handover.",
@@ -366,6 +441,46 @@ def project_cards(root, slugs):
         out += f'<figure class="project-card"><img src="{asset(root,slug)}" alt="{titles[i % len(titles)]}" loading="lazy"><figcaption><span>{titles[i % len(titles)]}</span><b>HOMESIC</b></figcaption></figure>'
     return out
 
+
+def inr(n):
+    return f"₹{n:,.0f}"
+
+def project_index_cards(root):
+    out = ""
+    for p in PROJECTS:
+        out += f'<a class="project-card" href="{p["slug"]}/"><img src="{asset(root,p["image"])}" alt="{e(p["title"])}" loading="lazy"><figcaption><span>{e(p["type"])} · {e(p["location"])}</span><b>{e(p["title"])}</b></figcaption></a>'
+    return out
+
+def project_page(p):
+    sub = sum(qty * rate for _, _, qty, rate in p["quote"])
+    gst = round(sub * 0.18)
+    total = sub + gst
+    quote_rows = "".join(f'<tr><td><b>{e(item)}</b><br><span>{e(spec)}</span></td><td>{qty}</td><td>{inr(rate)}</td><td>{inr(qty * rate)}</td></tr>' for item, spec, qty, rate in p["quote"])
+    pay_rows = ""
+    for label, share, when in [("Token", .10, "On booking"), ("Production", .50, "Before production"), ("Near completion", .35, "Before dispatch"), ("Handover", .05, "On handover")]:
+        pay_rows += f'<tr><td><b>{label}</b><br><span>{when}</span></td><td>{int(share*100)}%</td><td>{inr(round(total*share))}</td></tr>'
+    gallery = "".join(f'<figure><img src="{asset("../../", img)}" alt="{e(p["title"])}" loading="lazy"></figure>' for img in p["gallery"])
+    materials = "".join(f'<div class="material-card"><h3>{e(m.split(",",1)[0])}</h3><p>{e(m.split(",",1)[1] if "," in m else "Selected for this project.")}</p></div>' for m in p["materials"])
+    body = hero(p["type"], p["title"], p["intro"], p["image"], p["title"], "../../", [("Home",""),("Work","projects/"),(p["title"],"")])
+    body += f'''
+<section class="page-section"><div class="wrap project-meta">
+  <div><span>Location</span><b>{e(p["location"])}</b></div><div><span>Type</span><b>{e(p["type"])}</b></div><div><span>Year</span><b>{e(p["year"])}</b></div><div><span>Area</span><b>{e(p["area"])}</b></div><div><span>Duration</span><b>{e(p["duration"])}</b></div>
+</div></section>
+<section class="page-section alt"><div class="wrap project-story">
+  <div><p class="kicker">The brief</p><h2>The brief.</h2><p class="lead">{e(p["brief"])}</p><p class="body-copy">{e(p["approach"])}</p><p class="body-copy">{e(p["result"])}</p></div>
+  <div class="side-image"><img src="{asset("../../", p["gallery"][0])}" alt="{e(p["title"])}" loading="lazy"></div>
+</div></section>
+<section class="page-section"><div class="wrap"><div class="section-head"><div><p class="kicker">Inside</p><h2>Materials and details.</h2></div></div><div class="material-grid">{materials}</div><div class="gallery-grid project-gallery">{gallery}</div></div></section>
+<section class="page-section alt"><div class="wrap quote-layout">
+  <div><p class="kicker">Indicative quotation</p><h2>What a similar scope costs.</h2><p class="body-copy">A sample quote for the same scope. Final pricing follows site measurement, material selection and GST. This is not a bill.</p>
+  <table class="quote-table"><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>{quote_rows}</tbody></table>
+  <div class="quote-summary"><div><span>Subtotal</span><b>{inr(sub)}</b></div><div><span>GST 18%</span><b>{inr(gst)}</b></div><div class="quote-total"><span>Indicative total</span><b>{inr(total)}</b></div></div></div>
+  <aside class="pay-card"><p class="kicker">Payment schedule</p><h3>Four stages.</h3><table><thead><tr><th>Stage</th><th>Share</th><th>Amount</th></tr></thead><tbody>{pay_rows}</tbody></table><p class="token-small">Token is adjustable against the project. The sample schedule is indicative, not a demand.</p><button class="btn" data-open-token>Reserve a session</button></aside>
+</div></section>
+{cta_band("../../", "Want a scope like this?")}
+'''
+    return body
+
 # ---------------------------------------------------------------- bodies
 def home_body():
     src = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -383,6 +498,10 @@ def home_body():
             body, flags=re.S)
     # work items -> project links
     body = re.sub(r'<article class="work-item([^"]*)">(.*?)</article>', r'<a class="work-item\1" href="projects/">\2</a>', body, flags=re.S)
+    # map the home work cards to their project detail pages
+    for p in PROJECTS:
+        pattern = rf'(<a class="work-item[^"]*" href=")projects/(?:index\.html)?(">(?:(?!</a>).)*?<img src="assets/images/{p["image"]}\.webp")'
+        body = re.sub(pattern, rf'\1projects/{p["slug"]}/\2', body, flags=re.S)
     return body
 
 def service_body(s):
@@ -502,8 +621,7 @@ for s in SERVICES:
     (d / "index.html").write_text(out, encoding="utf-8")
 
 # Projects
-project_images = ["kitchen-sage","living-white","living-warm","kitchen-marble","living-eclectic","bathroom-luxury","bedroom","storage"]
-project_cards_html = "".join(f'<figure class="project-card"><img src="../assets/images/{img}.webp" alt="HOMESIC project" loading="lazy"><figcaption><span>{"Kitchen" if "kitchen" in img else "Interior"}</span><b>HOMESIC</b></figcaption></figure>' for img in project_images)
+project_cards_html = project_index_cards("../")
 projects_body = hero("Selected work", "Homes, recently finished.", "A selection of kitchens, wardrobes and living rooms. Every project starts with a floor plan and a real budget.", "living-white", "Living room by HOMESIC", "../", [("Home",""),("Work","")])
 projects_body += f'''
 <section class="page-section"><div class="wrap"><div class="section-head"><div><p class="kicker">Portfolio</p><h2>Eight rooms.</h2></div><p class="head-note">Images are from current HOMESIC projects and renders. Ask for local references before you start.</p></div><div class="project-grid">{project_cards_html}</div></div></section>
@@ -511,7 +629,17 @@ projects_body += f'''
 '''
 out = page_shell("Projects", "HOMESIC interiors portfolio: kitchens, wardrobes, living rooms and full homes.", "projects/", "../", projects_body, "work")
 (ROOT / "projects").mkdir(exist_ok=True)
+
 (ROOT / "projects/index.html").write_text(out, encoding="utf-8")
+
+# Project detail pages
+for project in PROJECTS:
+    d = ROOT / "projects" / project["slug"]
+    d.mkdir(parents=True, exist_ok=True)
+    body = project_page(project)
+    out = page_shell(project["title"], project["intro"], f"projects/{project['slug']}/", "../../", body, "work")
+    (d / "index.html").write_text(out, encoding="utf-8")
+
 
 # Guides
 for g in GUIDES:
@@ -573,6 +701,7 @@ paths += ["about/", "services/", "projects/", "contact-us/"]
 paths += [f"services/{x['slug']}/" for x in SERVICES]
 paths += [f"guides/{x['slug']}/" for x in GUIDES]
 paths += [f"{x['slug']}/" for x in CITIES]
+paths += [f"projects/{x['slug']}/" for x in PROJECTS]
 paths += ["homesic/", "decko-by-homesic/"]
 urls = "".join(f"<url><loc>{SITE}/{path}</loc></url>" for path in paths)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding="utf-8")
