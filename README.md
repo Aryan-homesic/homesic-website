@@ -1,6 +1,6 @@
 # HOMESIC website
 
-The public HOMESIC website: 41 content pages plus a 404, built from `HOMESIC_Website_Master_Specification.pdf`.
+The public HOMESIC website: 47 content pages plus a 404, built from `HOMESIC_Website_Master_Specification.pdf`.
 
 **No software, client portal, project tracking or dashboards.** This is the public website only.
 
@@ -11,9 +11,10 @@ The public HOMESIC website: 41 content pages plus a 404, built from `HOMESIC_Web
 - Services index + 8 service pages
 - Projects index + 8 project-detail pages
 - 7 guide pages
-- 10 city pages
+- 14 city pages + a Cities index (Mumbai, Pune, Kolkata and Jharkhand restored)
 - 2 offering pages
 - Press coverage
+- Testimonials page with the three exact published testimonials
 - Contact
 - 404
 
@@ -29,8 +30,21 @@ The public HOMESIC website: 41 content pages plus a 404, built from `HOMESIC_Web
 - Second phone number: +91 82104 54320.
 - Four named design directions and images per service page (32 new images).
 - Wider HOMESIC catalogue: modular interiors, furniture, appliances and custom carpentry.
+- Restored cities: Mumbai, Pune, Kolkata and Jharkhand, alongside the original ten.
+- Three exact testimonials from the previous site: Myra Raj, Ritu Sharma and Mr. Sahil Jain. No new quotes were written.
 
 Source: current homsic.com pages and the archived older HOMESIC site. The 275+ About stat and 300+ home figure come from different source pages and should be reconciled by the owner.
+
+## Mobile redesign
+
+- New mobile hero: short copy, two estimator cards side by side (Estimator and Auto Estimator), a full-width Book a call button and one photograph.
+- Header: WhatsApp button next to the menu; 44px touch targets; compact two-column menu.
+- Home: horizontal square work/service/project cards, compact 2×2 promise and studio blocks, horizontal four-stage payment strip, testimonial wheel, hidden duplicate details/contact sections.
+- Payment stage boxes open a dialog with the stage detail from the company pricing guide.
+- Projects: square cards in a horizontal snap row and a visible View all renders button.
+- Typography: 16px mobile base, 36–43px headings, 12–15px supporting copy.
+- WhatsApp CTA in the header on every page and in the home booking card. Official number: +91 85270 25058.
+- Checked at 390px: all 47 pages have zero horizontal overflow.
 
 ## Readability
 
@@ -46,7 +60,7 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 - The press strip is full-bleed, edge to edge, with four equal columns; it is not tucked into the right corner.
 - Work and project captions were fixed to their image containers; the glass now overlays the photograph instead of falling below it.
 - Project cards have category filters; project detail pages use a sticky enquiry/summary card.
-- Checked all 11 templates at 1440px and 390px: no horizontal overflow.
+- Checked all 47 pages at 390px: zero horizontal overflow.
 
 ## Direction
 
@@ -55,7 +69,7 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 - The dark green plant-shop palette and 3D plants from the reference were not copied. The effect was translated to HOMESIC photography and its white page.
 
 - White background throughout. Photography and type carry the page; pink is an accent.
-- Header is simplified to Work, Services, Estimators, About, Contact and one booking button.
+- Header is simplified to Work, Services, Estimators, Cities, About, Contact, one booking button and a WhatsApp shortcut.
 - Header turns translucent with a blur when the page scrolls.
 - Buttons are rounded, with a soft lift and a clear hover state.
 - No token, no payment step for an enquiry, and no payment link.
@@ -83,7 +97,7 @@ It is linked from:
 - The Estimators menu
 - The footer
 
-A wardrobe estimator card and menu item are reserved, marked “coming soon”. No fake link is attached.
+A wardrobe estimator card and menu item are reserved, marked “coming soon”. No fake link is attached. The mobile Auto Estimator card opens the company full-home estimate form at **https://db.homsic.com/**.
 
 ## Payments and warranty
 
@@ -95,6 +109,16 @@ The home page now states the offer directly:
 - 10-year warranty with free replacement of damaged parts.
 
 These claims came from the current HOMESIC site and need owner confirmation before launch.
+
+## Testimonials
+
+All three quotes are reproduced exactly from the previous website, including the original wording and names:
+
+- Myra Raj
+- Ritu Sharma
+- Mr. Sahil Jain
+
+The home carousel is a three-card wheel; the full page is `/testimonials/`. Clicking any card opens the page. No testimonial was generated, reworded or added.
 
 ## Press
 
@@ -152,11 +176,10 @@ Writes every `index.html`, `404.html`, `sitemap.xml` and `robots.txt`.
 
 Press logos are stored in `assets/press/` and link to the four source articles.
 
-## Placeholders to approve
+## Owner confirmations
 
-- Client stories and names
 - 300+ homes and 10+ years
-- Project quotes and payment schedules
+- Project quotes and schedules
 - 10-year warranty wording
 - Press usage permission
 - Booking destination (WhatsApp, email or calendar)

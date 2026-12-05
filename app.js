@@ -28,6 +28,7 @@ function closeMenu() {
   menuBtn.setAttribute('aria-expanded', 'false');
   menuBtn.setAttribute('aria-label', 'Open menu');
   document.body.style.overflow = '';
+  document.body.classList.remove('modal-open');
 }
 function openMenu() {
   mobileMenu.hidden = false;
@@ -35,6 +36,7 @@ function openMenu() {
   menuBtn.setAttribute('aria-expanded', 'true');
   menuBtn.setAttribute('aria-label', 'Close menu');
   document.body.style.overflow = 'hidden';
+  document.body.classList.add('modal-open');
 }
 menuBtn.addEventListener('click', () => mobileMenu.hidden ? openMenu() : closeMenu());
 mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
@@ -58,12 +60,14 @@ function openBooking() {
   if (typeof dialog.showModal === 'function') dialog.showModal();
   else dialog.setAttribute('open', '');
   document.body.style.overflow = 'hidden';
+  document.body.classList.add('modal-open');
   setTimeout(() => document.getElementById('bookingName').focus(), 80);
 }
 function closeBooking() {
   if (typeof dialog.close === 'function') dialog.close();
   else dialog.removeAttribute('open');
   document.body.style.overflow = '';
+  document.body.classList.remove('modal-open');
 }
 document.querySelectorAll('[data-open-booking]').forEach(btn => btn.addEventListener('click', openBooking));
 dialogClose.addEventListener('click', closeBooking);
@@ -204,11 +208,13 @@ function openLightbox(img) {
   if (typeof lightbox.showModal === 'function') lightbox.showModal();
   else lightbox.setAttribute('open', '');
   document.body.style.overflow = 'hidden';
+  document.body.classList.add('modal-open');
 }
 function closeLightbox() {
   if (typeof lightbox.close === 'function') lightbox.close();
   else lightbox.removeAttribute('open');
   document.body.style.overflow = '';
+  document.body.classList.remove('modal-open');
 }
 if (lightbox) {
   document.querySelectorAll(lightboxSelector).forEach(img => {
@@ -226,7 +232,8 @@ if (lightbox) {
   });
   lightboxClose.addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
-  lightbox.addEventListener('close', () => { document.body.style.overflow = ''; });
+  lightbox.addEventListener('close', () => { document.body.style.overflow = '';
+  document.body.classList.remove('modal-open'); });
   lightboxPrev.addEventListener('click', e => { e.stopPropagation(); lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length; paintLightbox(); });
   lightboxNext.addEventListener('click', e => { e.stopPropagation(); lightboxIndex = (lightboxIndex + 1) % lightboxImages.length; paintLightbox(); });
   document.addEventListener('keydown', e => {
@@ -234,6 +241,59 @@ if (lightbox) {
     if (e.key === 'ArrowLeft') { lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length; paintLightbox(); }
     if (e.key === 'ArrowRight') { lightboxIndex = (lightboxIndex + 1) % lightboxImages.length; paintLightbox(); }
   });
+}
+
+
+// payment stage detail dialog
+const paymentDialog = document.getElementById('paymentDialog');
+const paymentClose = document.getElementById('paymentClose');
+const paymentShare = document.getElementById('paymentShare');
+const paymentTitle = document.getElementById('paymentTitle');
+const paymentCopy = document.getElementById('paymentCopy');
+const paymentTerms = document.getElementById('paymentTerms');
+const paymentData = {
+  booking: {share:'10%', title:'Booking', copy:'Booking amount. Confirms the booking and starts site measurement.', terms:['Stage 1 of 4','Booking and site measurement']},
+  production: {share:'50%', title:'Production', copy:'Material is released to the factory for production.', terms:['Stage 2 of 4','Material release to production']},
+  shutters: {share:'35%', title:'Before shutters', copy:'Carcass is installed. This is the stage before shutters and hardware.', terms:['Stage 3 of 4','Before shutters and hardware']},
+  handover: {share:'5%', title:'Handover', copy:'The final payment is due after handover.', terms:['Stage 4 of 4','After handover']}
+};
+if (paymentDialog) {
+  document.querySelectorAll('[data-payment]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const d = paymentData[btn.dataset.payment];
+      if (!d) return;
+      paymentShare.textContent = d.share;
+      paymentTitle.textContent = d.title;
+      paymentCopy.textContent = d.copy;
+      paymentTerms.innerHTML = d.terms.map(t => `<span>${t}</span>`).join('');
+      paymentDialog.showModal();
+      document.body.style.overflow = 'hidden';
+  document.body.classList.add('modal-open');
+    });
+  });
+  paymentClose.addEventListener('click', () => { paymentDialog.close(); document.body.style.overflow = '';
+  document.body.classList.remove('modal-open'); });
+  paymentDialog.addEventListener('click', e => { if (e.target === paymentDialog) { paymentDialog.close(); document.body.style.overflow = '';
+  document.body.classList.remove('modal-open'); } });
+  paymentDialog.addEventListener('close', () => { document.body.style.overflow = '';
+  document.body.classList.remove('modal-open'); });
+}
+
+// testimonial wheel
+const wheel = document.getElementById('testimonialWheel');
+if (wheel) {
+  const cards = [...wheel.querySelectorAll('.testimonial-card')];
+  let active = 0;
+  const paintWheel = () => {
+    cards.forEach((card, i) => {
+      const offset = (i - active + cards.length) % cards.length;
+      card.classList.remove('front', 'left', 'right');
+      card.classList.add(offset === 0 ? 'front' : offset === 1 ? 'right' : 'left');
+    });
+  };
+  document.getElementById('wheelPrev').addEventListener('click', () => { active = (active - 1 + cards.length) % cards.length; paintWheel(); });
+  document.getElementById('wheelNext').addEventListener('click', () => { active = (active + 1) % cards.length; paintWheel(); });
+  paintWheel();
 }
 
 const year = document.getElementById('year');

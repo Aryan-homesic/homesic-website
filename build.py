@@ -201,6 +201,24 @@ CITIES = [
     dict(slug="dhanbad", title="Dhanbad", image="bathroom-soft",
          intro="Dhanbad is served by the same HOMESIC studio team, with factory-made joinery and site installation.",
          areas="Hirapur, Saraidhela, Bank More and Jharia"),
+    dict(slug="mumbai", title="Mumbai", image="kitchen-marble",
+         intro="Mumbai projects are planned around compact city apartments, independent homes and the western suburbs.",
+         areas="Andheri, Bandra, Powai, Thane and Navi Mumbai"),
+    dict(slug="pune", title="Pune", image="living-white",
+         intro="Pune projects cover apartments and independent homes, with the same studio planning and factory production.",
+         areas="Kharadi, Baner, Wakad, Hinjawadi and Koregaon Park"),
+    dict(slug="kolkata", title="Kolkata", image="bathroom-luxury",
+         intro="Kolkata projects include apartment interiors and full-home work across the city.",
+         areas="Salt Lake, New Town, Ballygunge, Alipore and Behala"),
+    dict(slug="jharkhand", title="Jharkhand", image="living-warm",
+         intro="The studio works across Jharkhand, from Bokaro and Ranchi to Dhanbad and the surrounding towns.",
+         areas="Bokaro, Ranchi, Dhanbad and the rest of Jharkhand"),
+]
+
+TESTIMONIALS = [
+    ("Myra Raj", "It was a great decision for my husband to choose Homsic for our home design. Especially I love my garden design I can't make you understand but in reality, that particular space is now a peace point of my home. Definitely a great decision."),
+    ("Ritu Sharma", "Had a great experience with The Thekedaar. I got amazing work done for my home interiors. The Thekedaar team is very punctual and delivered to us on time. Thank you. All the best for your upcoming projects."),
+    ("Mr. Sahil Jain", "Homsic does an outstanding job. Their staff members are professional and their attitude is unparalleled. Deepansha, my designer, was absolutely superb. If you want to renovate your house then Homsic is the best option available in India."),
 ]
 
 PROJECTS = [
@@ -387,13 +405,14 @@ def header(active, root):
         </div>
       </div>
       <div class="nav-item">
-        <span class="nav-parent {navcls("cities")}" tabindex="0">Cities</span>
+        <a class="nav-parent {navcls("cities")}" href="{root}cities/">Cities</a>
         <div class="dropdown cities-drop">{cities}</div>
       </div>
       <a class="{navcls("about")}" href="{root}about/">About</a>
       <a class="{navcls("contact")}" href="{root}contact-us/">Contact</a>
     </nav>
     <button class="btn header-cta" data-open-booking>Book a call</button>
+    <a class="header-wa" href="https://wa.me/918527025058" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
   </div>
 </header>
@@ -402,23 +421,23 @@ def header(active, root):
     <a href="{root}projects/">Work</a>
     <details><summary>Services</summary>{services}</details>
     <details><summary>Estimators</summary><a href="{ESTIMATOR_URL}" target="_blank" rel="noopener">Kitchen cost estimator</a><span class="mobile-soon">Wardrobe estimator · coming soon</span></details>
-    <details><summary>Cities</summary>{cities}</details>
+    <details><summary>Cities</summary><a href="{root}cities/">All cities</a>{cities}</details>
     <a href="{root}about/">About</a>
     <a href="{root}press/">Press</a>
     <a href="{root}contact-us/">Contact</a>
   </nav>
-  <button class="btn" data-open-booking>Book a call</button>
+  <div class="mobile-menu-actions"><button class="btn" data-open-booking>Book a call</button><a class="btn btn-outline" href="https://wa.me/918527025058" target="_blank" rel="noopener">WhatsApp</a></div>
   <p>Gurugram · Delhi NCR<br><a href="tel:+918527025058">+91 85270 25058</a></p>
 </div>'''
 
 def footer(root):
     service_links = "".join(f'<a href="{root}services/{s["slug"]}/">{e(s["title"])}</a>' for s in SERVICES[:5])
     guide_links = "".join(f'<a href="{root}guides/{g["slug"]}/">{e(g["short"])}</a>' for g in GUIDES[:4])
-    city_links = "".join(f'<a href="{root}{c["slug"]}/">{e(c["title"])}</a>' for c in CITIES[:5])
+    city_links = "".join(f'<a href="{root}{c["slug"]}/">{e(c["title"])}</a>' for c in CITIES[:5]) + f'<a href="{root}cities/">All cities</a>'
     return f'''
 <footer class="footer">
   <div class="wrap footer-grid">
-    <div class="footer-brand"><a class="brand brand-footer" href="{root}"><img src="{root}assets/homesic-mark-velvet.png" alt=""><span><b>HOMESIC</b><small>Interiors &amp; Design</small></span></a><p>Design-build interiors for homes across Delhi NCR and Jharkhand.</p><p class="footer-offerings"><a href="{root}homesic/">HOMESIC</a> · <a href="{root}decko-by-homesic/">Decko by HOMESIC</a></p><p class="footer-offerings"><a href="{root}press/">Press</a> · <a href="{ESTIMATOR_URL}" target="_blank" rel="noopener">Kitchen estimator</a></p></div>
+    <div class="footer-brand"><a class="brand brand-footer" href="{root}"><img src="{root}assets/homesic-mark-velvet.png" alt=""><span><b>HOMESIC</b><small>Interiors &amp; Design</small></span></a><p>Design-build interiors for homes across Delhi NCR and Jharkhand.</p><p class="footer-offerings"><a href="{root}homesic/">HOMESIC</a> · <a href="{root}decko-by-homesic/">Decko by HOMESIC</a></p><p class="footer-offerings"><a href="{root}testimonials/">Testimonials</a> · <a href="{root}cities/">All cities</a> · <a href="{root}press/">Press</a> · <a href="{ESTIMATOR_URL}" target="_blank" rel="noopener">Kitchen estimator</a></p></div>
     <div class="footer-col"><h3>Services</h3>{service_links}</div>
     <div class="footer-col"><h3>Guides</h3>{guide_links}</div>
     <div class="footer-col"><h3>Cities</h3>{city_links}</div>
@@ -478,6 +497,14 @@ def page_shell(title, desc, path, root, body, active=""):
   <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
   <div class="lightbox-stage"><img id="lightboxImage" alt=""></div>
   <div class="lightbox-bar"><p id="lightboxCaption"></p><a class="lightbox-link" id="lightboxLink" hidden>Open page</a><div class="lightbox-nav"><button id="lightboxPrev" aria-label="Previous image">←</button><button id="lightboxNext" aria-label="Next image">→</button></div></div>
+</dialog>
+<dialog class="info-dialog" id="paymentDialog">
+  <button class="dialog-close" id="paymentClose" aria-label="Close">×</button>
+  <p class="dialog-kicker" id="paymentKicker">Payment stage</p>
+  <div class="payment-dialog-head"><b id="paymentShare">10%</b><h3 id="paymentTitle">Booking</h3></div>
+  <p class="dialog-copy" id="paymentCopy"></p>
+  <div class="payment-terms" id="paymentTerms"></div>
+  <p class="dialog-small">Payment terms come from the HOMESIC pricing guide and the signed project schedule.</p>
 </dialog>
 <script src="{root}app.js"></script>
 </body>
@@ -561,6 +588,15 @@ def project_page(p):
   <aside class="pay-card"><h3>Payment schedule.</h3><p class="pay-intro">Four stages.</p><table><thead><tr><th>Stage</th><th>Share</th><th>Amount</th></tr></thead><tbody>{pay_rows}</tbody></table><p class="token-small">The 10% booking payment confirms the schedule. The sample is indicative, not a demand.</p><button class="btn" data-open-booking>Book a call</button></aside>
 </div></section>
 {cta_band("../../", "Want a scope like this?")}
+'''
+    return body
+
+def testimonials_body():
+    cards = "".join(f'<figure class="testimonial-page-card"><blockquote>{e(q)}</blockquote><figcaption><b>{e(n)}</b><span>HOMESIC client</span></figcaption></figure>' for n,q in TESTIMONIALS)
+    body = hero("Testimonials", "What clients said.", "The exact testimonials published on the previous HOMESIC website. No new quotes have been added.", "living-white", "Light living room by HOMESIC", "../", [("Home",""),("Testimonials","")], False)
+    body += f'''
+<section class="page-section"><div class="wrap"><div class="testimonial-page-grid">{cards}</div></div></section>
+{cta_band("../")}
 '''
     return body
 
@@ -665,6 +701,15 @@ def city_body(c):
 '''
     return body
 
+def cities_body():
+    cards = "".join(f'<a class="city-card" href="../{c["slug"]}/"><img src="{asset("../", c["image"])}" alt="{e(c["title"])}" loading="lazy"><div><span>City</span><h3>{e(c["title"])}</h3><p>{e(c["areas"])}</p></div></a>' for c in CITIES)
+    body = hero("Cities", "Interiors across India.", "HOMESIC works from Gurugram and Jharkhand across Delhi NCR, Mumbai, Pune and Kolkata.", "kitchen-sage", "Modular kitchen by HOMESIC", "../", [("Home",""),("Cities","")], False)
+    body += f'''
+<section class="page-section"><div class="wrap"><div class="city-grid">{cards}</div></div></section>
+{cta_band("../")}
+'''
+    return body
+
 def offering_body(o):
     points = "".join(f"<li>{e(p)}</li>" for p in o["points"])
     range_cards = "".join(f'<div class="range-card"><img src="{asset("../", img)}" alt="{e(t)}" loading="lazy"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t,x,img in o["range"])
@@ -753,6 +798,11 @@ for g in GUIDES:
     out = page_shell(g["title"], g["lede"], f"guides/{g['slug']}/", "../../", body, "guides")
     (d / "index.html").write_text(out, encoding="utf-8")
 
+# Cities index
+cities_page = page_shell("Cities", "HOMESIC interiors across Gurugram, Delhi NCR, Jharkhand, Mumbai, Pune and Kolkata.", "cities/", "../", cities_body(), "cities")
+(ROOT / "cities").mkdir(exist_ok=True)
+(ROOT / "cities/index.html").write_text(cities_page, encoding="utf-8")
+
 # Locations
 for c in CITIES:
     d = ROOT / c["slug"]
@@ -768,6 +818,11 @@ for o in OFFERINGS:
     body = offering_body(o)
     out = page_shell(o["title"], o["lede"], f"{o['slug']}/", "../", body, "")
     (d / "index.html").write_text(out, encoding="utf-8")
+
+# Testimonials
+testimonials_page = page_shell("Testimonials", "Client testimonials from the previous HOMESIC website.", "testimonials/", "../", testimonials_body(), "testimonials")
+(ROOT / "testimonials").mkdir(exist_ok=True)
+(ROOT / "testimonials/index.html").write_text(testimonials_page, encoding="utf-8")
 
 # Press
 press_page = page_shell("Press", "HOMESIC press coverage: Fox Story India, Business Up 2 Date, The City Carnival and The Indian Publisher.", "press/", "../", press_body(), "press")
@@ -812,7 +867,7 @@ paths += [f"services/{x['slug']}/" for x in SERVICES]
 paths += [f"guides/{x['slug']}/" for x in GUIDES]
 paths += [f"{x['slug']}/" for x in CITIES]
 paths += [f"projects/{x['slug']}/" for x in PROJECTS]
-paths += ["press/", "homesic/", "decko-by-homesic/"]
+paths += ["cities/", "testimonials/", "press/", "homesic/", "decko-by-homesic/"]
 urls = "".join(f"<url><loc>{SITE}/{path}</loc></url>" for path in paths)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding="utf-8")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
