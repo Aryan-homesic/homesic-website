@@ -1,0 +1,583 @@
+from pathlib import Path
+from html import escape
+import re
+
+ROOT = Path(__file__).resolve().parent
+SITE = "https://homsic.com"
+
+# ---------------------------------------------------------------- data
+SERVICES = [
+    dict(slug="modular-kitchen", title="Modular kitchens", short="Kitchens", image="kitchen-sage",
+         lede="A kitchen planned around how you cook, not just how it looks.",
+         intro="We start with the work triangle, the appliances and the way you store. The layout, tall units and counter heights follow that plan. The finish comes last.",
+         scope=["L-shaped, U-shaped and parallel layouts","Tall units and appliance planning","Quartz, acrylic or laminate counters","Soft-close hardware and internal storage","Task lighting and under-cabinet light"],
+         materials=["BWR plywood and HDF for wet zones","Laminate, acrylic or PU finish","Soft-close hinges and tandem drawers"],
+         faq=[("How long does a kitchen take?","Design and drawing take two to three weeks. Factory production and installation follow the approved drawing."),
+              ("Can you work with my appliances?","Yes. Share the models and dimensions before the drawing is locked."),
+              ("Do you handle plumbing and electrical?","We plan the points and coordinate with your site team. The scope is written before work starts.")],
+         related=["living-room","wardrobe","home-interior"]),
+    dict(slug="living-room", title="Living rooms", short="Living rooms", image="living-white",
+         lede="A room that works for a quiet evening and a full house.",
+         intro="The television wall, seating distance, storage and light are planned together. We keep the room calm and make the everyday storage disappear.",
+         scope=["TV units and media storage","Seating layouts and side tables","Foyer and display storage","Lighting layers and false ceiling","Wall finishes and wallpaper"],
+         materials=["Veneer, laminate or PU panels","Quartz or stone-look surfaces","Warm white or dimmable lighting"],
+         faq=[("Do you make loose furniture?","We make fixed joinery and can coordinate loose seating, tables and rugs."),
+              ("Can you keep my existing sofa?","Yes. Share the dimensions and we will plan around it."),
+              ("How much storage can a living room take?","It depends on the wall length. We show the storage in the drawing before approval.")],
+         related=["home-interior","space-saving-interior","modular-kitchen"]),
+    dict(slug="wardrobe", title="Wardrobes", short="Wardrobes", image="storage",
+         lede="Storage planned around what you actually own.",
+         intro="We count the hanging, folding and long items before we draw the internals. The wardrobe is built to the centimetre and finished to suit the room.",
+         scope=["Sliding and hinged wardrobes","Internal drawers, shelves and hanging","Mirror and dresser integration","Loft storage","Internal lighting"],
+         materials=["BWR plywood carcass","Laminate, acrylic or veneer shutters","Soft-close channels and hinges"],
+         faq=[("Sliding or hinged?","Sliding saves floor space. Hinged gives full access. We recommend after measuring the room."),
+              ("Can you fit a wardrobe into an awkward wall?","Yes. We measure the site and build to the available opening."),
+              ("Do you provide internal lighting?","Yes, with a profile light or sensor option.")],
+         related=["bedroom","storage","home-interior"]),
+    dict(slug="bedroom", title="Bedrooms", short="Bedrooms", image="bedroom",
+         lede="A calmer room with storage that stays out of the way.",
+         intro="The bed wall sets the plan. Wardrobes, side storage and lighting follow. We keep the palette quiet and the storage generous.",
+         scope=["Bed and headboard design","Wardrobes and side storage","Study or dresser units","Bedside lighting","Wall finishes"],
+         materials=["Plywood and laminate joinery","Fabric or veneer headboards","Warm dimmable lighting"],
+         faq=[("Can you fit a king-size bed?","Yes, if the room allows the clearances. We check the plan before drawing."),
+              ("Do you make the mattress?","No. We plan the bed frame around your mattress size."),
+              ("Can the wardrobe be built later?","Yes. The bedroom and wardrobe can be phased.")],
+         related=["wardrobe","home-interior","space-saving-interior"]),
+    dict(slug="bathroom", title="Bathrooms", short="Bathrooms", image="bathroom-luxury",
+         lede="Dry, wet and storage zones that survive daily use.",
+         intro="A bathroom is a plumbing and storage problem before it is a finish problem. We plan the dry and wet zones, the vanity storage and the ventilation.",
+         scope=["Vanity and under-sink storage","Mirror and mirror lighting","Shower and glass partition","Tile and stone layout","Towel and niche storage"],
+         materials=["Marble, quartz or tile","Water-resistant plywood for vanities","Brass or stainless fittings"],
+         faq=[("Do you handle waterproofing?","We coordinate it with your site team and check the surface before installation."),
+              ("Can you change the plumbing layout?","Only within the building's constraints. The site survey decides."),
+              ("How do you keep the vanity dry?","We plan the storage, slope and ventilation together.")],
+         related=["home-interior","wardrobe","space-saving-interior"]),
+    dict(slug="home-office", title="Home offices", short="Home offices", image="study",
+         lede="A desk, storage and cable plan for a room that works.",
+         intro="The desk height, screen position, cable route and storage are planned before the furniture. The room should work for a call and for deep work.",
+         scope=["Desk and keyboard height","Cable management","Storage and filing","Task and background lighting","Acoustic panels"],
+         materials=["Laminate or veneer desk","Powder-coated metal legs","Cable grommets and trunking"],
+         faq=[("Can the desk be built into a wall?","Yes. We measure the wall and build to it."),
+              ("Do you handle network points?","We plan the route and coordinate with your electrician."),
+              ("Can the room double as a guest room?","Yes, with a Murphy bed or a sofa bed planned into the storage.")],
+         related=["space-saving-interior","bedroom","home-interior"]),
+    dict(slug="home-interior", title="Full home interiors", short="Full homes", image="living-eclectic",
+         lede="One team for the whole home, from drawing to handover.",
+         intro="We plan the full home as one system: the kitchen, wardrobes, living room, bedrooms and the small details between them. One team owns the drawing and the date.",
+         scope=["Full-home layout and 3D design","Kitchen, wardrobes and living room","False ceiling, lighting and painting","Factory production","Site installation and handover"],
+         materials=["One material palette across the home","Factory-made joinery","Coordinated lighting and finishes"],
+         faq=[("Can we do one room at a time?","Yes. The full-home plan can be phased."),
+              ("Do you work with my architect?","Yes. Share the drawings and we will coordinate."),
+              ("What is the first step?","A floor plan and a budget conversation.")],
+         related=["modular-kitchen","living-room","wardrobe"]),
+    dict(slug="space-saving-interior", title="Space-saving interiors", short="Space saving", image="tv-unit",
+         lede="More room from the same square feet.",
+         intro="We look for the storage that can move, fold or hide. The aim is not clever furniture for its own sake; it is a calmer room with less clutter.",
+         scope=["Murphy beds and foldable desks","Multi-use storage","Sliding partitions","Loft and vertical storage","Compact kitchen planning"],
+         materials=["Plywood and laminate","Foldable and sliding hardware","Durable wall finishes"],
+         faq=[("Is foldable furniture durable?","It depends on the hardware. We specify rated mechanisms and show the warranty."),
+              ("Can you fit storage under the bed?","Yes, with a lift-up or drawer base."),
+              ("Will it look temporary?","No. The detail and finish match the rest of the room.")],
+         related=["home-office","bedroom","wardrobe"]),
+]
+
+# extra aliases for related references
+ALIAS = {s["slug"]: s for s in SERVICES}
+ALIAS["storage"] = ALIAS["wardrobe"]
+
+GUIDES = [
+    dict(slug="modular-kitchen-design-ideas", title="Modular kitchen design ideas", short="Kitchen ideas", image="kitchen-marble",
+         lede="Layout, storage and finishes, without the catalogue look.",
+         intro="A good kitchen starts with the work triangle and your daily routine. These are the decisions that matter before the finish.",
+         sections=[
+            ("Start with the work triangle", "Place the sink, hob and refrigerator so the three points are close without blocking each other. In a small kitchen, a single run with a tall unit at one end often works better than an island."),
+            ("Plan storage by zone", "Store plates near the dishwasher, pans near the hob and dry goods in a tall unit. Drawers below the counter are easier to use than deep cupboards."),
+            ("Choose the counter for your cooking", "Quartz is hard and low-maintenance. Granite is forgiving with heat. Laminate is the budget option but needs care around water."),
+            ("Light the worktop, not the ceiling", "Under-cabinet light makes the counter usable at night. Add a separate light for the dining or breakfast ledge.")],
+         bullets=["Measure the tall units first","Keep the bin out of the cooking run","Use a corner carousel only if it is accessible","Plan appliance sockets before the drawing"]),
+    dict(slug="bedroom-design-ideas", title="Bedroom design ideas", short="Bedroom ideas", image="bedroom",
+         lede="A quieter room, with storage that does not crowd it.",
+         intro="The bed wall sets the plan. Everything else is secondary.",
+         sections=[
+            ("Start with the bed wall", "Choose the bed size and the clearances first. A king-size bed needs at least 700 mm on the sides for comfortable access."),
+            ("Storage before style", "A full-height wardrobe with internal drawers usually gives more usable storage than a dresser and a small cupboard."),
+            ("Layer the light", "Use a warm ceiling light, bedside reading lights and a low night light. Keep the switches reachable from the bed."),
+            ("Keep the palette quiet", "Two wall tones and one wood tone are enough. Let the fabric and art bring the variation.")],
+         bullets=["Measure the wardrobe door swing","Plan a luggage store","Keep the bed away from the door swing","Use a dimmer for the bedside light"]),
+    dict(slug="home-interior-design-ideas", title="Home interior design ideas", short="Home ideas", image="living-eclectic",
+         lede="A whole-home plan that still feels lived in.",
+         intro="A full home works when the rooms share a material palette but not a template.",
+         sections=[
+            ("Write the brief before the moodboard", "List how many people live there, what they do at home and what they want to stop doing. The brief should be a page, not a Pinterest board."),
+            ("Plan the shell first", "Flooring, electrical points, plumbing and ceiling heights are harder to change later. Resolve them before the furniture."),
+            ("Choose three materials", "One wood, one stone and one paint tone can carry the whole home. Add colour through fabric and art."),
+            ("Stage the handover", "Plan the order: civil work, ceiling, painting, joinery, lighting, deep clean, furniture. The last 10% is what makes it feel finished.")],
+         bullets=["Keep a single floor level","Plan the storage before the furniture","Use the same light temperature","Leave room for the client's own things"]),
+    dict(slug="living-room-design-ideas", title="Living room design ideas", short="Living ideas", image="living-warm",
+         lede="The room where the house actually meets.",
+         intro="The living room has to hold a quiet evening and a full house. The plan has to work for both.",
+         sections=[
+            ("Design the TV wall first", "The screen size decides the viewing distance. The storage follows the wall, not the other way around."),
+            ("Get the seating distances right", "A sofa 2.5 to 3.5 metres from the screen works for most rooms. Leave a clear route to the balcony and the dining area."),
+            ("Make storage disappear", "Closed storage below the TV and a shallow console keep the room calm. Open shelves are for the things you want to see."),
+            ("Light for the evening", "A floor lamp, a table lamp and a dimmable ceiling light are more useful than a single bright fixture.")],
+         bullets=["Measure the sofa before the rug","Leave a charging point at the sofa","Keep the balcony route clear","Plan a place for the remote"]),
+    dict(slug="wardrobe-design-ideas", title="Wardrobe design ideas", short="Wardrobe ideas", image="storage",
+         lede="A wardrobe that fits the clothes, not just the wall.",
+         intro="Count what you own before choosing the shutters.",
+         sections=[
+            ("Count the hanging and folding", "Long dresses, shirts, trousers and folded stacks need different heights. A mixed internal plan is usually better than all shelves."),
+            ("Hanging versus shelves", "Use hanging for uniforms, shirts and dresses. Use drawers for folded clothes and shelves for bags and linen."),
+            ("Sliding or hinged", "Sliding saves floor space but blocks one half at a time. Hinged gives full access but needs clearance."),
+            ("Light the inside", "A profile light or sensor strip makes the wardrobe usable at night. It is a small cost with a daily benefit.")],
+         bullets=["Measure the longest garment","Plan a luggage shelf","Keep a drawer for documents","Use soft-close hardware"]),
+    dict(slug="bathroom-design-ideas", title="Bathroom design ideas", short="Bathroom ideas", image="bathroom-green",
+         lede="Dry, wet and storage zones in a small room.",
+         intro="The bathroom is a plumbing and storage problem before it is a tile problem.",
+         sections=[
+            ("Separate dry and wet", "A glass screen or a raised threshold keeps the vanity dry. The shower should not spray across the door."),
+            ("Plan the vanity storage", "Under-sink storage, a mirror cabinet and a niche for shampoo are the three places that keep the room tidy."),
+            ("Tile and light", "Large tiles reduce grout lines. A mirror light and a ceiling light are better than one bright wall light."),
+            ("Ventilation is part of the design", "An exhaust fan and a window, if available, should be planned with the electrician.")],
+         bullets=["Check the drain slope","Keep a towel hook within reach","Use anti-skid floor tiles","Plan a place for the bucket"]),
+    dict(slug="home-decor-trends", title="Home decor trends", short="Decor trends", image="living-white",
+         lede="The trends worth using, and the ones to leave.",
+         intro="Trends are useful when they solve a problem. These are the directions we are using carefully.",
+         sections=[
+            ("Warm minimalism", "Fewer objects, warmer materials. The room stays quiet without becoming cold."),
+            ("Fluted wood", "A fluted panel adds texture without pattern. Use it on a single wall or a wardrobe, not every surface."),
+            ("Stone-look surfaces", "Quartz and large-format tiles give the calm of stone with less maintenance. Check the slab before approving."),
+            ("Colour as a room", "A deep green, oxblood or ochre wall can carry a room. Keep the furniture and lighting simple around it.")],
+         bullets=["Choose one trend per room","Test the colour in daylight","Keep the hardware simple","Do not copy a photograph literally"]),
+]
+
+CITIES = [
+    dict(slug="gurugram", title="Gurugram", image="kitchen-sage",
+         intro="HOMESIC is based in Gurugram. We work across the city and the wider NCR from our studio in New Palam Vihar.",
+         areas="Golf Course Road, Sushant Lok, DLF Phase 1–4, New Palam Vihar, Sector 56, Sector 65"),
+    dict(slug="noida", title="Noida", image="living-white",
+         intro="We work across Noida and Greater Noida, from compact apartments to independent floors.",
+         areas="Sectors 44, 50, 76, 78, 137, 150 and Greater Noida West"),
+    dict(slug="delhi", title="Delhi", image="living-warm",
+         intro="Delhi projects range from apartment kitchens to full-floor renovations. We plan around the building's services and the family's routine.",
+         areas="Vasant Vihar, Greater Kailash, Saket, Punjabi Bagh, Defence Colony"),
+    dict(slug="ncr", title="Delhi NCR", image="kitchen-marble",
+         intro="The studio works across Delhi NCR, including Gurugram, Noida, Delhi, Faridabad and Ghaziabad.",
+         areas="Gurugram, Noida, Delhi, Faridabad, Ghaziabad and the surrounding NCR"),
+    dict(slug="faridabad", title="Faridabad", image="living-eclectic",
+         intro="Faridabad projects are planned with the same studio team and factory production as our Gurugram work.",
+         areas="Sector 15, 21, 46, 81 and Neharpar"),
+    dict(slug="indore", title="Indore", image="bedroom",
+         intro="We work with homeowners in Indore on kitchens, wardrobes and full-home interiors.",
+         areas="Vijay Nagar, Scheme 54, AB Road and Rau"),
+    dict(slug="kanpur", title="Kanpur", image="bathroom-luxury",
+         intro="Kanpur projects are coordinated from the drawing stage through factory production and installation.",
+         areas="Swaroop Nagar, Civil Lines, Kakadeo and Kalyanpur"),
+    dict(slug="bokaro", title="Bokaro", image="kitchen-marble",
+         intro="Bokaro is part of our Jharkhand work. The studio handles design, production and installation.",
+         areas="Sector 4, 9, 12 and Chas"),
+    dict(slug="ranchi", title="Ranchi", image="living-warm",
+         intro="Ranchi projects include apartments and independent homes across the city.",
+         areas="Kanke, Harmu, Lalpur and Ashok Nagar"),
+    dict(slug="dhanbad", title="Dhanbad", image="bathroom-soft",
+         intro="Dhanbad is served by the same HOMESIC studio team, with factory-made joinery and site installation.",
+         areas="Hirapur, Saraidhela, Bank More and Jharia"),
+]
+
+OFFERINGS = [
+    dict(slug="homesic", title="HOMESIC", kicker="The studio",
+         lede="Full-home design and build, from the first drawing to the final handover.",
+         intro="HOMESIC is the design-build studio. One team plans, manufactures and installs the work. This is the core offering for homeowners who want one point of contact.",
+         points=["One team for design, factory and site","A written stage plan and a fixed date","A material palette approved before production"],
+         range=[("Kitchens","Layout, storage and finishes.","kitchen-sage"),("Wardrobes","Built to the room and the clothes.","storage"),("Full homes","Everything from the ceiling to the furniture.","living-eclectic")],
+         gallery=["living-white","living-warm"]),
+    dict(slug="decko-by-homesic", title="Decko by HOMESIC", kicker="A second line",
+         lede="A focused interiors line for smaller, quicker projects.",
+         intro="Decko by HOMESIC is the studio's smaller-format offering. It is for single rooms, standalone kitchens or wardrobes where a full-home project is more than the brief needs.",
+         points=["Single-room and single-unit work","The same factory and site team","A shorter, focused scope"],
+         range=[("A room","One room, planned properly.","living-white"),("A kitchen","The kitchen, without the rest of the house.","kitchen-marble"),("A wardrobe","A built-in storage solution.","storage")],
+         gallery=["living-warm","bedroom"]),
+]
+
+# ---------------------------------------------------------------- helpers
+def e(x):
+    return escape(str(x), quote=False)
+
+def asset(root, name):
+    return f"{root}assets/images/{name}.webp"
+
+def link(root, path):
+    return f"{root}{path}"
+
+def page_title(title):
+    if title == "HOMESIC Interiors & Design":
+        return title
+    return f"{title} | HOMESIC Interiors & Design"
+
+def header(active, root):
+    services = "".join(f'<a href="{root}services/{s["slug"]}/">{e(s["title"])}</a>' for s in SERVICES)
+    guides = "".join(f'<a href="{root}guides/{g["slug"]}/">{e(g["title"])}</a>' for g in GUIDES)
+    cities = "".join(f'<a href="{root}{c["slug"]}/">{e(c["title"])}</a>' for c in CITIES)
+    def navcls(key):
+        return "active" if active == key else ""
+    return f'''
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="{root}" aria-label="HOMESIC home">
+      <img src="{root}assets/homesic-mark-velvet.png" alt="">
+      <span><b>HOMESIC</b><small>Interiors &amp; Design</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="{navcls("home")}" href="{root}">Home</a>
+      <a class="{navcls("work")}" href="{root}projects/">Work</a>
+      <div class="nav-item">
+        <a class="{navcls("services")}" href="{root}services/">Services</a>
+        <div class="dropdown">{services}</div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-parent {navcls("guides")}" tabindex="0">Guides</span>
+        <div class="dropdown">{guides}</div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-parent {navcls("cities")}" tabindex="0">Cities</span>
+        <div class="dropdown">{cities}</div>
+      </div>
+      <a class="{navcls("about")}" href="{root}about/">Studio</a>
+      <a class="{navcls("contact")}" href="{root}contact-us/">Contact</a>
+    </nav>
+    <button class="btn header-cta" data-open-token>Reserve a session</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <nav aria-label="Mobile navigation">
+    <a href="{root}">Home</a><a href="{root}projects/">Work</a>
+    <details><summary>Services</summary>{services}</details>
+    <details><summary>Guides</summary>{guides}</details>
+    <details><summary>Cities</summary>{cities}</details>
+    <a href="{root}about/">Studio</a><a href="{root}contact-us/">Contact</a>
+  </nav>
+  <button class="btn" data-open-token>Reserve a session</button>
+  <p>Gurugram · Delhi NCR<br><a href="tel:+918527025058">+91 85270 25058</a></p>
+</div>'''
+
+def footer(root):
+    service_links = "".join(f'<a href="{root}services/{s["slug"]}/">{e(s["title"])}</a>' for s in SERVICES[:5])
+    guide_links = "".join(f'<a href="{root}guides/{g["slug"]}/">{e(g["short"])}</a>' for g in GUIDES[:4])
+    city_links = "".join(f'<a href="{root}{c["slug"]}/">{e(c["title"])}</a>' for c in CITIES[:5])
+    return f'''
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand"><a class="brand brand-footer" href="{root}"><img src="{root}assets/homesic-mark-velvet.png" alt=""><span><b>HOMESIC</b><small>Interiors &amp; Design</small></span></a><p>Design-build interiors for homes across Delhi NCR and Jharkhand.</p><p class="footer-offerings"><a href="{root}homesic/">HOMESIC</a> · <a href="{root}decko-by-homesic/">Decko by HOMESIC</a></p></div>
+    <div class="footer-col"><h3>Services</h3>{service_links}</div>
+    <div class="footer-col"><h3>Guides</h3>{guide_links}</div>
+    <div class="footer-col"><h3>Cities</h3>{city_links}</div>
+    <div class="footer-col footer-contact"><h3>Contact</h3><p><a href="tel:+918527025058">+91 85270 25058</a><br><a href="mailto:care@homsic.com">care@homsic.com</a></p><p>New Palam Vihar, Block N, Phase 1,<br>Sector 110, Gurugram, Haryana 122017</p><p class="footer-cin">CIN U31009JH2024PTC023706</p></div>
+  </div>
+  <div class="wrap footer-bottom"><span>© <span id="year">2026</span> HOMESIC Interiors &amp; Design Pvt. Ltd.</span><span>Gurugram · Delhi NCR · Jharkhand</span></div>
+</footer>'''
+
+def token_dialog(root):
+    return f'''
+<dialog class="token-dialog" id="tokenDialog">
+  <button class="dialog-close" id="dialogClose" aria-label="Close">×</button>
+  <p class="kicker">Reserve a session</p>
+  <h3><span data-token-amount>₹10,000</span> token</h3>
+  <p class="dialog-copy">Tell us where to send the secure payment link. The token is adjusted against your project.</p>
+  <form id="tokenForm" novalidate>
+    <label for="tokenName">Your name<input id="tokenName" name="name" autocomplete="name" placeholder="Arya Kumar" required></label>
+    <label for="tokenPhone">Phone<input id="tokenPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+91 98..." required></label>
+    <label for="tokenCity">City<select id="tokenCity" name="city" required><option value="">Select a city</option>{"".join(f"<option>{e(c['title'])}</option>" for c in CITIES)}<option>Other</option></select></label>
+    <p class="form-error" id="tokenError" role="alert"></p>
+    <button class="btn" type="submit">Request payment link</button>
+    <p class="dialog-small">No payment is taken on this page. A secure link follows on WhatsApp.</p>
+  </form>
+  <div class="dialog-success" id="tokenSuccess" hidden><h4>Request received.</h4><p>We will send the secure payment link on WhatsApp within one working day.</p></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>'''
+
+def page_shell(title, desc, path, root, body, active=""):
+    canonical = SITE + ("/" + path if path else "/")
+    return f'''<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(page_title(title))}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:title" content="{e(page_title(title))}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{root}assets/images/kitchen-sage.webp">
+<link rel="icon" href="{root}assets/homesic-mark-velvet.png">
+<link rel="preload" as="image" href="{root}assets/images/kitchen-sage.webp">
+<link rel="stylesheet" href="{root}assets/fonts/cormorant.css">
+<link rel="stylesheet" href="{root}styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{header(active, root)}
+<main id="main">{body}</main>
+{footer(root)}
+{token_dialog(root)}
+<script src="{root}app.js"></script>
+</body>
+</html>'''
+
+def hero(kicker, title, lede, image, alt, root, crumbs, ctas=True):
+    crumb = " / ".join(f'<a href="{root}{p}">{e(t)}</a>' if p else f'<span>{e(t)}</span>' for t, p in crumbs)
+    actions = f'<button class="btn" data-open-token>Reserve a session</button><a class="text-link" href="{root}projects/">See the work</a>' if ctas else ""
+    return f'''
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">{crumb}</nav>
+    <div class="page-hero-grid">
+      <div class="page-hero-copy"><p class="kicker">{e(kicker)}</p><h1>{e(title)}</h1><p class="page-lede">{e(lede)}</p><div class="hero-actions">{actions}</div></div>
+      <div class="page-hero-media"><img src="{asset(root,image)}" alt="{e(alt)}" width="1376" height="768"></div>
+    </div>
+  </div>
+</section>'''
+
+def cta_band(root, title="Start with a conversation.", text="Tell us the rooms, the city and a rough budget. We will tell you what is realistic."):
+    return f'''
+<section class="cta-band">
+  <div class="wrap cta-grid"><div><p class="kicker">Reserve a session</p><h2>{e(title)}</h2><p>{e(text)}</p></div><div><button class="btn" data-open-token>Reserve a session</button><p class="cta-phone">Or call <a href="tel:+918527025058">+91 85270 25058</a></p></div></div>
+</section>'''
+
+def service_cards(root, slugs):
+    out = ""
+    for slug in slugs:
+        s = ALIAS[slug]
+        out += f'<a class="listing-card" href="{root}services/{s["slug"]}/"><img src="{asset(root,s["image"])}" alt="{e(s["short"])}" loading="lazy"><div><span>Service</span><h3>{e(s["title"])}</h3><p>{e(s["lede"])}</p></div></a>'
+    return out
+
+def guide_cards(root, slugs):
+    out = ""
+    for slug in slugs:
+        g = next(x for x in GUIDES if x["slug"] == slug)
+        out += f'<a class="listing-card" href="{root}guides/{g["slug"]}/"><img src="{asset(root,g["image"])}" alt="{e(g["title"])}" loading="lazy"><div><span>Guide</span><h3>{e(g["title"])}</h3><p>{e(g["lede"])}</p></div></a>'
+    return out
+
+def project_cards(root, slugs):
+    titles = ["Living room","Kitchen","Bathroom","Bedroom","Wardrobe","Home office","Living room","Kitchen"]
+    out = ""
+    for i, slug in enumerate(slugs):
+        out += f'<figure class="project-card"><img src="{asset(root,slug)}" alt="{titles[i % len(titles)]}" loading="lazy"><figcaption><span>{titles[i % len(titles)]}</span><b>HOMESIC</b></figcaption></figure>'
+    return out
+
+# ---------------------------------------------------------------- bodies
+def home_body():
+    src = (ROOT / "index.html").read_text(encoding="utf-8")
+    start = src.index('<main id="main">') + len('<main id="main">')
+    end = src.index('</main>')
+    body = src[start:end]
+    # home links
+    body = body.replace('href="#work"', 'href="projects/"')
+    body = body.replace('href="#token"', 'href="#token"')
+    # service cards -> links
+    for s in SERVICES:
+        body = re.sub(
+            rf'<article class="service-card (card-\w+)"><h3>{re.escape(s["short"])}</h3>(.*?)</article>',
+            rf'<a class="service-card \1" href="services/{s["slug"]}/"><h3>{s["short"]}</h3>\2</a>',
+            body, flags=re.S)
+    # work items -> project links
+    body = re.sub(r'<article class="work-item([^"]*)">(.*?)</article>', r'<a class="work-item\1" href="projects/">\2</a>', body, flags=re.S)
+    return body
+
+def service_body(s):
+    related = service_cards("../../", s["related"])
+    scope = "".join(f"<li>{e(x)}</li>" for x in s["scope"])
+    materials = "".join(f'<div class="material-card"><h3>{e(m.split(",",1)[0])}</h3><p>{e(m.split(",",1)[1] if "," in m else "Selected for daily use.")}</p></div>' for m in s["materials"])
+    faqs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in s["faq"])
+    gallery = "".join(f'<figure><img src="{asset("../../", img)}" alt="{e(s["title"])} detail" loading="lazy"></figure>' for img in [s["image"], "living-warm", "bathroom-soft", "bedroom"])
+    body = hero("Service", s["title"], s["lede"], s["image"], f"{s['title']} by HOMESIC", "../../", [("Home",""),("Services","services/"),(s["title"],"")])
+    body += f'''
+<section class="page-section"><div class="wrap split">
+  <div><p class="kicker">The scope</p><h2>What is included.</h2><p class="lead">{e(s["intro"])}</p><ul class="checklist">{scope}</ul></div>
+  <div class="side-image"><img src="{asset("../../", s["image"])}" alt="{e(s["title"])}" loading="lazy"></div>
+</div></section>
+<section class="page-section alt"><div class="wrap"><div class="section-head"><div><p class="kicker">Materials</p><h2>Three decisions.</h2></div></div><div class="material-grid">{materials}</div></div></section>
+<section class="page-section"><div class="wrap"><div class="section-head"><div><p class="kicker">Details</p><h2>Recent work.</h2></div><a class="text-link" href="../../projects/">All projects</a></div><div class="gallery-grid">{gallery}</div></div></section>
+<section class="process-band"><div class="wrap"><div class="section-head"><div><p class="kicker">Process</p><h2>From drawing<br>to handover.</h2></div></div><div class="process-row"><div><span>01</span><b>Design</b><p>Floor plan and 3D drawing.</p></div><div><span>02</span><b>Build</b><p>Factory production with a date.</p></div><div><span>03</span><b>Install</b><p>Site installation and handover.</p></div></div></div></section>
+<section class="page-section"><div class="wrap faq-split"><div><p class="kicker">Questions</p><h2>Good to know.</h2></div><div class="faq">{faqs}</div></div></section>
+<section class="page-section alt"><div class="wrap"><div class="section-head"><div><p class="kicker">Next</p><h2>Related services.</h2></div></div><div class="listing-grid">{related}</div></div></section>
+{cta_band("../../")}
+'''
+    return body
+
+def guide_body(g):
+    toc = "".join(f"<a href=\"#s{i}\">{e(h)}</a>" for i, (h, p) in enumerate(g["sections"], 1))
+    sections = ""
+    for i, (h, p) in enumerate(g["sections"], 1):
+        sections += f'<h2 id="s{i}">{e(h)}</h2><p>{e(p)}</p>'
+        if i <= 3:
+            img = [g["image"], "living-warm", "kitchen-marble"][i-1]
+            sections += f'<figure class="article-image"><img src="{asset("../../", img)}" alt="{e(g["title"])}" loading="lazy"></figure>'
+    bullets = "".join(f"<li>{e(x)}</li>" for x in g["bullets"])
+    related = guide_cards("../../", [x["slug"] for x in GUIDES if x["slug"] != g["slug"]][:3])
+    body = hero("Guide", g["title"], g["lede"], g["image"], g["title"], "../../", [("Home",""),("Guides",""),(g["title"],"")])
+    body += f'''
+<section class="page-section"><div class="wrap article-layout">
+  <aside class="toc"><p class="kicker">In this guide</p>{toc}<a class="text-link" href="../../contact-us/">Ask the studio</a></aside>
+  <article class="article-body"><p class="lead">{e(g["intro"])}</p>{sections}<h2>Before you start</h2><ul class="checklist">{bullets}</ul></article>
+</div></section>
+<section class="page-section alt"><div class="wrap"><div class="section-head"><div><p class="kicker">More guides</p><h2>Keep reading.</h2></div></div><div class="listing-grid">{related}</div></div></section>
+{cta_band("../../")}
+'''
+    return body
+
+def city_body(c):
+    services = service_cards("../", ["modular-kitchen","living-room","wardrobe","home-interior"])
+    projects = project_cards("../", ["kitchen-sage","living-white","bedroom"])
+    faqs = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in [
+        (f"Do you work in {c['title']}?", "Yes. The studio works across the city and the surrounding area. Share your location and we will confirm the site visit."),
+        ("Can I visit a site?", "Ask for current references in your area. We share what is available at the time."),
+        ("How do we start?", "Send a floor plan, the rooms and a rough budget. We will set up a call or a site visit."),
+    ])
+    body = hero("City", f"Interiors in {c['title']}.", c["intro"], c["image"], f"Interiors in {c['title']}", "../", [("Home",""),("Cities",""),(c["title"],"")])
+    body += f'''
+<section class="page-section"><div class="wrap split">
+  <div><p class="kicker">The area</p><h2>Where we work.</h2><p class="lead">Our {c['title']} projects are planned by the same studio team and produced in the same factory as our Gurugram work.</p><p class="body-copy">Areas we regularly work in: {e(c['areas'])}.</p><a class="text-link" href="../contact-us/">Book a local visit</a></div>
+  <div class="side-image"><img src="{asset("../", c["image"])}" alt="{e(c["title"])}" loading="lazy"></div>
+</div></section>
+<section class="page-section alt"><div class="wrap"><div class="section-head"><div><p class="kicker">Services</p><h2>What we can do here.</h2></div></div><div class="listing-grid">{services}</div></div></section>
+<section class="page-section"><div class="wrap"><div class="section-head"><div><p class="kicker">Projects</p><h2>Recent work.</h2></div><a class="text-link" href="../projects/">All projects</a></div><div class="project-grid">{projects}</div></div></section>
+<section class="page-section alt"><div class="wrap faq-split"><div><p class="kicker">Questions</p><h2>{e(c["title"])} FAQs.</h2></div><div class="faq">{faqs}</div></div></section>
+{cta_band("../", f"Start a project in {c['title']}.")}
+'''
+    return body
+
+def offering_body(o):
+    points = "".join(f"<li>{e(p)}</li>" for p in o["points"])
+    range_cards = "".join(f'<div class="range-card"><img src="{asset("../", img)}" alt="{e(t)}" loading="lazy"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t,x,img in o["range"])
+    gallery = "".join(f'<figure><img src="{asset("../", img)}" alt="{e(o["title"])}" loading="lazy"></figure>' for img in o["gallery"])
+    body = hero(o["kicker"], o["title"], o["lede"], o["image"] if "image" in o else o["range"][0][2], o["title"], "../", [("Home",""),(o["title"],"")])
+    body += f'''
+<section class="page-section"><div class="wrap split"><div><p class="kicker">The offer</p><h2>What it is.</h2><p class="lead">{e(o["intro"])}</p><ul class="checklist">{points}</ul></div><div class="side-image"><img src="{asset("../", o["gallery"][0])}" alt="{e(o["title"])}" loading="lazy"></div></div></section>
+<section class="page-section alt"><div class="wrap"><div class="section-head"><div><p class="kicker">The range</p><h2>What we make.</h2></div></div><div class="range-grid">{range_cards}</div></div></section>
+<section class="page-section"><div class="wrap"><div class="section-head"><div><p class="kicker">Details</p><h2>Inside the work.</h2></div></div><div class="gallery-grid two">{gallery}</div></div></section>
+{cta_band("../")}
+'''
+    return body
+
+# ---------------------------------------------------------------- build
+# read home before overwriting
+home = home_body()
+
+# Home
+out = page_shell("HOMESIC Interiors & Design", "A portfolio of homes designed, built and installed by HOMESIC. Kitchens, wardrobes and full interiors across Delhi NCR.", "", "", home, "home")
+(ROOT / "index.html").write_text(out, encoding="utf-8")
+
+# About
+about_body = hero("The studio", "One team, from drawing to handover.", "HOMESIC is a design-build studio in Gurugram. We plan, make and install the work, so one team owns the drawing, the finish and the date.", "living-warm", "Warm living room by HOMESIC", "../", [("Home",""),("Studio","")])
+about_body += f'''
+<section class="page-section"><div class="wrap split"><div><p class="kicker">Our story</p><h2>A studio built around the site.</h2><p class="lead">HOMESIC Interiors &amp; Design Pvt. Ltd. works with homeowners across Delhi NCR and Jharkhand.</p><p class="body-copy">The studio started with a simple problem: the designer, the factory and the installation team rarely share the same drawing. We built one team around all three. That means fewer handoffs, a written stage plan and someone accountable for the last detail.</p><p class="body-copy">Our work is residential: kitchens, wardrobes, living rooms, bedrooms, bathrooms and full homes.</p></div><div class="side-image"><img src="../assets/images/living-eclectic.webp" alt="Eclectic living room by HOMESIC" loading="lazy"></div></div></section>
+<section class="page-section alt"><div class="wrap"><div class="section-head"><div><p class="kicker">How we work</p><h2>Four working rules.</h2></div></div><div class="value-grid"><div><span>01</span><h3>One owner</h3><p>One team owns the drawing, the factory date and the site.</p></div><div><span>02</span><h3>Price before work</h3><p>The scope and the cost are written before production.</p></div><div><span>03</span><h3>Build for the room</h3><p>Every unit is made to the measured space, not a standard size.</p></div><div><span>04</span><h3>Finish the detail</h3><p>The last 10% is what makes a home feel finished.</p></div></div></div></section>
+<section class="page-section"><div class="wrap"><div class="section-head"><div><p class="kicker">The team</p><h2>Roles, not a catalogue.</h2></div></div><div class="team-grid"><div><h3>Design</h3><p>Layout, 3D, materials and the drawing set.</p></div><div><h3>Factory</h3><p>Joinery produced to the approved drawing.</p></div><div><h3>Site</h3><p>Installation, checks and handover.</p></div><div><h3>Studio</h3><p>One point of contact from enquiry to handover.</p></div></div></div></section>
+{cta_band("../")}
+'''
+out = page_shell("About", "HOMESIC is a design-build interiors studio in Gurugram. Meet the team and the working rules behind the homes.", "about/", "../", about_body, "about")
+(ROOT / "about").mkdir(exist_ok=True)
+(ROOT / "about/index.html").write_text(out, encoding="utf-8")
+
+# Services index
+service_cards_html = "".join(f'<a class="listing-card" href="{s["slug"]}/"><img src="../assets/images/{s["image"]}.webp" alt="{e(s["title"])}" loading="lazy"><div><span>Service</span><h3>{e(s["title"])}</h3><p>{e(s["lede"])}</p></div></a>' for s in SERVICES)
+service_index_body = hero("Services", "Every room, one team.", "Kitchens, wardrobes, living rooms and full homes. Choose the scope; the studio handles design, production and installation.", "kitchen-sage", "Modular kitchen by HOMESIC", "../", [("Home",""),("Services","")])
+service_index_body += f'''
+<section class="page-section"><div class="wrap"><div class="section-head"><div><p class="kicker">What we make</p><h2>Eight services.<br>One standard.</h2></div></div><div class="listing-grid">{service_cards_html}</div></div></section>
+<section class="process-band"><div class="wrap"><div class="section-head"><div><p class="kicker">Process</p><h2>From drawing<br>to handover.</h2></div></div><div class="process-row"><div><span>01</span><b>Design</b><p>Floor plan and 3D drawing.</p></div><div><span>02</span><b>Build</b><p>Factory production with a date.</p></div><div><span>03</span><b>Install</b><p>Site installation and handover.</p></div></div></div></section>
+{cta_band("../")}
+'''
+out = page_shell("Services", "Interiors services from HOMESIC: kitchens, wardrobes, living rooms, bedrooms, bathrooms, home offices and full homes.", "services/", "../", service_index_body, "services")
+(ROOT / "services").mkdir(exist_ok=True)
+(ROOT / "services/index.html").write_text(out, encoding="utf-8")
+
+# Service pages
+for s in SERVICES:
+    d = ROOT / "services" / s["slug"]
+    d.mkdir(parents=True, exist_ok=True)
+    body = service_body(s)
+    out = page_shell(s["title"], s["lede"], f"services/{s['slug']}/", "../../", body, "services")
+    (d / "index.html").write_text(out, encoding="utf-8")
+
+# Projects
+project_images = ["kitchen-sage","living-white","living-warm","kitchen-marble","living-eclectic","bathroom-luxury","bedroom","storage"]
+project_cards_html = "".join(f'<figure class="project-card"><img src="../assets/images/{img}.webp" alt="HOMESIC project" loading="lazy"><figcaption><span>{"Kitchen" if "kitchen" in img else "Interior"}</span><b>HOMESIC</b></figcaption></figure>' for img in project_images)
+projects_body = hero("Selected work", "Homes, recently finished.", "A selection of kitchens, wardrobes and living rooms. Every project starts with a floor plan and a real budget.", "living-white", "Living room by HOMESIC", "../", [("Home",""),("Work","")])
+projects_body += f'''
+<section class="page-section"><div class="wrap"><div class="section-head"><div><p class="kicker">Portfolio</p><h2>Eight rooms.</h2></div><p class="head-note">Images are from current HOMESIC projects and renders. Ask for local references before you start.</p></div><div class="project-grid">{project_cards_html}</div></div></section>
+{cta_band("../")}
+'''
+out = page_shell("Projects", "HOMESIC interiors portfolio: kitchens, wardrobes, living rooms and full homes.", "projects/", "../", projects_body, "work")
+(ROOT / "projects").mkdir(exist_ok=True)
+(ROOT / "projects/index.html").write_text(out, encoding="utf-8")
+
+# Guides
+for g in GUIDES:
+    d = ROOT / "guides" / g["slug"]
+    d.mkdir(parents=True, exist_ok=True)
+    body = guide_body(g)
+    out = page_shell(g["title"], g["lede"], f"guides/{g['slug']}/", "../../", body, "guides")
+    (d / "index.html").write_text(out, encoding="utf-8")
+
+# Locations
+for c in CITIES:
+    d = ROOT / c["slug"]
+    d.mkdir(exist_ok=True)
+    body = city_body(c)
+    out = page_shell(f"Interiors in {c['title']}", c["intro"], f"{c['slug']}/", "../", body, "cities")
+    (d / "index.html").write_text(out, encoding="utf-8")
+
+# Offerings at original paths
+for o in OFFERINGS:
+    d = ROOT / o["slug"]
+    d.mkdir(exist_ok=True)
+    body = offering_body(o)
+    out = page_shell(o["title"], o["lede"], f"{o['slug']}/", "../", body, "")
+    (d / "index.html").write_text(out, encoding="utf-8")
+
+# Contact
+contact_body = hero("Contact", "Let's make your home.", "Tell us the rooms, the city and a rough budget. We will reply within one working day.", "living-white", "Living room by HOMESIC", "../", [("Home",""),("Contact","")], False)
+contact_body += f'''
+<section class="page-section"><div class="wrap contact-layout">
+  <div><p class="kicker">Enquiry</p><h2>Tell us about the space.</h2><p class="lead">A floor plan helps, but it is not required. Start with the rooms and the budget.</p>
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="form-row"><label for="cName">Your name<input id="cName" name="name" autocomplete="name" placeholder="Arya Kumar" required></label><label for="cPhone">Phone<input id="cPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+91 98..." required></label></div>
+      <div class="form-row"><label for="cEmail">Email<input id="cEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com"></label><label for="cCity">City<select id="cCity" name="city" required><option value="">Select a city</option>{"".join(f"<option>{e(c['title'])}</option>" for c in CITIES)}<option>Other</option></select></label></div>
+      <label for="cService">What do you need?<select id="cService" name="service"><option>Full home interiors</option><option>Modular kitchen</option><option>Wardrobes</option><option>Living room</option><option>Bedroom</option><option>Bathroom</option><option>Home office</option></select></label>
+      <label for="cMessage">Anything else?<textarea id="cMessage" name="message" rows="4" placeholder="Floor plan, handover date, rooms to start with"></textarea></label>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p class="form-note">No spam. We use your details only for this enquiry.</p>
+      <p class="form-error" id="contactError" role="alert"></p>
+    </form>
+    <div class="dialog-success" id="contactSuccess" hidden><h4>Enquiry received.</h4><p>We will reply within one working day. If it is urgent, call +91 85270 25058.</p></div>
+  </div>
+  <aside class="contact-aside"><p class="kicker">The studio</p><h3>Gurugram</h3><p>New Palam Vihar, Block N, Phase 1,<br>Sector 110, Gurugram, Haryana 122017</p><p><a href="tel:+918527025058">+91 85270 25058</a><br><a href="mailto:care@homsic.com">care@homsic.com</a></p><a class="text-link" href="https://wa.me/message/IZBV3SNGKBMQB1" target="_blank" rel="noopener">Message on WhatsApp</a></aside>
+</div></section>
+'''
+out = page_shell("Contact", "Contact HOMESIC Interiors & Design in Gurugram. Call, WhatsApp or send an enquiry.", "contact-us/", "../", contact_body, "contact")
+(ROOT / "contact-us").mkdir(exist_ok=True)
+(ROOT / "contact-us/index.html").write_text(out, encoding="utf-8")
+
+# 404
+notfound_body = hero("404", "That page is not here.", "The link may be old, or the page may have moved. Start with the work, the services or the studio.", "living-warm", "Warm living room", "", [("Home",""),("404","")], False)
+notfound_body += f'''
+<section class="page-section"><div class="wrap notfound-links"><a href="./">Home</a><a href="projects/">Work</a><a href="services/">Services</a><a href="contact-us/">Contact</a></div></section>
+'''
+out = page_shell("Page not found", "The page you are looking for is not here.", "404.html", "", notfound_body, "")
+(ROOT / "404.html").write_text(out, encoding="utf-8")
+
+paths = [""]
+paths += ["about/", "services/", "projects/", "contact-us/"]
+paths += [f"services/{x['slug']}/" for x in SERVICES]
+paths += [f"guides/{x['slug']}/" for x in GUIDES]
+paths += [f"{x['slug']}/" for x in CITIES]
+paths += ["homesic/", "decko-by-homesic/"]
+urls = "".join(f"<url><loc>{SITE}/{path}</loc></url>" for path in paths)
+(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding="utf-8")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+
+print("built pages")
+for p in sorted(ROOT.glob("**/index.html")):
+    print(p.relative_to(ROOT))

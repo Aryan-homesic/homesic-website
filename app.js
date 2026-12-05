@@ -88,6 +88,29 @@ tokenForm.addEventListener('submit', e => {
   showToast('Token request saved for this preview.');
 });
 
+
+const contactForm = document.getElementById('contactForm');
+const contactError = document.getElementById('contactError');
+const contactSuccess = document.getElementById('contactSuccess');
+if (contactForm) {
+  contactForm.addEventListener('submit', e => {
+    e.preventDefault();
+    contactError.textContent = '';
+    const name = document.getElementById('cName');
+    const phone = document.getElementById('cPhone');
+    const city = document.getElementById('cCity');
+    if (!name.value.trim()) { contactError.textContent = 'Please add your name.'; name.focus(); return; }
+    if (phone.value.replace(/\D/g, '').length < 10) { contactError.textContent = 'Please add a phone number with at least 10 digits.'; phone.focus(); return; }
+    if (!city.value) { contactError.textContent = 'Please choose a city.'; city.focus(); return; }
+    contactForm.hidden = true;
+    contactSuccess.hidden = false;
+    showToast('Enquiry saved for this preview.');
+  });
+  contactForm.querySelectorAll('input, select, textarea').forEach(input => {
+    input.addEventListener('input', () => { contactError.textContent = ''; });
+  });
+}
+
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener('click', e => {
     const id = link.getAttribute('href');
