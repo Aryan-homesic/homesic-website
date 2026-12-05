@@ -232,6 +232,17 @@ TESTIMONIALS = [
     ("Mr. Sahil Jain", "Homsic does an outstanding job. Their staff members are professional and their attitude is unparalleled. Deepansha, my designer, was absolutely superb. If you want to renovate your house then Homsic is the best option available in India."),
 ]
 
+PLACEHOLDER_TESTIMONIALS = [
+    ("Client story 04", "Placeholder testimonial. Replace this quote with a real client story before launch."),
+    ("Client story 05", "Placeholder testimonial. Replace this quote with a real client story before launch."),
+    ("Client story 06", "Placeholder testimonial. Replace this quote with a real client story before launch."),
+    ("Client story 07", "Placeholder testimonial. Replace this quote with a real client story before launch."),
+    ("Client story 08", "Placeholder testimonial. Replace this quote with a real client story before launch."),
+    ("Client story 09", "Placeholder testimonial. Replace this quote with a real client story before launch."),
+    ("Client story 10", "Placeholder testimonial. Replace this quote with a real client story before launch."),
+]
+ALL_TESTIMONIALS = [(name, quote, False) for name, quote in TESTIMONIALS] + [(name, quote, True) for name, quote in PLACEHOLDER_TESTIMONIALS]
+
 PROJECTS = [
     dict(slug="sage-oak-kitchen", title="Sage & oak", type="Kitchen", location="Gurugram", year="2026", area="180 sq ft", duration="6 weeks",
          image="kitchen-sage",
@@ -423,7 +434,7 @@ def header(active, root):
       <a class="{navcls("contact")}" href="{root}contact-us/">Contact</a>
     </nav>
     <button class="btn header-cta" data-open-booking>Book a call</button>
-    <a class="header-wa" href="https://wa.me/918527025058" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+    <a class="header-wa" href="https://wa.me/918527025058" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="WhatsApp"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
   </div>
 </header>
@@ -451,7 +462,7 @@ def footer(root):
     <div class="footer-brand"><a class="brand brand-footer" href="{root}"><img src="{root}assets/homesic-mark-velvet.png" alt=""><span><b>HOMESIC</b><small>Interiors &amp; Design</small></span></a><p>Design-build interiors for homes across Delhi NCR and Jharkhand.</p><p class="footer-offerings"><a href="{root}homesic/">HOMESIC</a> · <a href="{root}decko-by-homesic/">Decko by HOMESIC</a></p><p class="footer-offerings"><a href="{root}testimonials/">Testimonials</a> · <a href="{root}press/">Press</a> · <a href="{ESTIMATOR_URL}" target="_blank" rel="noopener">Kitchen estimator</a></p></div>
     <div class="footer-col"><h3>Services</h3>{service_links}</div>
     <div class="footer-col"><h3>Guides</h3>{guide_links}</div>
-    <div class="footer-col"><h3>Cities</h3>{city_links}</div>
+    <div class="footer-col footer-cities"><h3>Cities</h3>{city_links}</div>
     <div class="footer-col footer-contact"><h3>Contact</h3><p><a href="tel:+918527025058">+91 85270 25058</a><br><a href="tel:+918210454320">+91 82104 54320</a><br><a href="mailto:care@homsic.com">care@homsic.com</a></p><p>New Palam Vihar, Block N, Phase 1,<br>Sector 110, Gurugram, Haryana 122017</p><p class="footer-cin">CIN U31009JH2024PTC023706</p></div>
   </div>
   <div class="wrap footer-bottom"><span>© <span id="year">2026</span> HOMESIC Interiors &amp; Design Pvt. Ltd.</span><span>Gurugram · Delhi NCR · Jharkhand</span></div>
@@ -464,11 +475,11 @@ def booking_dialog(root):
 <dialog class="booking-dialog" id="bookingDialog">
   <button class="dialog-close" id="bookingClose" aria-label="Close">×</button>
   <h3>Book a call.</h3>
-  <p class="dialog-copy">Choose a date and a time for a 30-minute call with the studio. No payment, no commitment.</p>
+  <p class="dialog-copy">Only your name and phone number are required. Date, time and city are optional. No payment, no commitment.</p>
   <form id="bookingForm" novalidate>
     <div class="booking-row"><label for="bookingName">Your name<input id="bookingName" name="name" autocomplete="name" placeholder="Arya Kumar" required></label><label for="bookingPhone">Phone<input id="bookingPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+91 98..." required></label></div>
-    <label for="bookingCity">City<select id="bookingCity" name="city" required><option value="">Select a city</option>{"".join(f"<option>{e(c['title'])}</option>" for c in CITIES)}<option>Other</option></select></label>
-    <div class="booking-row"><label for="bookingDate">Preferred date<input id="bookingDate" name="date" type="date" required></label><label for="bookingTime">Preferred time<select id="bookingTime" name="time" required><option value="">Select a time</option>{opts}</select></label></div>
+    <label for="bookingCity">City <span class="optional">(optional)</span><select id="bookingCity" name="city"><option value="">Select a city</option>{"".join(f"<option>{e(c['title'])}</option>" for c in CITIES)}<option>Other</option></select></label>
+    <div class="booking-row"><label for="bookingDate">Preferred date <span class="optional">(optional)</span><input id="bookingDate" name="date" type="date"></label><label for="bookingTime">Preferred time <span class="optional">(optional)</span><select id="bookingTime" name="time"><option value="">Select a time</option>{opts}</select></label></div>
     <label for="bookingNote">What would you like to discuss?<textarea id="bookingNote" name="note" rows="3" placeholder="Kitchen, wardrobes, full home"></textarea></label>
     <p class="form-error" id="bookingError" role="alert"></p>
     <button class="btn" type="submit">Request this call</button>
@@ -603,8 +614,8 @@ def project_page(p):
     return body
 
 def testimonials_body():
-    cards = "".join(f'<figure class="testimonial-page-card"><blockquote>{e(q)}</blockquote><figcaption><b>{e(n)}</b><span>HOMESIC client</span></figcaption></figure>' for n,q in TESTIMONIALS)
-    body = hero("Testimonials", "What clients said.", "The exact testimonials published on the previous HOMESIC website. No new quotes have been added.", "living-white", "Light living room by HOMESIC", "../", [("Home",""),("Testimonials","")], False)
+    cards = "".join(f'<figure class="testimonial-page-card{" placeholder" if ph else ""}"><blockquote>{e(q)}</blockquote><figcaption><b>{e(n)}</b><span>{"Placeholder · to be replaced" if ph else "HOMESIC client"}</span></figcaption></figure>' for n,q,ph in ALL_TESTIMONIALS)
+    body = hero("Testimonials", "What clients said.", "The first three are exact testimonials from the previous HOMESIC website. The other seven are placeholders to replace later.", "living-white", "Light living room by HOMESIC", "../", [("Home",""),("Testimonials","")], False)
     body += f'''
 <section class="page-section"><div class="wrap"><div class="testimonial-page-grid">{cards}</div></div></section>
 {cta_band("../")}

@@ -85,10 +85,7 @@ bookingForm.addEventListener('submit', e => {
   const time = document.getElementById('bookingTime');
   if (!name.value.trim()) { bookingError.textContent = 'Please add your name.'; name.focus(); return; }
   if (phone.value.replace(/\D/g, '').length < 10) { bookingError.textContent = 'Please add a phone number with at least 10 digits.'; phone.focus(); return; }
-  if (!city.value) { bookingError.textContent = 'Please choose a city.'; city.focus(); return; }
-  if (!date.value) { bookingError.textContent = 'Please choose a date.'; date.focus(); return; }
-  if (date.value < localISODate(new Date())) { bookingError.textContent = 'Please choose today or a later date.'; date.focus(); return; }
-  if (!time.value) { bookingError.textContent = 'Please choose a time.'; time.focus(); return; }
+  if (date.value && date.value < localISODate(new Date())) { bookingError.textContent = 'Please choose today or a later date.'; date.focus(); return; }
   bookingForm.hidden = true;
   bookingSuccess.hidden = false;
   showToast('Call request saved for this preview.');
@@ -287,8 +284,11 @@ if (wheel) {
   const paintWheel = () => {
     cards.forEach((card, i) => {
       const offset = (i - active + cards.length) % cards.length;
-      card.classList.remove('front', 'left', 'right');
-      card.classList.add(offset === 0 ? 'front' : offset === 1 ? 'right' : 'left');
+      card.classList.remove('front', 'left', 'right', 'hidden');
+      if (offset === 0) card.classList.add('front');
+      else if (offset === 1) card.classList.add('right');
+      else if (offset === cards.length - 1) card.classList.add('left');
+      else card.classList.add('hidden');
     });
   };
   let touchStartX = 0, touchStartY = 0, swiped = false;

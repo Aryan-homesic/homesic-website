@@ -1691,3 +1691,90 @@ body{background:var(--paper);color:var(--ink)}
   .hero-frame img{width:100%;height:100%;object-fit:cover}
   .hero{padding-bottom:18px!important}
 }
+
+/* final UX corrections */
+.header-wa{width:44px;height:44px;min-width:0;padding:0;border-radius:50%;border:1px solid rgba(17,17,17,.28);background:var(--paper)}
+.header-wa .wa-icon{width:22px;height:22px;display:block;fill:currentColor}
+.header-wa:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero-proof-mobile{display:none}
+.optional{font-weight:400;color:var(--muted-soft);font-size:10px}
+.testimonial-card.hidden{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.55);z-index:0}
+.testimonial-page-card.placeholder{background:rgba(237,216,220,.45);border-style:dashed}
+.testimonial-page-card.placeholder figcaption span{color:rgba(17,17,17,.72)}
+/* white glass labels to match header */
+.work-copy,.project-card figcaption,.render-card figcaption{background:rgba(255,255,255,.7)!important;border:1px solid rgba(255,255,255,.72)!important;box-shadow:0 14px 34px -24px rgba(17,17,17,.65),inset 0 1px 0 rgba(255,255,255,.8);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);color:var(--ink)!important;display:flex;flex-direction:column;justify-content:center;min-height:58px;border-radius:8px!important}
+.work-copy span,.project-card figcaption span,.render-card figcaption span{color:rgba(17,17,17,.66)!important;font-size:10px!important;line-height:1.2}
+.work-copy h3,.work-copy b,.project-card figcaption b,.render-card figcaption b{color:var(--ink)!important;font-size:18px!important;line-height:1.05}
+.work-copy{left:8px!important;right:8px!important;bottom:8px!important;padding:9px 10px!important}
+.project-card figcaption{left:8px!important;right:8px!important;bottom:8px!important;padding:8px 9px!important}
+.render-card figcaption{left:8px!important;right:8px!important;bottom:8px!important;padding:8px 9px!important}
+/* studio step icons */
+.studio-steps .step-icon{display:flex;width:30px;height:30px;align-items:center;justify-content:center;border:1px solid rgba(17,17,17,.2);border-radius:50%;margin:7px 0 5px;background:var(--paper)}
+.studio-steps .step-icon svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:800px){
+  /* header: WhatsApp far left, menu beside it, logo right */
+  .header-inner{gap:8px!important}
+  .header-wa{order:1;width:44px!important;height:44px!important;min-width:44px!important;margin:0!important}
+  .menu-btn{order:2;width:44px!important;height:44px!important;margin:0!important;flex:0 0 auto}
+  .brand{order:3;margin-left:auto!important;margin-right:0!important}
+  .header-wa .wa-icon{width:21px;height:21px}
+  /* hero: image above headline, glass stats under image, compact left CTA */
+  .hero-grid{display:flex!important;flex-direction:column;gap:16px!important}
+  .hero-visual{order:1!important;margin-top:0!important;min-height:0!important}
+  .hero-copy{order:2!important}
+  .hero-frame{position:relative!important;width:100%!important;height:auto!important;aspect-ratio:1/1}
+  .hero-proof{display:none!important}
+  .hero-proof-mobile{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+  .hero-proof-mobile span{display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:8px;border:1px solid rgba(255,255,255,.75);border-radius:8px;background:rgba(255,255,255,.58);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 10px 24px -20px rgba(17,17,17,.5);font-size:10px;color:rgba(17,17,17,.7);line-height:1.25}
+  .hero-proof-mobile b{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1;color:var(--ink);margin-bottom:4px}
+  .hero .mobile-book{display:flex;width:auto!important;height:44px!important;padding:0 18px!important;margin:14px 0 0!important;align-self:flex-start!important;font-size:12px!important}
+  /* translucent rounded footer CTA */
+  .mobile-cta{left:24px!important;right:24px!important;bottom:12px!important;height:48px!important;border-radius:999px!important;background:rgba(17,17,17,.56)!important;border:1px solid rgba(255,255,255,.34)!important;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 14px 34px -18px rgba(0,0,0,.55);color:#fff!important;font-size:12px!important;max-width:340px;margin:0 auto}
+  .footer{padding-bottom:96px!important}
+  /* footer sections separated, not mixed */
+  .footer-grid{display:block!important}
+  .footer-brand,.footer-contact{width:100%!important;margin-bottom:18px}
+  .footer-col{display:block!important;width:100%!important;margin-top:16px!important;padding-top:14px!important;border-top:1px solid rgba(17,17,17,.14)}
+  .footer-col h3{margin-bottom:6px!important}
+  .footer-col a{display:inline-block;width:50%;vertical-align:top;padding:4px 0;font-size:11px!important}
+  .footer-bottom{margin-top:16px}
+  .testimonial-card{width:220px;height:220px}
+  /* studio icons */
+  .studio-steps .step-icon{width:26px;height:26px;margin:6px 0 4px}
+  .studio-steps .step-icon svg{width:16px;height:16px}
+}
+@media(prefers-reduced-motion:reduce){.press-track{animation:none}}
+
+/* active and disabled estimator cards */
+.mobile-estimator.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
+.mobile-estimator.is-active .estimator-icon svg{stroke:#fff}
+.mobile-estimator.is-active small{color:rgba(255,255,255,.72)}
+.mobile-estimator.is-active em{color:#fff;border-bottom-color:#fff}
+.mobile-estimator.is-disabled{opacity:.52;background:var(--paper);color:var(--ink);cursor:not-allowed}
+.mobile-estimator.is-disabled .estimator-icon svg{stroke:rgba(17,17,17,.55)}
+.mobile-estimator.is-disabled em{border-bottom:0;color:var(--muted-soft)}
+/* force white glass work labels over the old dark rule */
+.work .work-copy{background:rgba(255,255,255,.7)!important;background-image:none!important;color:var(--ink)!important}
+.work .work-copy span{color:rgba(17,17,17,.66)!important}
+.work .work-copy h3,.work .work-copy b{color:var(--ink)!important;font-size:18px!important}
+.work-copy,.project-card figcaption,.render-card figcaption{min-height:58px;height:58px}
+.work-copy span,.project-card figcaption span,.render-card figcaption span{font-size:10px!important}
+/* stronger translucent sticky footer button */
+.mobile-cta{background:rgba(17,17,17,.74)!important;border-color:rgba(255,255,255,.4)!important;color:#fff!important;backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3)}
+.footer{padding-bottom:150px!important}
+.hero-proof-mobile span{background:rgba(255,255,255,.66)!important}
+@media(max-width:800px){
+  .work .work-copy{left:8px!important;right:8px!important;bottom:8px!important;padding:8px 9px!important}
+  .project-card figcaption,.render-card figcaption{height:58px}
+  .mobile-estimator.is-active b,.mobile-estimator.is-disabled b{font-size:17px!important}
+  .mobile-estimator.is-disabled b{max-width:120px}
+}
+
+@media(max-width:800px){
+  .footer-grid{display:flex!important;flex-direction:column!important;gap:0!important}
+  .footer-brand{order:1}
+  .footer-col{order:2;margin-top:16px}
+  .footer-contact{order:3;margin-top:18px;padding-top:14px;border-top:1px solid rgba(17,17,17,.14)}
+  .footer-cities{order:4!important}
+  .footer-cities a{width:33.333%!important}
+}
