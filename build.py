@@ -320,7 +320,7 @@ def header(active, root):
       <a class="{navcls("about")}" href="{root}about/">Studio</a>
       <a class="{navcls("contact")}" href="{root}contact-us/">Contact</a>
     </nav>
-    <button class="btn header-cta" data-open-token>Reserve a session</button>
+    <button class="btn header-cta" data-open-token>Book a consultation</button>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
   </div>
 </header>
@@ -332,7 +332,7 @@ def header(active, root):
     <details><summary>Cities</summary>{cities}</details>
     <a href="{root}about/">Studio</a><a href="{root}contact-us/">Contact</a>
   </nav>
-  <button class="btn" data-open-token>Reserve a session</button>
+  <button class="btn" data-open-token>Book a consultation</button>
   <p>Gurugram · Delhi NCR<br><a href="tel:+918527025058">+91 85270 25058</a></p>
 </div>'''
 
@@ -356,7 +356,7 @@ def token_dialog(root):
     return f'''
 <dialog class="token-dialog" id="tokenDialog">
   <button class="dialog-close" id="dialogClose" aria-label="Close">×</button>
-  <p class="kicker">Reserve a session</p>
+  <p class="kicker">Book a consultation</p>
   <h3><span data-token-amount>₹10,000</span> token</h3>
   <p class="dialog-copy">Tell us where to send the secure payment link. The token is adjusted against your project.</p>
   <form id="tokenForm" novalidate>
@@ -395,6 +395,7 @@ def page_shell(title, desc, path, root, body, active=""):
 {header(active, root)}
 <main id="main">{body}</main>
 {footer(root)}
+<button class="mobile-cta" data-open-token>Book a consultation</button>
 {token_dialog(root)}
 <script src="{root}app.js"></script>
 </body>
@@ -402,7 +403,7 @@ def page_shell(title, desc, path, root, body, active=""):
 
 def hero(kicker, title, lede, image, alt, root, crumbs, ctas=True):
     crumb = " / ".join(f'<a href="{root}{p}">{e(t)}</a>' if p else f'<span>{e(t)}</span>' for t, p in crumbs)
-    actions = f'<button class="btn" data-open-token>Reserve a session</button><a class="text-link" href="{root}projects/">See the work</a>' if ctas else ""
+    actions = f'<button class="btn" data-open-token>Book a consultation</button><a class="text-link" href="{root}projects/">See the work</a>' if ctas else ""
     return f'''
 <section class="page-hero">
   <div class="wrap">
@@ -417,7 +418,7 @@ def hero(kicker, title, lede, image, alt, root, crumbs, ctas=True):
 def cta_band(root, title="Start with a conversation.", text="Tell us the rooms, the city and a rough budget. We will tell you what is realistic."):
     return f'''
 <section class="cta-band">
-  <div class="wrap cta-grid"><div><p class="kicker">Reserve a session</p><h2>{e(title)}</h2><p>{e(text)}</p></div><div><button class="btn" data-open-token>Reserve a session</button><p class="cta-phone">Or call <a href="tel:+918527025058">+91 85270 25058</a></p></div></div>
+  <div class="wrap cta-grid"><div><h2>{e(title)}</h2><p>{e(text)}</p><p class="cta-proof">300+ homes delivered. 10+ years. One studio.</p></div><div><button class="btn" data-open-token>Book a consultation</button><p class="cta-phone">Or call <a href="tel:+918527025058">+91 85270 25058</a></p></div></div>
 </section>'''
 
 def service_cards(root, slugs):
@@ -475,7 +476,7 @@ def project_page(p):
   <div><p class="kicker">Indicative quotation</p><h2>What a similar scope costs.</h2><p class="body-copy">A sample quote for the same scope. Final pricing follows site measurement, material selection and GST. This is not a bill.</p>
   <table class="quote-table"><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>{quote_rows}</tbody></table>
   <div class="quote-summary"><div><span>Subtotal</span><b>{inr(sub)}</b></div><div><span>GST 18%</span><b>{inr(gst)}</b></div><div class="quote-total"><span>Indicative total</span><b>{inr(total)}</b></div></div></div>
-  <aside class="pay-card"><p class="kicker">Payment schedule</p><h3>Four stages.</h3><table><thead><tr><th>Stage</th><th>Share</th><th>Amount</th></tr></thead><tbody>{pay_rows}</tbody></table><p class="token-small">Token is adjustable against the project. The sample schedule is indicative, not a demand.</p><button class="btn" data-open-token>Reserve a session</button></aside>
+  <aside class="pay-card"><h3>Payment schedule.</h3><p class="pay-intro">Four stages.</p><table><thead><tr><th>Stage</th><th>Share</th><th>Amount</th></tr></thead><tbody>{pay_rows}</tbody></table><p class="token-small">Token is adjustable against the project. The sample schedule is indicative, not a demand.</p><button class="btn" data-open-token>Book a consultation</button></aside>
 </div></section>
 {cta_band("../../", "Want a scope like this?")}
 '''
@@ -723,6 +724,7 @@ def _fix_internal_links():
                 h = h + "index.html"
             return f'href="{h}"'
         html = _re.sub(r'href="([^"]*)"', repl, html)
+        html = _re.sub(r'<p class="kicker">.*?</p>\s*', '', html)
         file.write_text(html, encoding="utf-8")
 _fix_internal_links()
 

@@ -18,6 +18,27 @@ The complete website built from `HOMESIC_Website_Master_Specification.pdf`, plus
 
 40 content pages: the 32-page plan plus 8 project-detail pages, and 404. The original `/sample-page/` is retired.
 
+## Premium and conversion pass
+
+- Reduced the all-pastel surface to Cloud, Ink and one accent. Work and footer are dark; pink is now an accent, not the default.
+- Removed every eyebrow label, the circular 300+ badge, the vertical portfolio label and the rounded-pill buttons.
+- Squared the photography and cards; kept the serif display face but reduced its scale.
+- Added proof above the fold: 300+ homes, 10+ years, Gurugram and Delhi NCR.
+- Added client stories, press names, a clearer “Book a consultation” CTA and a mobile CTA bar.
+- Reframed the token section from “Start with a token” to “Start with a conversation”.
+- Added indicative project values and a proof line to the closing CTA.
+
+## Placeholder data to approve
+
+The following are placeholders for owner review, not verified claims:
+
+- Client stories and names
+- Press names
+- 300+ homes and 10+ years
+- ₹2.5 lakh kitchen and ₹8 lakh full-home starting values
+- Project quotes, totals and payment schedules
+- Token amount and refund wording
+
 ## Palette
 
 Strictly the five supplied codes:
