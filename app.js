@@ -165,5 +165,76 @@ document.addEventListener('keydown', e => {
   }
 });
 
+
+// image lightbox for project, render and detail photography
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxLink = document.getElementById('lightboxLink');
+const lightboxPrev = document.getElementById('lightboxPrev');
+const lightboxNext = document.getElementById('lightboxNext');
+const lightboxClose = document.getElementById('lightboxClose');
+let lightboxImages = [];
+let lightboxIndex = 0;
+const lightboxSelector = '.hero-frame img, .hero-small img, .page-hero-media img, .side-image img, .studio-media img, .work-item img, .project-card img, .design-card img, .detail-item img, .render-card img, .listing-card img, .range-card img, .article-image img, .gallery-grid img';
+function gatherLightboxImages() {
+  return [...document.querySelectorAll(lightboxSelector)].filter(img => img.offsetParent !== null);
+}
+function paintLightbox() {
+  const img = lightboxImages[lightboxIndex];
+  if (!img) return;
+  lightboxImage.src = img.currentSrc || img.src;
+  lightboxImage.alt = img.alt || '';
+  lightboxCaption.textContent = img.alt || '';
+  const anchor = img.closest('a');
+  if (anchor && anchor.href && !anchor.href.startsWith('file:')) {
+    lightboxLink.href = anchor.href;
+    lightboxLink.hidden = false;
+  } else if (anchor && anchor.getAttribute('href') && !anchor.getAttribute('href').startsWith('#')) {
+    lightboxLink.href = anchor.href;
+    lightboxLink.hidden = false;
+  } else {
+    lightboxLink.hidden = true;
+  }
+}
+function openLightbox(img) {
+  lightboxImages = gatherLightboxImages();
+  lightboxIndex = Math.max(0, lightboxImages.indexOf(img));
+  paintLightbox();
+  if (typeof lightbox.showModal === 'function') lightbox.showModal();
+  else lightbox.setAttribute('open', '');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  if (typeof lightbox.close === 'function') lightbox.close();
+  else lightbox.removeAttribute('open');
+  document.body.style.overflow = '';
+}
+if (lightbox) {
+  document.querySelectorAll(lightboxSelector).forEach(img => {
+    img.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      openLightbox(img);
+    });
+  });
+  document.querySelectorAll('[data-open-renders]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const first = document.querySelector('.render-card img');
+      if (first) openLightbox(first);
+    });
+  });
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  lightbox.addEventListener('close', () => { document.body.style.overflow = ''; });
+  lightboxPrev.addEventListener('click', e => { e.stopPropagation(); lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length; paintLightbox(); });
+  lightboxNext.addEventListener('click', e => { e.stopPropagation(); lightboxIndex = (lightboxIndex + 1) % lightboxImages.length; paintLightbox(); });
+  document.addEventListener('keydown', e => {
+    if (!lightbox.open) return;
+    if (e.key === 'ArrowLeft') { lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length; paintLightbox(); }
+    if (e.key === 'ArrowRight') { lightboxIndex = (lightboxIndex + 1) % lightboxImages.length; paintLightbox(); }
+  });
+}
+
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();

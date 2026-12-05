@@ -335,6 +335,17 @@ DESIGN_GALLERIES = {
     "space-saving-interior": [("Eclectic theme living room","design-space-saving-interior-1"),("Vanalen extendable dining","design-space-saving-interior-2"),("Sectional sofa cum bed","design-space-saving-interior-3"),("Sofa-cum-bed space saving","design-space-saving-interior-4")],
 }
 
+RENDERS = [
+    ("Kitchen · in progress","design-modular-kitchen-1","Kitchen","In progress"),
+    ("Kitchen · render","design-modular-kitchen-4","Kitchen","Render"),
+    ("Living room · render","design-living-room-2","Living room","Render"),
+    ("Bedroom · in progress","design-bedroom-1","Bedroom","In progress"),
+    ("Bathroom · render","design-bathroom-2","Bathroom","Render"),
+    ("Wardrobe · render","design-wardrobe-3","Wardrobe","Render"),
+    ("Home office · render","design-home-office-2","Home office","Render"),
+    ("Full home · in progress","design-space-saving-interior-1","Full home","In progress"),
+]
+
 # ---------------------------------------------------------------- helpers
 def e(x):
     return escape(str(x), quote=False)
@@ -463,6 +474,11 @@ def page_shell(title, desc, path, root, body, active=""):
 {footer(root)}
 <button class="mobile-cta" data-open-booking>Book a call</button>
 {booking_dialog(root)}
+<dialog class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
+  <div class="lightbox-stage"><img id="lightboxImage" alt=""></div>
+  <div class="lightbox-bar"><p id="lightboxCaption"></p><a class="lightbox-link" id="lightboxLink" hidden>Open page</a><div class="lightbox-nav"><button id="lightboxPrev" aria-label="Previous image">←</button><button id="lightboxNext" aria-label="Next image">→</button></div></div>
+</dialog>
 <script src="{root}app.js"></script>
 </body>
 </html>'''
@@ -524,8 +540,8 @@ def project_page(p):
     total = sub + gst
     quote_rows = "".join(f'<tr><td><b>{e(item)}</b><br><span>{e(spec)}</span></td><td>{qty}</td><td>{inr(rate)}</td><td>{inr(qty * rate)}</td></tr>' for item, spec, qty, rate in p["quote"])
     pay_rows = ""
-    for label, share, when in [("Booking", .10, "On booking"), ("Production", .50, "Before production"), ("Near completion", .35, "Before dispatch"), ("Handover", .05, "On handover")]:
-        pay_rows += f'<tr><td><b>{label}</b><br><span>{when}</span></td><td>{int(share*100)}%</td><td>{inr(round(total*share))}</td></tr>'
+    for label, share, when in [("Booking", .10, "On booking"), ("Production", .50, "Before production"), ("Handover", .35, "On handover")]:
+        pay_rows += f'<tr><td><b>{label}</b><br><span>{when}</span></td><td class="pay-share">{int(share*100)}%</td><td>{inr(round(total*share))}</td></tr>'
     gallery = "".join(f'<figure><img src="{asset("../../", img)}" alt="{e(p["title"])}" loading="lazy"></figure>' for img in p["gallery"])
     materials = "".join(f'<div class="material-card"><h3>{e(m.split(",",1)[0])}</h3><p>{e(m.split(",",1)[1] if "," in m else "Selected for this project.")}</p></div>' for m in p["materials"])
     body = hero(p["type"], p["title"], p["intro"], p["image"], p["title"], "../../", [("Home",""),("Work","projects/"),(p["title"],"")])
@@ -542,7 +558,7 @@ def project_page(p):
   <div><p class="kicker">Indicative quotation</p><h2>What a similar scope costs.</h2><p class="body-copy">A sample quote for the same scope. Final pricing follows site measurement, material selection and GST. This is not a bill.</p>
   <table class="quote-table"><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>{quote_rows}</tbody></table>
   <div class="quote-summary"><div><span>Subtotal</span><b>{inr(sub)}</b></div><div><span>GST 18%</span><b>{inr(gst)}</b></div><div class="quote-total"><span>Indicative total</span><b>{inr(total)}</b></div></div></div>
-  <aside class="pay-card"><h3>Payment schedule.</h3><p class="pay-intro">Four stages.</p><table><thead><tr><th>Stage</th><th>Share</th><th>Amount</th></tr></thead><tbody>{pay_rows}</tbody></table><p class="token-small">The 10% booking payment confirms the schedule. The sample is indicative, not a demand.</p><button class="btn" data-open-booking>Book a call</button></aside>
+  <aside class="pay-card"><h3>Payment schedule.</h3><p class="pay-intro">Three stages.</p><table><thead><tr><th>Stage</th><th>Share</th><th>Amount</th></tr></thead><tbody>{pay_rows}</tbody></table><p class="token-small">The 10% booking payment confirms the schedule. The sample is indicative, not a demand.</p><button class="btn" data-open-booking>Book a call</button></aside>
 </div></section>
 {cta_band("../../", "Want a scope like this?")}
 '''
@@ -712,7 +728,7 @@ for s in SERVICES:
 project_cards_html = project_index_cards("../")
 projects_body = hero("Selected work", "Homes, recently finished.", "A selection of kitchens, wardrobes and living rooms. Every project starts with a floor plan and a real budget.", "living-white", "Living room by HOMESIC", "../", [("Home",""),("Work","")])
 projects_body += f'''
-<section class="page-section"><div class="wrap"><div class="section-head"><div><h2>Eight rooms.</h2></div><p class="head-note">Images are from current HOMESIC projects and renders. Ask for local references before you start.</p></div><div class="project-filters" role="group" aria-label="Filter projects"><button class="active" data-filter="all">All</button><button data-filter="Kitchen">Kitchens</button><button data-filter="Living room">Living rooms</button><button data-filter="Bathroom">Bathrooms</button><button data-filter="Bedroom">Bedrooms</button><button data-filter="Wardrobe">Wardrobes</button></div><div class="project-grid">{project_cards_html}</div></div></section>
+<section class="page-section"><div class="wrap"><div class="section-head"><div><h2>Eight rooms.</h2></div><p class="head-note">Images are from current HOMESIC projects and renders. Ask for local references before you start.</p></div><div class="project-filters" role="group" aria-label="Filter projects"><button class="active" data-filter="all">All</button><button data-filter="Kitchen">Kitchens</button><button data-filter="Living room">Living rooms</button><button data-filter="Bathroom">Bathrooms</button><button data-filter="Bedroom">Bedrooms</button><button data-filter="Wardrobe">Wardrobes</button></div><div class="project-grid">{project_cards_html}</div><div class="render-head"><h3>Renders and work in progress.</h3><button class="text-link" data-open-renders>View all renders</button></div><div class="render-grid" id="renders">{"".join(f'<figure class=render-card><img src="{asset("../", img)}" alt="{e(name)}" loading="lazy"><figcaption><span>{e(status)}</span><b>{e(name)}</b></figcaption></figure>' for name,img,cat,status in RENDERS)}</div></div></section>
 {cta_band("../")}
 '''
 out = page_shell("Projects", "HOMESIC interiors portfolio: kitchens, wardrobes, living rooms and full homes.", "projects/", "../", projects_body, "work")

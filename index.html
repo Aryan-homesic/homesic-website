@@ -134,6 +134,7 @@
           <div class="work-copy"><span>Kitchen · Gurugram</span><h3>Marble &amp; walnut</h3></div>
         </a>
       </div>
+      <div class="work-more"><a class="text-link" href="projects/index.html">View all projects</a></div>
     </div>
   </section>
 
@@ -195,7 +196,7 @@
       <div class="promise-head"><h2>You deal with one team. We handle the rest.</h2><p>Every trade, every payment and the warranty are written into the same agreement.</p></div>
       <div class="promise-grid">
         <div><h3>Every trade</h3><p>Civil work, carpentry, plumbing, electricals, painting and installation are coordinated by HOMESIC. You do not have to manage a carpenter, plumber or electrician.</p></div>
-        <div><h3>Payments in stages</h3><p>10% booking, 50% production, 35% before dispatch and 5% on handover. The schedule is signed before work begins.</p></div>
+        <div><h3>Payments in stages</h3><div class="pay-steps"><span><b>10%</b> booking</span><span><b>50%</b> production</span><span><b>35%</b> handover</span></div><p>The three-stage schedule is signed before work begins.</p></div>
         <div><h3>A written agreement</h3><p>Scope, materials, dates and payment terms are in writing. Nothing is left to word of mouth.</p></div>
         <div><h3>10-year warranty</h3><p>If a part fails or gets damaged, we replace it at no cost. The warranty is part of the handover.</p></div>
       </div>
@@ -290,6 +291,11 @@
   <div class="dialog-success" id="bookingSuccess" hidden><h4>Call requested.</h4><p>We will confirm your preferred date and time on WhatsApp within one working day.</p></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
+  <div class="lightbox-stage"><img id="lightboxImage" alt=""></div>
+  <div class="lightbox-bar"><p id="lightboxCaption"></p><a class="lightbox-link" id="lightboxLink" hidden>Open page</a><div class="lightbox-nav"><button id="lightboxPrev" aria-label="Previous image">←</button><button id="lightboxNext" aria-label="Next image">→</button></div></div>
+</dialog>
 <script src="app.js"></script>
 </body>
 </html>

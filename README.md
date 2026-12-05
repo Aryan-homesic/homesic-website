@@ -83,7 +83,7 @@ A wardrobe estimator card and menu item are reserved, marked “coming soon”. 
 The home page now states the offer directly:
 
 - One team coordinates civil work, carpentry, plumbing, electricals, painting and installation.
-- Payments are staged: 10% booking, 50% production, 35% before dispatch, 5% on handover.
+- Payments are highlighted in three stages: 10% booking, 50% production, 35% handover.
 - Scope, materials, dates and payments are in a signed agreement.
 - 10-year warranty with free replacement of damaged parts.
 
@@ -130,6 +130,14 @@ python build.py
 ```
 
 Writes every `index.html`, `404.html`, `sitemap.xml` and `robots.txt`.
+
+## Project galleries and lightbox
+
+- Project, render, design and detail images open in a full-screen lightbox with previous/next controls.
+- Project cards retain their page links; clicking the image opens the lightbox, clicking the title/caption opens the project.
+- “View all projects” on the home page leads to the complete project index.
+- “View all renders” on the Projects page opens the render/work-in-progress set.
+- Projects include a render wall with in-progress and render labels.
 
 ## Images
 

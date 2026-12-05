@@ -83,7 +83,7 @@
   <div><h2>What a similar scope costs.</h2><p class="body-copy">A sample quote for the same scope. Final pricing follows site measurement, material selection and GST. This is not a bill.</p>
   <table class="quote-table"><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody><tr><td><b>Vanity</b><br><span>Water-resistant ply with quartz top</span></td><td>6</td><td>₹18,000</td><td>₹108,000</td></tr><tr><td><b>Mirror cabinet</b><br><span>Mirror and storage</span></td><td>1</td><td>₹32,000</td><td>₹32,000</td></tr><tr><td><b>Shower partition</b><br><span>Toughened glass</span></td><td>1</td><td>₹28,000</td><td>₹28,000</td></tr><tr><td><b>Tile and waterproofing</b><br><span>Wall and floor</span></td><td>1</td><td>₹48,000</td><td>₹48,000</td></tr><tr><td><b>Installation</b><br><span>Site fitting and finish</span></td><td>1</td><td>₹22,000</td><td>₹22,000</td></tr></tbody></table>
   <div class="quote-summary"><div><span>Subtotal</span><b>₹238,000</b></div><div><span>GST 18%</span><b>₹42,840</b></div><div class="quote-total"><span>Indicative total</span><b>₹280,840</b></div></div></div>
-  <aside class="pay-card"><h3>Payment schedule.</h3><p class="pay-intro">Four stages.</p><table><thead><tr><th>Stage</th><th>Share</th><th>Amount</th></tr></thead><tbody><tr><td><b>Booking</b><br><span>On booking</span></td><td>10%</td><td>₹28,084</td></tr><tr><td><b>Production</b><br><span>Before production</span></td><td>50%</td><td>₹140,420</td></tr><tr><td><b>Near completion</b><br><span>Before dispatch</span></td><td>35%</td><td>₹98,294</td></tr><tr><td><b>Handover</b><br><span>On handover</span></td><td>5%</td><td>₹14,042</td></tr></tbody></table><p class="token-small">The 10% booking payment confirms the schedule. The sample is indicative, not a demand.</p><button class="btn" data-open-booking>Book a call</button></aside>
+  <aside class="pay-card"><h3>Payment schedule.</h3><p class="pay-intro">Three stages.</p><table><thead><tr><th>Stage</th><th>Share</th><th>Amount</th></tr></thead><tbody><tr><td><b>Booking</b><br><span>On booking</span></td><td class="pay-share">10%</td><td>₹28,084</td></tr><tr><td><b>Production</b><br><span>Before production</span></td><td class="pay-share">50%</td><td>₹140,420</td></tr><tr><td><b>Handover</b><br><span>On handover</span></td><td class="pay-share">35%</td><td>₹98,294</td></tr></tbody></table><p class="token-small">The 10% booking payment confirms the schedule. The sample is indicative, not a demand.</p><button class="btn" data-open-booking>Book a call</button></aside>
 </div></section>
 
 <section class="cta-band">
@@ -119,6 +119,11 @@
   <div class="dialog-success" id="bookingSuccess" hidden><h4>Call requested.</h4><p>We will confirm your preferred date and time on WhatsApp within one working day.</p></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
+  <div class="lightbox-stage"><img id="lightboxImage" alt=""></div>
+  <div class="lightbox-bar"><p id="lightboxCaption"></p><a class="lightbox-link" id="lightboxLink" hidden>Open page</a><div class="lightbox-nav"><button id="lightboxPrev" aria-label="Previous image">←</button><button id="lightboxNext" aria-label="Next image">→</button></div></div>
+</dialog>
 <script src="../../app.js"></script>
 </body>
 </html>
