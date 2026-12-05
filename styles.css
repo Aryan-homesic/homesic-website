@@ -1964,3 +1964,10 @@ body{background:var(--paper);color:var(--ink)}
   .stories-head{margin-bottom:24px!important}
   .booking-grid,.contact-grid{gap:34px!important}
 }
+
+@media(min-width:801px){
+  .hero-actions{grid-row:2!important;align-self:start!important;border-top:1px solid var(--line)!important;padding:14px 0 0!important;margin:0!important}
+  .hero-proof{grid-row:3!important;border-top:0!important;padding-top:10px!important;margin-top:6px!important;align-self:end!important}
+  .hero-actions .hero-outline{background:var(--rose)!important;border:1px solid #DFC5CB!important;color:var(--ink)!important;height:44px!important;padding:0 18px!important;font-size:11px!important;font-weight:600!important;border-radius:7px!important}
+  .hero-actions .hero-outline:hover{background:#E7CBD1!important;color:var(--ink)!important;border-color:#D3B4BC!important}
+}

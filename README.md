@@ -37,7 +37,7 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 
 ## Mobile redesign
 
-- Hero: one image only, on the right, with a soft fade on the text-facing edge. Headline, subtext and the horizontal 300+ / 100+ / 10+ stats sit on the left; the outlined Estimate your kitchen and Book a call buttons line up with the bottom of the image. No pink inset image or floating “Selected work” tag. Copy states homes across India.
+- Hero: one image only, on the right, with a soft fade on the text-facing edge. Headline and subtext are on the left. The two light-rose buttons (Estimate your kitchen, Book a call) sit above the horizontal 300+ / 100+ / 10+ stats. No pink inset image or floating “Selected work” tag. Copy states homes across India.
 - Header: logo and wordmark on the left, menu button on the far right, and a green WhatsApp glyph inside a white circle with a black border immediately beside the menu. Both controls are 44px.
 - Home: compact 2×2 square card grids for work, services, projects and payment; no horizontal card rows.
 - The four payment stages sit in a 2×2 square grid on mobile and four columns on desktop; each box opens a dialog with the stage detail from the company pricing guide. Desktop stage titles are 28px.
@@ -72,7 +72,7 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 
 ## Direction
 
-- Smoked-glass material on the header, hero caption, project captions, detail labels, booking panel and booking dialog.
+- Smoked-glass material on the header, project captions, detail labels, booking panel and booking dialog.
 - Glass uses a translucent surface, 20–32px backdrop blur, a 1px light border, a soft inner highlight and a dark gradient over photography.
 - The dark green plant-shop palette and 3D plants from the reference were not copied. The effect was translated to HOMESIC photography and its white page.
 
@@ -130,7 +130,7 @@ The home carousel is a three-card wheel with swipe and arrows. The full page is 
 
 ## Press
 
-The banner after the hero rotates all eight media outlets confirmed on the current HOMESIC site:
+The banner after the hero shows all eight media outlets confirmed on the current HOMESIC site in one static row:
 
 - Featuring Daily
 - Business Up 2 Date
